@@ -1,201 +1,218 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>Create Account | TM & Psychology Reload 2.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="मेरा अकाउंट — TM & Psychology Reload 2.0">
+<title>मेरा अकाउंट | TM &amp; PSYCHOLOGY RELOAD 2.0</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;
- font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#101827,#172c46);
- color:#fff;display:flex;align-items:center;
- justify-content:center;padding:22px
-}
-.container{width:100%;max-width:440px}
-.brand{text-align:center;margin-bottom:25px}
-.brand h1{font-size:25px;margin:0 0 8px}
-.brand p{color:#b6c5d8;font-size:13px;letter-spacing:2px}
-.card{
- background:#fff;color:#172033;border-radius:16px;
- padding:30px;box-shadow:0 18px 55px #0005
-}
-.card h2{text-align:center;margin:0 0 8px}
-.subtitle{text-align:center;color:#687386;margin:0 0 25px;font-size:14px}
-label{display:block;font-size:14px;font-weight:bold;margin:15px 0 7px}
-input{
- width:100%;padding:14px;border:1px solid #d5dce5;
- border-radius:8px;font-size:15px;outline:none
-}
-input:focus{border-color:#2563eb}
-button{
- width:100%;padding:14px;border:0;border-radius:8px;
- background:#173d70;color:white;font-size:16px;
- font-weight:bold;cursor:pointer;margin-top:22px
-}
-button:disabled{opacity:.6;cursor:wait}
-#message{
- display:none;margin-top:16px;padding:12px;
- border-radius:8px;font-size:14px;line-height:1.5
-}
-.success{display:block!important;background:#dcfce7;color:#166534}
-.error{display:block!important;background:#fee2e2;color:#991b1b}
-.links{text-align:center;margin-top:20px;font-size:14px}
-a{color:#1d4ed8;text-decoration:none;font-weight:bold}
-.footer{text-align:center;color:#aab8ca;font-size:12px;margin-top:22px}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;background:#080d19;color:#f5f5f5;line-height:1.7}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1000px,92%);margin:auto}
+
+  header{background:#0d1424;border-bottom:1px solid #263249;position:sticky;top:0;z-index:20}
+  .nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0}
+  .brand{color:#e8bd62;font-weight:bold;letter-spacing:1px;font-size:15px}
+  .brand small{display:block;color:#b8c4d8;font-size:10px;letter-spacing:2px}
+  .nav-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .nav-actions a{padding:8px 13px;border:1px solid #e8bd62;border-radius:6px;color:#e8bd62;font-size:13px;font-weight:bold}
+  .nav-actions a.solid{background:#e8bd62;color:#101827}
+
+  .hello{padding:32px 0 10px}
+  .hello h1{font-size:clamp(22px,4vw,30px);color:#f2c66d;margin-bottom:6px}
+  .hello p{color:#aebbd0;font-size:14px}
+
+  .msg{margin:14px 0;padding:12px 14px;border-radius:9px;font-size:14px;display:none}
+  .msg.show{display:block}
+  .msg.ok{background:#14301f;border:1px solid #2c6b48;color:#a8e6b0}
+  .msg.err{background:#331616;border:1px solid #6b2c2c;color:#ff9999}
+
+  section{padding:22px 0}
+  h2{font-size:17px;color:#e8bd62;margin-bottom:14px;letter-spacing:.5px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:#111c2e;border:1px solid #26364d;border-radius:12px;padding:20px}
+  .card .tag{display:inline-block;font-size:11px;font-weight:bold;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+  .tag.locked{background:#331616;border:1px solid #6b2c2c;color:#ff9999}
+  .tag.open{background:#14301f;border:1px solid #2c6b48;color:#49d69b}
+  .card h3{font-size:16px;color:#f2c66d;margin-bottom:8px}
+  .card p{font-size:14px;color:#b8c4d8}
+  .card .btn{display:block;text-align:center;margin-top:14px;padding:12px;border-radius:8px;font-weight:bold;font-size:14px;background:#e8bd62;color:#101827}
+  .card .btn.ghost{background:transparent;border:1px solid #e8bd62;color:#e8bd62}
+
+  .rows{background:#111c2e;border:1px solid #26364d;border-radius:12px;overflow:hidden}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid #1e2c3f;font-size:14px}
+  .row:last-child{border-bottom:0}
+  .row span.k{color:#aebbd0}
+  .row span.v{color:#f5f5f5;font-weight:bold;text-align:right;word-break:break-all}
+  .row a.v{color:#e8bd62}
+
+  .empty{background:#0f1a2a;border:1px dashed #2b4059;border-radius:12px;padding:26px;text-align:center;color:#8798ad;font-size:14px}
+
+  footer{text-align:center;padding:26px 15px;background:#050912;border-top:1px solid #263249;color:#aebbd0;font-size:12px;margin-top:20px}
+
+  @media(max-width:600px){.nav{justify-content:center}.nav-actions{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
-<div class="container">
- <div class="brand">
-  <h1>TM & PSYCHOLOGY</h1>
-  <p>RELOAD 2.0</p>
- </div>
 
- <div class="card">
-  <h2>Create Your Account</h2>
-  <p class="subtitle">Join TM & Psychology Reload 2.0</p>
-
-  <form id="registerForm">
-   <label for="email">Email Address</label>
-   <input id="email" type="email" autocomplete="email"
-    placeholder="Enter your email" required>
-
-   <label for="password">Password</label>
-   <input id="password" type="password"
-    autocomplete="new-password"
-    minlength="12" maxlength="128"
-    placeholder="Minimum 12 characters" required>
-
-   <label for="confirmPassword">Confirm Password</label>
-   <input id="confirmPassword" type="password"
-    autocomplete="new-password"
-    minlength="12" maxlength="128"
-    placeholder="Confirm your password" required>
-
-   <button id="submitButton" type="submit">Create Account</button>
-  </form>
-
-  <div id="message" role="alert" aria-live="polite"></div>
-
-  <div class="links">
-   Already have an account?
-   <a href="login.html">Login</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      TM • TRADING EDUCATION
+      <small>TM &amp; PSYCHOLOGY RELOAD 2.0</small>
+    </a>
+    <div class="nav-actions">
+      <a href="book.html">किताब देखें</a>
+      <a href="#" id="logoutBtn" class="solid">Logout</a>
+    </div>
   </div>
- </div>
+</header>
 
- <div class="footer">
-  LEARN. ANALYZE. TRADE. EVOLVE.<br><br>
-  © 2026 TM & Psychology Reload 2.0
- </div>
-</div>
+<main class="wrap">
+
+  <div class="hello">
+    <h1>नमस्ते 👋</h1>
+    <p id="userEmail">जानकारी लोड हो रही है...</p>
+  </div>
+
+  <div class="msg" id="msg"></div>
+
+  <section>
+    <h2>मेरी खरीदी</h2>
+    <div id="purchaseBox">
+      <div class="empty">अभी कोई खरीदारी नहीं है।</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>मेरी सुविधाएँ</h2>
+    <div class="cards">
+
+      <div class="card">
+        <div class="tag locked" id="bookTag">बंद</div>
+        <h3>छपी हुई किताब</h3>
+        <p>ऑर्डर और डिलीवरी की स्थिति यहाँ दिखेगी।</p>
+        <a class="btn" href="book.html">किताब खरीदें — ₹1,150</a>
+      </div>
+
+      <div class="card">
+        <div class="tag locked" id="ebookTag">बंद</div>
+        <h3>eBook (PDF)</h3>
+        <p>खरीदने के बाद यहीं से डाउनलोड कर सकेंगे।</p>
+        <a class="btn ghost" href="book.html#ebook">eBook खरीदें — ₹600</a>
+      </div>
+
+      <div class="card">
+        <div class="tag locked" id="labTag">बंद</div>
+        <h3>चार्टिंग प्लेटफ़ॉर्म</h3>
+        <p>छपी किताब खरीदने वालों के लिए।</p>
+        <a class="btn ghost" href="book.html">किताब के साथ मिलेगा</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>मेरा अकाउंट</h2>
+    <div class="rows">
+      <div class="row"><span class="k">ईमेल</span><span class="v" id="rowEmail">—</span></div>
+      <div class="row"><span class="k">Google जुड़ा है?</span><span class="v" id="rowGoogle">—</span></div>
+      <div class="row"><span class="k">प्रोफ़ाइल</span><a class="v" href="profile.html">खोलें →</a></div>
+      <div class="row"><span class="k">सेटिंग्स</span><a class="v" href="settings.html">खोलें →</a></div>
+      <div class="row"><span class="k">पासवर्ड बदलें</span><a class="v" href="settings.html#password">बदलें →</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p><strong>TM • TRADING EDUCATION</strong></p>
+  <p>© 2026 TM &amp; PSYCHOLOGY RELOAD 2.0</p>
+  <p style="color:#8798ad">केवल शैक्षिक सामग्री। निवेश सलाह नहीं।</p>
+</footer>
 
 <script>
-"use strict";
+(function(){
+  "use strict";
 
-const API_URL =
- "https://tm-psychology-reload-api.tradershivam251-7cc.workers.dev";
+  var API = "https://tm-psychology-reload-api.tradershivam251-7cc.workers.dev";
+  var TOKEN_KEY = "tm_auth_token";
+  var EMAIL_KEY = "tm_user_email";
 
-const form = document.getElementById("registerForm");
-const button = document.getElementById("submitButton");
-const message = document.getElementById("message");
+  var msg = document.getElementById("msg");
 
-function showMessage(text, type) {
- message.textContent = text;
- message.className = type;
-}
+  function token(){
+    return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
+  }
 
-form.addEventListener("submit", async function(event) {
- event.preventDefault();
+  function show(text, ok){
+    msg.textContent = text;
+    msg.className = "msg show " + (ok ? "ok" : "err");
+  }
 
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
- const confirmPassword =
-  document.getElementById("confirmPassword").value;
+  function clearSession(){
+    sessionStorage.removeItem(TOKEN_KEY);
+    sessionStorage.removeItem(EMAIL_KEY);
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(EMAIL_KEY);
+  }
 
- message.className = "";
- message.textContent = "";
+  function goLogin(){
+    clearSession();
+    window.location.replace("login.html");
+  }
 
- if (!email) {
-  showMessage("Please enter your email address.", "error");
-  return;
- }
-
- if (password.length < 12 || password.length > 128) {
-  showMessage(
-   "Password must contain 12 to 128 characters.",
-   "error"
-  );
-  return;
- }
-
- if (password !== confirmPassword) {
-  showMessage("Passwords do not match.", "error");
-  return;
- }
-
- button.disabled = true;
- button.textContent = "Creating Account...";
-
- try {
-  const response = await fetch(API_URL + "/api/register", {
-   method: "POST",
-   headers: {
-    "Content-Type": "application/json"
-   },
-   body: JSON.stringify({
-    email: email,
-    password: password
-   }),
-   cache: "no-store"
+  document.getElementById("logoutBtn").addEventListener("click", async function(e){
+    e.preventDefault();
+    var t = token();
+    try{
+      if(t){
+        await fetch(API + "/api/logout", {
+          method:"POST",
+          headers:{ "Authorization":"Bearer " + t },
+          cache:"no-store"
+        });
+      }
+    }catch(err){}
+    clearSession();
+    window.location.replace("index.html");
   });
 
-  const result = await response.json();
+  async function load(){
+    var t = token();
+    if(!t){ goLogin(); return; }
 
-  if (response.status === 201 && result.success === true) {
-   showMessage(
-    "Registration successful! Redirecting to Login...",
-    "success"
-   );
+    try{
+      var res = await fetch(API + "/api/me", {
+        method:"GET",
+        headers:{ "Authorization":"Bearer " + t },
+        cache:"no-store"
+      });
 
-   form.reset();
+      var data = await res.json();
 
-   setTimeout(function() {
-    window.location.href = "login.html?registered=1";
-   }, 1200);
+      if(!res.ok || !data.success || !data.user){ goLogin(); return; }
 
-   return;
+      var email = data.user.email || "—";
+
+      document.getElementById("userEmail").textContent = email;
+      document.getElementById("rowEmail").textContent = email;
+      document.getElementById("rowGoogle").textContent =
+        data.google_linked ? "हाँ ✅" : "नहीं";
+
+      sessionStorage.setItem(EMAIL_KEY, email);
+
+    }catch(err){
+      show("सर्वर से संपर्क नहीं हो पाया। दोबारा कोशिश कीजिए।", false);
+    }
   }
 
-  if (response.status === 409) {
-   showMessage(
-    "An account with this email already exists. Please Login.",
-    "error"
-   );
-  } else if (response.status === 400) {
-   showMessage(
-    result.message || "Please check your registration details.",
-    "error"
-   );
-  } else {
-   showMessage(
-    result.message || "Registration could not be completed.",
-    "error"
-   );
-  }
-
- } catch (error) {
-  showMessage(
-   "Server connection failed. Please try again.",
-   "error"
-  );
- } finally {
-  button.disabled = false;
-  button.textContent = "Create Account";
- }
-});
+  load();
+})();
 </script>
+
 </body>
 </html>
