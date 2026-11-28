@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#080d19">
   <meta name="description" content="TM & Psychology Reload 2.0 — Trading education, market analysis and trading psychology.">
   <title>TM & Psychology Reload 2.0 | Trading Education</title>
+
   <style>
     * { margin:0; padding:0; box-sizing:border-box; }
     html { scroll-behavior:smooth; }
@@ -17,6 +18,7 @@
     }
     a { color:inherit; text-decoration:none; }
     .container { width:min(1100px,90%); margin:auto; }
+
     header {
       background:#0d1424;
       border-bottom:1px solid #263249;
@@ -48,6 +50,7 @@
       font-size:13px;
     }
     nav a:hover { color:#e8bd62; }
+
     .nav-auth {
       display:flex;
       align-items:center;
@@ -65,6 +68,7 @@
       background:#e8bd62;
       color:#101827;
     }
+
     .hero {
       min-height:570px;
       display:grid;
@@ -110,6 +114,7 @@
       color:#e8bd62;
       border:1px solid #e8bd62;
     }
+
     section { padding:75px 0; scroll-margin-top:90px; }
     .section-title {
       text-align:center;
@@ -136,6 +141,7 @@
       transition:transform .2s,border-color .2s;
     }
     .card:hover { transform:translateY(-5px); border-color:#e8bd62; }
+    a.card { display:block; }
     .card h3 { color:#e8bd62; margin-bottom:12px; }
     .card p { color:#b8c4d8; font-size:15px; }
     .dark-section { background:#0d1424; }
@@ -156,7 +162,9 @@
       font-size:13px;
     }
     footer strong { color:#e8bd62; }
+
     [hidden] { display:none !important; }
+
     @media(max-width:650px) {
       .nav { justify-content:center; }
       nav { justify-content:center; }
@@ -166,13 +174,15 @@
     }
   </style>
 </head>
-<body
+
+<body>
 <header>
   <div class="container nav">
     <a class="logo" href="#home">
       TM • TRADING EDUCATION
       <small>TM & PSYCHOLOGY RELOAD 2.0</small>
-   </a>
+    </a>
+
     <nav>
       <a href="#home">Home</a>
       <a href="#education">Education</a>
@@ -181,16 +191,288 @@
       <a href="#books">Books</a>
       <a href="#contact">Contact</a>
     </nav>
+
     <div class="nav-auth" id="navAuth" hidden>
       <a href="login.html" id="loginLink">Login</a>
       <a href="register.html" class="register-link" id="registerLink">Create Account</a>
+
       <a href="dashboard.html" id="accountLink" hidden>My Account</a>
       <a href="#" id="logoutLink" hidden>Logout</a>
-   </div>
- </header>
+    </div>
+  </div>
+</header>
+
 <main>
   <section class="hero" id="home">
     <div class="container">
       <div class="eyebrow">TM • TRADING EDUCATION</div>
-     <h1>TM & PSYCHOLOGY<br>RELOAD 2.0</h1>
-    
+      <h1>TM & PSYCHOLOGY<br>RELOAD 2.0</h1>
+      <p>
+        Build your trading knowledge through education,
+        market understanding, discipline and trading psychology.
+      </p>
+      <h3>LEARN. ANALYZE. TRADE. EVOLVE.</h3>
+      <br>
+      <a class="button" href="#education">Explore Education</a>
+      <a class="button secondary" href="#theory">Learn Free</a>
+
+      <a class="button secondary" href="login.html" id="heroLogin">
+        Login to Your Account
+      </a>
+      <a class="button secondary" href="dashboard.html" id="heroAccount" hidden>
+        My Account
+      </a>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Trading Education</h2>
+      <p class="section-intro">
+        Understand the market step by step.
+        Build knowledge before making trading decisions.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Market Structure</h3>
+          <p>Learn about market movement, trends, price action and structure.</p>
+        </div>
+        <div class="card">
+          <h3>Support & Resistance</h3>
+          <p>Understand important price zones and how markets react around them.</p>
+        </div>
+        <div class="card">
+          <h3>Technical Analysis</h3>
+          <p>Explore charts, candles, patterns and analytical concepts.</p>
+        </div>
+        <div class="card">
+          <h3>Risk Management</h3>
+          <p>Understand risk, position sizing and the importance of capital protection.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-section" id="psychology">
+    <div class="container">
+      <h2 class="section-title">Trading Psychology</h2>
+      <p class="section-intro">
+        Trading is not only about charts.
+        Understanding your own decisions is equally important.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Emotional Control</h3>
+          <p>Understand fear, greed and emotional reactions during trading.</p>
+        </div>
+        <div class="card">
+          <h3>Discipline</h3>
+          <p>Learn why consistency and following a trading plan matter.</p>
+        </div>
+        <div class="card">
+          <h3>Trading Mindset</h3>
+          <p>Develop a thoughtful approach to decisions and uncertainty.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="theory">
+    <div class="container">
+      <h2 class="section-title">Free Trading Theory</h2>
+      <p class="section-intro">
+        Knowledge should be accessible.
+        Explore our free educational material and build your foundation.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Beginner Learning</h3>
+          <p>Start with basic trading concepts and market terminology.</p>
+        </div>
+        <div class="card">
+          <h3>Chart Understanding</h3>
+          <p>Learn how to read and understand price charts.</p>
+        </div>
+        <div class="card">
+          <h3>Psychology Lessons</h3>
+          <p>Explore the role of mindset and behaviour in trading.</p>
+        </div>
+      </div>
+      <p class="muted" style="text-align:center;margin-top:25px">
+        Detailed lessons and learning chapters will be added here.
+      </p>
+    </div>
+  </section>
+
+  <section class="dark-section" id="books">
+    <div class="container">
+      <h2 class="section-title">Books & Learning Resources</h2>
+      <p class="section-intro">
+        Learn at your own pace with TM & Psychology Reload 2.0.
+      </p>
+      <div class="grid">
+        <a class="card" href="book.html">
+          <h3>Physical Book</h3>
+          <p>Printed only when an order is placed. No unnecessary inventory.</p>
+          <div class="book-price">₹1,150</div>
+          <p class="muted">Listed price: ₹1,200</p>
+          <p class="muted">Minimum final price after discounts: ₹1,120</p>
+          <p class="muted">Print-on-demand. Ordering facility coming soon.</p>
+        </a>
+        <a class="card" href="book.html#ebook">
+          <h3>E-Book</h3>
+          <p>A downloadable digital edition for learning at your convenience.</p>
+          <div class="book-price">₹600</div>
+          <p class="muted">Complete digital copy. Purchase facility coming soon.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container contact">
+      <h2 class="section-title">Contact & Connect</h2>
+      <p class="section-intro">
+        Have a question or want to learn more about TM & Psychology Reload 2.0?
+        Contact information and support options will be published here.
+      </p>
+      <p class="muted">More details coming soon.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>TM • TRADING EDUCATION</strong></p>
+  <p>LEARN. ANALYZE. TRADE. EVOLVE.</p>
+  <p>© 2026 TM & PSYCHOLOGY RELOAD 2.0</p>
+  <p class="muted">Educational content only. Not financial or investment advice.</p>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const API = "https://tm-psychology-reload-api.tradershivam251-7cc.workers.dev";
+
+  const TOKEN_KEY = "tm_auth_token";
+  const EMAIL_KEY = "tm_user_email";
+
+  const navAuth = document.getElementById("navAuth");
+  const loginLink = document.getElementById("loginLink");
+  const registerLink = document.getElementById("registerLink");
+  const accountLink = document.getElementById("accountLink");
+  const logoutLink = document.getElementById("logoutLink");
+  const heroLogin = document.getElementById("heroLogin");
+  const heroAccount = document.getElementById("heroAccount");
+
+  function getToken() {
+    return sessionStorage.getItem(TOKEN_KEY) ||
+           localStorage.getItem(TOKEN_KEY);
+  }
+
+  function clearSession() {
+    sessionStorage.removeItem(TOKEN_KEY);
+    sessionStorage.removeItem(EMAIL_KEY);
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(EMAIL_KEY);
+  }
+
+  function showLoggedOut() {
+    navAuth.hidden = false;
+    loginLink.hidden = false;
+    registerLink.hidden = false;
+    accountLink.hidden = true;
+    logoutLink.hidden = true;
+
+    heroLogin.hidden = false;
+    heroAccount.hidden = true;
+  }
+
+  function showLoggedIn() {
+    navAuth.hidden = false;
+    loginLink.hidden = true;
+    registerLink.hidden = true;
+    accountLink.hidden = false;
+    logoutLink.hidden = false;
+
+    heroLogin.hidden = true;
+    heroAccount.hidden = false;
+  }
+
+  async function checkLogin() {
+    const token = getToken();
+
+    if (!token) {
+      showLoggedOut();
+      return;
+    }
+
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 10000);
+
+      let response;
+
+      try {
+        response = await fetch(API + "/api/me", {
+          method: "GET",
+          headers: {
+            "Authorization": "Bearer " + token
+          },
+          cache: "no-store",
+          signal: controller.signal
+        });
+      } finally {
+        clearTimeout(timeout);
+      }
+
+      const data = await response.json();
+
+      if (
+        response.ok &&
+        data.success &&
+        data.user
+      ) {
+        showLoggedIn();
+      } else {
+        clearSession();
+        showLoggedOut();
+      }
+    } catch (error) {
+      console.error("Login verification failed:", error);
+      showLoggedOut();
+    }
+  }
+
+  logoutLink.addEventListener("click", async (event) => {
+    event.preventDefault();
+
+    const token = getToken();
+
+    logoutLink.textContent = "Logging out...";
+    logoutLink.style.pointerEvents = "none";
+
+    try {
+      if (token) {
+        await fetch(API + "/api/logout", {
+          method: "POST",
+          headers: {
+            "Authorization": "Bearer " + token
+          },
+          cache: "no-store"
+        });
+      }
+    } catch (error) {
+      console.error("Logout request failed:", error);
+    } finally {
+      clearSession();
+      window.location.replace("index.html");
+    }
+  });
+
+  checkLogin();
+})();
+</script>
+
+</body>
+</html>
