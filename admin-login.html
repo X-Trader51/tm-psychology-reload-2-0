@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e1b">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Login | TM &amp; PSYCHOLOGY RELOAD 2.0</title>
+<style>
+  *{box-sizing:border-box}
+  :root{--gold:#e5c47c;--card:#111c2e;--border:#30405a;--muted:#9baac1}
+  body{
+    margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    padding:20px;color:#f5f7ff;font-family:Arial,sans-serif;
+    background:radial-gradient(ellipse at 50% 0%,#1b3454 0%,transparent 55%),
+               linear-gradient(145deg,#080e1b,#101d31 65%,#080e1b);
+  }
+  .card{
+    width:100%;max-width:420px;padding:34px 26px;
+    background:linear-gradient(160deg,#15243a,#0d1728);
+    border:1px solid rgba(229,196,124,.35);border-radius:20px;
+    box-shadow:0 22px 65px rgba(0,0,0,.48);
+  }
+  .logo{
+    width:62px;height:62px;margin:0 auto 16px;display:flex;
+    align-items:center;justify-content:center;border-radius:16px;
+    border:1px solid rgba(229,196,124,.55);background:rgba(229,196,124,.08);
+    color:var(--gold);font-size:28px;
+  }
+  .brand{text-align:center;color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:2px;line-height:1.7}
+  h1{margin:14px 0 8px;text-align:center;font-size:23px;color:#fff}
+  .sub{margin:0;color:var(--muted);text-align:center;font-size:13px;line-height:1.6}
+  label{display:block;margin:20px 0 8px;font-size:14px;font-weight:600;color:#e1e8f4}
+  input{
+    width:100%;min-height:48px;padding:14px;border:1px solid var(--border);
+    border-radius:10px;background:#091322;color:#fff;font-size:15px;outline:none;
+  }
+  input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(229,196,124,.12)}
+  button{
+    width:100%;min-height:50px;margin-top:26px;padding:14px;border:1px solid #f0d99e;
+    border-radius:10px;background:linear-gradient(110deg,#c69b4c,#f0d99e);
+    color:#172033;font-size:15px;font-weight:800;cursor:pointer;
+  }
+  button:disabled{opacity:.6;cursor:not-allowed}
+  #message{display:none;margin-top:18px;padding:13px;border-radius:9px;font-size:14px;line-height:1.5}
+  #message.error{display:block;color:#ffc2c2;background:#351923;border:1px solid #71303c}
+  #message.success{display:block;color:#b4f4c9;background:#123323;border:1px solid #286443}
+  .note{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.09);color:#aab7ca;text-align:center;font-size:12px;line-height:1.7}
+  .foot{margin-top:14px;color:#74839b;text-align:center;font-size:11px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="logo" aria-hidden="true">♛</div>
+  <div class="brand">TM &amp; PSYCHOLOGY<br>RELOAD 2.0</div>
+
+  <h1>Control Panel Login</h1>
+  <p class="sub">Admin और Super Admin — एक ही जगह<br>Password से अधिकार तय होता है</p>
+
+  <form id="f">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" maxlength="254" placeholder="अपना admin email" required>
+
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" maxlength="200" placeholder="अपना password" required>
+
+    <button id="btn" type="submit">Login</button>
+  </form>
+
+  <div id="message" role="alert" aria-live="polite"></div>
+
+  <div class="note">
+    यह पेज सिर्फ़ Admin और Super Admin के लिए है।<br>
+    ग़लत password पर कुछ समय के लिए रोक लग जाती है।
+  </div>
+  <div class="foot">© 2026 TM &amp; PSYCHOLOGY RELOAD 2.0</div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var API = "https://tm-psychology-reload-api.tradershivam251-7cc.workers.dev";
+  var TOKEN_KEY = "tm_admin_token";
+  var ROLE_KEY  = "tm_admin_role";
+  var EMAIL_KEY = "tm_admin_email";
+
+  var form = document.getElementById("f");
+  var btn = document.getElementById("btn");
+  var msg = document.getElementById("message");
+
+  function say(text, kind){
+    msg.textContent = text;
+    msg.className = kind;
+  }
+
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    var email = document.getElementById("email").value.trim();
+    var password = document.getElementById("password").value;
+
+    btn.disabled = true;
+    btn.textContent = "जाँच हो रही है...";
+    say("", "");
+
+    try{
+      var res = await fetch(API + "/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, password: password }),
+        cache: "no-store"
+      });
+
+      var data = await res.json();
+
+      if(!res.ok || !data.success || !data.token){
+        say(data.message || "ईमेल या पासवर्ड सही नहीं है।", "error");
+        return;
+      }
+
+      var role = (data.user && data.user.role) || "admin";
+
+      sessionStorage.setItem(TOKEN_KEY, data.token);
+      sessionStorage.setItem(ROLE_KEY, role);
+      sessionStorage.setItem(EMAIL_KEY, email);
+
+      say(role === "super_admin"
+        ? "Super Admin लॉगिन सफल! डैशबोर्ड खुल रहा है..."
+        : "Admin लॉगिन सफल! डैशबोर्ड खुल रहा है...", "success");
+
+      setTimeout(function(){
+        window.location.replace("admin.html");
+      }, 700);
+
+    }catch(err){
+      say("सर्वर से संपर्क नहीं हो पाया। दोबारा कोशिश कीजिए।", "error");
+    }finally{
+      btn.disabled = false;
+      btn.textContent = "Login";
+    }
+  });
+})();
+</script>
+</body>
+</html>
