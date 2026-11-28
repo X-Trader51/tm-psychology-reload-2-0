@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="TM & Psychology Reload 2.0 — Trading education, market analysis and trading psychology.">
+  <title>TM & Psychology Reload 2.0 | Trading Education</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family:Arial,Helvetica,sans-serif;
+      background:#080d19;
+      color:#f5f5f5;
+      line-height:1.7;
+    }
+    a { color:inherit; text-decoration:none; }
+    .container { width:min(1100px,90%); margin:auto; }
+    header {
+      background:#0d1424;
+      border-bottom:1px solid #263249;
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+    .nav {
+      min-height:75px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap;
+      padding:15px 0;
+    }
+    .logo { color:#e8bd62; font-weight:bold; letter-spacing:1px; }
+    .logo small {
+      display:block;
+      color:#b8c4d8;
+      font-size:11px;
+      letter-spacing:2px;
+    }
+    nav {
+      display:flex;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+      font-size:13px;
+    }
+    nav a:hover { color:#e8bd62; }
+    .nav-auth {
+      display:flex;
+      align-items:center;
+      gap:9px;
+    }
+    .nav-auth a {
+      padding:8px 13px;
+      border:1px solid #e8bd62;
+      border-radius:5px;
+      color:#e8bd62;
+      font-size:13px;
+      font-weight:bold;
+    }
+    .nav-auth .register-link {
+      background:#e8bd62;
+      color:#101827;
+    }
+    .hero {
+      min-height:570px;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding:85px 0;
+      background:
+        radial-gradient(ellipse at top,#1b3150 0%,transparent 65%),
+        linear-gradient(140deg,#080d19,#101c30);
+    }
+    .eyebrow {
+      color:#49d69b;
+      font-weight:bold;
+      letter-spacing:4px;
+      font-size:13px;
+      margin-bottom:20px;
+    }
+    h1 {
+      font-size:clamp(35px,7vw,65px);
+      line-height:1.12;
+      color:#f2c66d;
+      margin-bottom:22px;
+    }
+    .hero p {
+      max-width:650px;
+      margin:0 auto 30px;
+      color:#c2cede;
+      font-size:17px;
+    }
+    .button {
+      display:inline-block;
+      background:#e8bd62;
+      color:#101827;
+      padding:13px 24px;
+      border-radius:5px;
+      font-weight:bold;
+      margin:5px;
+      border:1px solid #e8bd62;
+      cursor:pointer;
+    }
+    .button.secondary {
+      background:transparent;
+      color:#e8bd62;
+      border:1px solid #e8bd62;
+    }
+    section { padding:75px 0; scroll-margin-top:90px; }
+    .section-title {
+      text-align:center;
+      font-size:32px;
+      color:#e8bd62;
+      margin-bottom:15px;
+    }
+    .section-intro {
+      text-align:center;
+      color:#aebbd0;
+      max-width:700px;
+      margin:0 auto 40px;
+    }
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:20px;
+    }
+    .card {
+      background:#111c2e;
+      border:1px solid #26364d;
+      border-radius:10px;
+      padding:25px;
+      transition:transform .2s,border-color .2s;
+    }
+    .card:hover { transform:translateY(-5px); border-color:#e8bd62; }
+    .card h3 { color:#e8bd62; margin-bottom:12px; }
+    .card p { color:#b8c4d8; font-size:15px; }
+    .dark-section { background:#0d1424; }
+    .book-price {
+      font-size:25px;
+      color:#49d69b;
+      font-weight:bold;
+      margin:15px 0;
+    }
+    .muted { color:#aebbd0; font-size:14px; }
+    .contact { text-align:center; }
+    footer {
+      text-align:center;
+      padding:28px 15px;
+      background:#050912;
+      border-top:1px solid #263249;
+      color:#aebbd0;
+      font-size:13px;
+    }
+    footer strong { color:#e8bd62; }
+    [hidden] { display:none !important; }
+    @media(max-width:650px) {
+      .nav { justify-content:center; }
+      nav { justify-content:center; }
+      .nav-auth { justify-content:center; width:100%; }
+      .hero { min-height:500px; }
+      section { padding:55px 0; }
+    }
+  </style>
+</head>
+<body
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home">
+      TM • TRADING EDUCATION
+      <small>TM & PSYCHOLOGY RELOAD 2.0</small>
+   </a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#education">Education</a>
+      <a href="#psychology">Psychology</a>
+      <a href="#theory">Free Theory</a>
+      <a href="#books">Books</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-auth" id="navAuth" hidden>
+      <a href="login.html" id="loginLink">Login</a>
+      <a href="register.html" class="register-link" id="registerLink">Create Account</a>
+      <a href="dashboard.html" id="accountLink" hidden>My Account</a>
+      <a href="#" id="logoutLink" hidden>Logout</a>
+   </div>
+ </header>
+<main>
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="eyebrow">TM • TRADING EDUCATION</div>
+     <h1>TM & PSYCHOLOGY<br>RELOAD 2.0</h1>
+    
