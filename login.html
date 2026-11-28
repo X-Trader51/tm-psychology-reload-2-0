@@ -38,4 +38,163 @@ a{color:#e5c47c}
 .brand{text-align:center;font-size:12px;color:#8798ad;margin-top:25px}
 </style>
 </head>
-<body111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+<body>
+<main class="panel">
+<h1>TM &amp; PSYCHOLOGY RELOAD 2.0</h1>
+<p class="sub">LEARN. ANALYZE. TRADE. EVOLVE.</p>
+<h2 style="text-align:center;font-size:19px">अपने अकाउंट में Login करें</h2>
+
+<form id="loginForm">
+<label for="email">ईमेल एड्रेस</label>
+<input id="email" type="email" autocomplete="username" maxlength="254" required>
+
+<label for="password">पासवर्ड</label>
+<input id="password" type="password" autocomplete="current-password" maxlength="128" required>
+
+<button class="primary" id="loginButton" type="submit">Login करें</button>
+</form>
+
+<div class="divider">या</div>
+<button class="google" id="googleButton" type="button">Google से Login करें</button>
+
+<p class="message" id="message" role="status" aria-live="polite"></p>
+
+<div class="links">
+<a href="register.html">नया अकाउंट बनाएँ</a>
+<br><br>
+<a href="index.html">मुख्य वेबसाइट पर जाएँ</a>
+</div>
+
+<p class="brand">© 2026 TM &amp; PSYCHOLOGY RELOAD 2.0</p>
+</main>
+
+<script>
+"use strict";
+
+const API="https://tm-psychology-reload-api.tradershivam251-7cc.workers.dev";
+const form=document.getElementById("loginForm");
+const loginButton=document.getElementById("loginButton");
+const googleButton=document.getElementById("googleButton");
+const message=document.getElementById("message");
+
+function showMessage(text,error=false){
+ message.textContent=text;
+ message.style.color=error?"#ff9999":"#a8e6b0";
+}
+
+function base64url(bytes){
+ let binary="";
+ bytes.forEach(byte=>binary+=String.fromCharCode(byte));
+ return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"");
+}
+
+async function sha256Base64url(value){
+ const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));
+ return base64url(new Uint8Array(digest));
+}
+
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ loginButton.disabled=true;
+ googleButton.disabled=true;
+ showMessage("Login जाँचा जा रहा है...");
+
+ try{
+  const response=await fetch(API+"/api/login",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    email:document.getElementById("email").value.trim(),
+    password:document.getElementById("password").value
+   })
+  });
+
+  const data=await response.json();
+
+  if(!response.ok||!data.success||!data.token||!data.user||!data.user.email){
+   throw new Error(data.message||"ईमेल या पासवर्ड सही नहीं है।");
+  }
+
+  sessionStorage.setItem("tm_auth_token",data.token);
+  sessionStorage.setItem("tm_user_email",data.user.email);
+
+  showMessage("Login सफल! मुख्य वेबसाइट खोली जा रही है।");
+  window.location.assign("dashboard.html");
+
+ }catch(error){
+  showMessage("Login Error: "+(error?.message||String(error)),true);
+ }finally{
+  loginButton.disabled=false;
+  googleButton.disabled=false;
+ }
+});
+
+googleButton.addEventListener("click",async()=>{
+ let step="ब्राउज़र सुरक्षा जाँच";
+
+ googleButton.disabled=true;
+ loginButton.disabled=true;
+ showMessage("Google Login शुरू हो रहा है...");
+
+ try{
+  if(!window.isSecureContext){
+   throw new Error("सुरक्षित HTTPS कनेक्शन उपलब्ध नहीं है।");
+  }
+
+  if(!window.crypto||!crypto.subtle){
+   throw new Error("इस ब्राउज़र में Web Crypto API उपलब्ध नहीं है।");
+  }
+
+  step="सुरक्षित PKCE Code बनाना";
+  const random=new Uint8Array(32);
+  crypto.getRandomValues(random);
+
+  const verifier=base64url(random);
+  const challenge=await sha256Base64url(verifier);
+
+  step="ब्राउज़र में सुरक्षित अस्थायी जानकारी रखना";
+  sessionStorage.setItem("tm_google_code_verifier",verifier);
+
+  step="Backend Google Login शुरू करना";
+  const url=new URL(API+"/api/auth/google/start");
+  url.searchParams.set("code_challenge",challenge);
+
+  showMessage("Google पर भेजा जा रहा है...");
+  window.location.assign(url.href);
+
+ }catch(error){
+  try{
+   sessionStorage.removeItem("tm_google_code_verifier");
+  }catch(cleanupError){}
+
+  const detail=error?.message||String(error)||"अज्ञात त्रुटि";
+  showMessage("Google Login Error ("+step+"): "+detail,true);
+
+  googleButton.disabled=false;
+  loginButton.disabled=false;
+ }
+});
+
+const errors={
+ google_cancelled:"Google Login रद्द कर दिया गया।",
+ invalid_response:"Google से गलत प्रतिक्रिया मिली।",
+ invalid_state:"Login सुरक्षा जाँच विफल हुई।",
+ google_exchange_failed:"Google Login सत्यापन नहीं हो पाया।",
+ missing_identity:"Google अकाउंट की जानकारी नहीं मिली।",
+ account_link_required:"इस ईमेल का अकाउंट पहले से मौजूद है। अकाउंट लिंक करना आवश्यक है।",
+ account_disabled:"यह अकाउंट अभी निष्क्रिय है।",
+ oauth_start_failed:"Google Login शुरू नहीं हो पाया।",
+ configuration_error:"Google Login कॉन्फ़िगरेशन जाँच आवश्यक है।",
+ google_login_failed:"Google Login असफल रहा।"
+};
+
+const params=new URLSearchParams(location.search);
+const errorCode=params.get("google_error");
+
+if(errorCode){
+ showMessage(errors[errorCode]||"Login असफल रहा।",true);
+ history.replaceState({},"",location.pathname);
+}
+</script>
+</body>
+</html>
