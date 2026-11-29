@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <title>Google Login | TM &amp; PSYCHOLOGY RELOAD 2.0</title>
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;padding:24px;
+      display:grid;place-items:center;
+      font-family:Arial,sans-serif;
+      color:#f5f5f5;
+      background:linear-gradient(145deg,#09111f,#172b45);
+    }
+    main{
+      width:100%;max-width:420px;padding:32px 25px;
+      text-align:center;border:1px solid #b99552;
+      border-radius:18px;background:#101c2e;
+      box-shadow:0 18px 55px #0007;
+    }
+    h1{font-size:22px;color:#e5c47c}
+    p{color:#c4cfdd;line-height:1.7}
+    a{color:#e5c47c}
+    .status{margin-top:22px;font-size:14px}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>TM &amp; PSYCHOLOGY RELOAD 2.0</h1>
+    <p>Google Login सत्यापित किया जा रहा है।</p>
+    <p class="status" id="status" role="status" aria-live="polite">
+      कृपया इस पेज को बंद न करें...
+    </p>
+    <p><a id="backLink" href="login.html" hidden>Login पेज पर वापस जाएँ</a></p>
+  </main>
+
+<script>
+"use strict";
+
+const API = "https://tm-psychology-reload-api.tradershivam251-7cc.workers.dev";
+const statusBox = document.getElementById("status");
+const backLink = document.getElementById("backLink");
+
+function showError(message) {
+  statusBox.textContent = message;
+  statusBox.style.color = "#ff9999";
+  backLink.hidden = false;
+}
+
+async function completeGoogleLogin() {
+  const params = new URLSearchParams(location.search);
+  const code = params.get("code") || "";
+  const verifier = sessionStorage.getItem("tm_google_code_verifier");
+
+  history.replaceState({}, "", location.pathname);
+
+  if (!/^[A-Za-z0-9_-]{43}$/.test(code)) {
+    throw new Error("Google Login Code गलत या उपलब्ध नहीं है।");
+  }
+
+  if (!verifier || !/^[A-Za-z0-9_-]{43}$/.test(verifier)) {
+    throw new Error("सुरक्षा सत्यापन पूरा नहीं हुआ। Login दोबारा शुरू करें।");
+  }
+
+  statusBox.textContent = "सुरक्षित सत्यापन चल रहा है...";
+
+  const response = await fetch(API + "/api/auth/google/exchange", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code: code, code_verifier: verifier })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || !data.success || !data.token || !data.user) {
+    throw new Error(data.message || "Google Login पूरा नहीं हो पाया।");
+  }
+
+  if (typeof data.user.email !== "string" || !data.user.email.includes("@")) {
+    throw new Error("अकाउंट की जानकारी सत्यापित नहीं हो पाई।");
+  }
+
+  sessionStorage.setItem("tm_auth_token", data.token);
+  sessionStorage.setItem("tm_user_email", data.user.email);
+  sessionStorage.removeItem("tm_google_code_verifier");
+
+  statusBox.style.color = "#a8e6b0";
+  statusBox.textContent = "Google Login हो गया। Dashboard खुल रहा है...";
+
+  window.location.replace("dashboard.html");
+}
+
+completeGoogleLogin().catch(function(error){
+  sessionStorage.removeItem("tm_google_code_verifier");
+  showError(error.message || "Google Login पूरा नहीं हो पाया। दोबारा कोशिश करें।");
+});
+</script>
+</body>
+</html>
