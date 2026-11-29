@@ -1,0 +1,30 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://tm-psychology-reload-api.tradershivam251-7cc.workers.dev; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+
+/admin.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/admin-login.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+
+/login.html
+  Cache-Control: no-store
+
+/profile.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/settings.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/dashboard.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
