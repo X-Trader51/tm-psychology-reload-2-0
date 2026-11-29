@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e1b">
+<meta name="robots" content="noindex, nofollow">
+<title>Control Panel | TM &amp; PSYCHOLOGY RELOAD 2.0</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial,Helvetica,sans-serif;background:#080e1b;color:#f5f7ff;line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1100px,94%);margin:auto}
+
+  header{background:#0d1728;border-bottom:1px solid #26364d;position:sticky;top:0;z-index:20}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0}
+  .brand{color:#e5c47c;font-weight:bold;font-size:14px;letter-spacing:1px}
+  .brand small{display:block;color:#8fa0b8;font-size:10px;letter-spacing:2px}
+  .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#9baac1}
+  .badge{padding:4px 11px;border-radius:20px;font-weight:bold;font-size:11px}
+  .badge.super{background:#14301f;border:1px solid #2c6b48;color:#49d69b}
+  .badge.admin{background:#1b2436;border:1px solid #38506e;color:#8fb4e0}
+  .btn{padding:8px 13px;border-radius:7px;border:1px solid #e5c47c;background:transparent;color:#e5c47c;font-size:12px;font-weight:bold;cursor:pointer;font-family:inherit}
+  .btn.solid{background:#e5c47c;color:#101827}
+  .btn.sm{padding:6px 10px;font-size:11px}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+
+  nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0;border-bottom:1px solid #1e2c3f}
+  nav.tabs button{
+    padding:9px 14px;border:1px solid #26364d;border-radius:8px;background:#0f1a2a;
+    color:#a9b8ca;font-size:13px;font-weight:bold;cursor:pointer;white-space:nowrap;font-family:inherit;
+  }
+  nav.tabs button.on{background:#e5c47c;color:#101827;border-color:#e5c47c}
+
+  main{padding:20px 0 50px}
+  h2{font-size:16px;color:#e5c47c;margin:16px 0 12px}
+  .panel{display:none}
+  .panel.on{display:block}
+
+  .msg{margin:12px 0;padding:11px 14px;border-radius:9px;font-size:13px;display:none}
+  .msg.show{display:block}
+  .msg.ok{background:#14301f;border:1px solid #2c6b48;color:#a8e6b0}
+  .msg.err{background:#331616;border:1px solid #6b2c2c;color:#ff9999}
+
+  .card{background:#111c2e;border:1px solid #26364d;border-radius:12px;padding:16px;margin-bottom:14px}
+  .tbl{width:100%;border-collapse:collapse;font-size:13px}
+  .tbl th{text-align:left;color:#8fa0b8;font-weight:bold;padding:9px 8px;border-bottom:1px solid #26364d;font-size:12px}
+  .tbl td{padding:10px 8px;border-bottom:1px solid #1a2739;vertical-align:top;word-break:break-word}
+  .tbl tr:last-child td{border-bottom:0}
+  .empty{color:#7d8b9e;font-size:13px;padding:18px;text-align:center}
+
+  .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end}
+  label{display:block;font-size:12px;color:#9baac1;margin-bottom:5px}
+  input,select{
+    width:100%;padding:11px;border:1px solid #30405a;border-radius:8px;
+    background:#091322;color:#fff;font-size:14px;font-family:inherit
+  }
+  input[type=file]{padding:8px}
+
+  .row-actions{display:flex;gap:6px;flex-wrap:wrap}
+  .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:bold}
+  .pill.paid{background:#14301f;color:#49d69b}
+  .pill.pending{background:#332a14;color:#e8bd62}
+  .pill.cancel{background:#331616;color:#ff9999}
+
+  footer{text-align:center;padding:22px 14px;background:#050912;border-top:1px solid #263249;color:#8fa0b8;font-size:11px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <div class="brand">TM • CONTROL PANEL<small>TM &amp; PSYCHOLOGY RELOAD 2.0</small></div>
+    <div class="who">
+      <span id="whoEmail">—</span>
+      <span class="badge admin" id="whoRole">—</span>
+      <button class="btn" id="refreshBtn">Refresh</button>
+      <button class="btn solid" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <nav class="tabs" id="tabs">
+      <button data-t="customers" class="on">Customers</button>
+      <button data-t="orders">Orders</button>
+      <button data-t="content">Content</button>
+      <button data-t="admins">Admins</button>
+      <button data-t="audit">Audit</button>
+      <button data-t="settings">Settings</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="msg" id="msg"></div>
+
+  <section class="panel on" id="p-customers">
+    <h2>ग्राहक</h2>
+    <div class="card" id="customersBox"><div class="empty">लोड हो रहा है...</div></div>
+  </section>
+
+  <section class="panel" id="p-orders">
+    <h2>ऑर्डर</h2>
+    <div class="card" id="ordersBox"><div class="empty">लोड हो रहा है...</div></div>
+  </section>
+
+  <section class="panel" id="p-content">
+    <h2>नई फ़ाइल अपलोड करें</h2>
+    <div class="card">
+      <form class="form" id="uploadForm">
+        <div>
+          <label>फ़ाइल</label>
+          <input type="file" id="fileInput" required>
+        </div>
+        <div>
+          <label>शीर्षक</label>
+          <input type="text" id="titleInput" placeholder="जैसे: अध्याय 1 — बाज़ार" maxlength="120">
+        </div>
+        <div>
+          <label>प्रकार</label>
+          <select id="kindInput">
+            <option value="pdf">PDF</option>
+            <option value="photo">फ़ोटो</option>
+            <option value="image">तस्वीर / Banner</option>
+            <option value="video">वीडियो</option>
+            <option value="chart">Chart</option>
+            <option value="reading">Reading material</option>
+          </select>
+        </div>
+        <div>
+          <button class="btn solid" type="submit" id="uploadBtn">अपलोड करें</button>
+        </div>
+      </form>
+    </div>
+
+    <h2>अपलोड की गई फ़ाइलें</h2>
+    <div class="card" id="contentBox"><div class="empty">लोड हो रहा है...</div></div>
+  </section>
+
+  <section class="panel" id="p-admins">
+    <h2>एडमिन जोड़ें</h2>
+    <div class="card">
+      <form class="form" id="adminForm">
+        <div><label>ईमेल</label><input type="email" id="adminEmail" required maxlength="254"></div>
+        <div><label>पासवर्ड (12+)</label><input type="password" id="adminPass" required minlength="12" maxlength="128"></div>
+        <div><button class="btn solid" type="submit" id="adminBtn">जोड़ें</button></div>
+      </form>
+    </div>
+    <h2>मौजूदा एडमिन</h2>
+    <div class="card" id="adminsBox"><div class="empty">लोड हो रहा है...</div></div>
+  </section>
+
+  <section class="panel" id="p-audit">
+    <h2>किसने क्या किया</h2>
+    <div class="card" id="auditBox"><div class="empty">लोड हो रहा है...</div></div>
+  </section>
+
+  <section class="panel" id="p-settings">
+    <h2>वेबसाइट सेटिंग्स</h2>
+    <div class="card">
+      <form class="form" id="settingsForm">
+        <div><label>साइट का नाम</label><input type="text" id="s_site_name" maxlength="80"></div>
+        <div><label>संपर्क ईमेल</label><input type="email" id="s_contact_email" maxlength="120"></div>
+        <div><label>WhatsApp नंबर</label><input type="text" id="s_contact_whatsapp" maxlength="20"></div>
+        <div><label>किताब की कीमत (पैसे में)</label><input type="number" id="s_book_price_paise" min="0" step="100"></div>
+        <div><label>eBook की कीमत (पैसे में)</label><input type="number" id="s_ebook_price_paise" min="0" step="100"></div>
+        <div><button class="btn solid" type="submit" id="settingsBtn">सेव करें</button></div>
+      </form>
+      <p style="color:#7d8b9e;font-size:12px;margin-top:10px">
+        कीमत पैसे में — जैसे ₹1,150 = 115000
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  TM • TRADING EDUCATION — Control Panel
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var API = "https://tm-psychology-reload-api.tradershivam251-7cc.workers.dev";
+  var TOKEN_KEY = "tm_admin_token";
+  var ROLE_KEY  = "tm_admin_role";
+  var EMAIL_KEY = "tm_admin_email";
+
+  var token = sessionStorage.getItem(TOKEN_KEY);
+  var role  = sessionStorage.getItem(ROLE_KEY) || "admin";
+  var email = sessionStorage.getItem(EMAIL_KEY) || "";
+  var isSuper = (role === "super_admin");
+
+  var msg = document.getElementById("msg");
+
+  if(!token){ location.replace("admin-login.html"); return; }
+
+  document.getElementById("whoEmail").textContent = email || "—";
+  var roleEl = document.getElementById("whoRole");
+  roleEl.textContent = isSuper ? "SUPER ADMIN" : "ADMIN (read-only)";
+  roleEl.className = "badge " + (isSuper ? "super" : "admin");
+
+  function say(text, ok){
+    msg.textContent = text;
+    msg.className = "msg show " + (ok ? "ok" : "err");
+    if(ok){ setTimeout(function(){ msg.className = "msg"; }, 4000); }
+  }
+
+  function api(path, opts){
+    opts = opts || {};
+    opts.headers = opts.headers || {};
+    opts.headers["Authorization"] = "Bearer " + token;
+    if(opts.body && !(opts.body instanceof FormData)){
+      opts.headers["Content-Type"] = "application/json";
+    }
+    return fetch(API + path, opts).then(function(r){
+      if(r.status === 401){ sessionStorage.clear(); location.replace("admin-login.html"); throw new Error("unauth"); }
+      return r.json().then(function(d){ return { ok:r.ok, data:d }; });
+    });
+  }
+
+  function esc(v){
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  document.getElementById("logoutBtn").addEventListener("click", function(){
+    api("/api/admin/logout", { method:"POST" }).catch(function(){}).then(function(){
+      sessionStorage.removeItem(TOKEN_KEY);
+      sessionStorage.removeItem(ROLE_KEY);
+      sessionStorage.removeItem(EMAIL_KEY);
+      location.replace("admin-login.html");
+    });
+  });
+
+  document.getElementById("refreshBtn").addEventListener("click", function(){
+    var on = document.querySelector("nav.tabs button.on").getAttribute("data-t");
+    load(on);
+  });
+
+  document.getElementById("tabs").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-t]");
+    if(!b) return;
+    var t = b.getAttribute("data-t");
+    document.querySelectorAll("nav.tabs button").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("on"); });
+    document.getElementById("p-" + t).classList.add("on");
+    load(t);
+  });
+
+  function load(t){
+    if(t === "customers") loadCustomers();
+    if(t === "orders") loadOrders();
+    if(t === "content") loadContent();
+    if(t === "admins") loadAdmins();
+    if(t === "audit") loadAudit();
+    if(t === "settings") loadSettings();
+  }
+
+  function loadCustomers(){
+    var box = document.getElementById("customersBox");
+    api("/api/admin/customers").then(function(r){
+      var list = (r.data && (r.data.customers || r.data.users)) || [];
+      if(!list.length){ box.innerHTML = '<div class="empty">अभी कोई ग्राहक नहीं।</div>'; return; }
+      var h = '<table class="tbl"><tr><th>ईमेल</th><th>स्थिति</th><th>बना</th><th>एक्शन</th></tr>';
+      list.forEach(function(u){
+        h += '<tr><td>' + esc(u.email) + '</td>' +
+             '<td>' + (u.is_active ? '<span class="pill paid">चालू</span>' : '<span class="pill cancel">बंद</span>') + '</td>' +
+             '<td>' + esc((u.created_at || "").slice(0,10)) + '</td><td class="row-actions">';
+        if(isSuper){
+          h += '<button class="btn sm" data-grant="' + esc(u.id) + '">access दें</button>';
+        }
+        h += '</td></tr>';
+      });
+      box.innerHTML = h + '</table>';
+    }).catch(function(){ box.innerHTML = '<div class="empty">लोड नहीं हो पाया।</div>'; });
+  }
+
+  document.addEventListener("click", function(e){
+    var g = e.target.closest("[data-grant]");
+    if(g && isSuper){
+      var uid = g.getAttribute("data-grant");
+      var kind = prompt("कौन सा access? (book / ebook / lab)", "book");
+      if(!kind) return;
+      api("/api/admin/access/grant", {
+        method:"POST",
+        body: JSON.stringify({ user_id: uid, kind: kind.trim() })
+      }).then(function(r){
+        say(r.ok ? "access दे दिया गया।" : ((r.data && r.data.message) || "नहीं हो पाया।"), r.ok);
+      });
+    }
+  });
+
+  function loadOrders(){
+    var box = document.getElementById("ordersBox");
+    api("/api/admin/orders").then(function(r){
+      var list = (r.data && r.data.orders) || [];
+      if(!list.length){ box.innerHTML = '<div class="empty">अभी कोई ऑर्डर नहीं।</div>'; return; }
+      var h = '<table class="tbl"><tr><th>#</th><th>राशि</th><th>स्थिति</th><th>UTR</th><th>तारीख</th><th>एक्शन</th></tr>';
+      list.forEach(function(o){
+        var st = (o.status || "").toLowerCase();
+        var cls = st === "paid" ? "paid" : (st === "cancelled" ? "cancel" : "pending");
+        h += '<tr><td>' + esc(String(o.id).slice(0,8)) + '</td>' +
+             '<td>₹' + ((o.amount_paise || 0)/100).toFixed(0) + '</td>' +
+             '<td><span class="pill ' + cls + '">' + esc(o.status) + '</span></td>' +
+             '<td>' + esc(o.upi_reference || "—") + '</td>' +
+             '<td>' + esc((o.created_at || "").slice(0,10)) + '</td><td class="row-actions">';
+        if(isSuper && st !== "paid"){
+          h += '<button class="btn sm" data-verify="' + esc(o.id) + '">भुगतान जाँचें</button>';
+        }
+        h += '</td></tr>';
+      });
+      box.innerHTML = h + '</table>';
+    }).catch(function(){ box.innerHTML = '<div class="empty">लोड नहीं हो पाया।</div>'; });
+  }
+
+  document.addEventListener("click", function(e){
+    var v = e.target.closest("[data-verify]");
+    if(v && isSuper){
+      var oid = v.getAttribute("data-verify");
+      var utr = prompt("UPI का UTR / Reference नंबर डालिए (खाली भी छोड़ सकते हैं):", "");
+      if(utr === null) return;
+      api("/api/admin/orders/" + encodeURIComponent(oid) + "/verify", {
+        method:"POST",
+        body: JSON.stringify({ utr: utr })
+      }).then(function(r){
+        if(r.ok){
+          var g = (r.data && r.data.granted) || [];
+          say("भुगतान दर्ज हो गया। access: " + (g.join(", ") || "पहले से था"), true);
+          loadOrders();
+        } else {
+          say((r.data && r.data.message) || "नहीं हो पाया।", false);
+        }
+      });
+    }
+  });
+
+  function loadContent(){
+    var box = document.getElementById("contentBox");
+    api("/api/admin/content").then(function(r){
+      var list = (r.data && r.data.items) || [];
+      if(!list.length){ box.innerHTML = '<div class="empty">अभी कोई फ़ाइल नहीं।</div>'; return; }
+      var h = '<table class="tbl"><tr><th>शीर्षक</th><th>प्रकार</th><th>आकार</th><th>तारीख</th></tr>';
+      list.forEach(function(i){
+        h += '<tr><td>' + esc(i.title) + '</td><td>' + esc(i.kind) + '</td>' +
+             '<td>' + (i.size_bytes ? Math.round(i.size_bytes/1024) + " KB" : "—") + '</td>' +
+             '<td>' + esc((i.created_at || "").slice(0,10)) + '</td></tr>';
+      });
+      box.innerHTML = h + '</table>';
+    }).catch(function(){ box.innerHTML = '<div class="empty">लोड नहीं हो पाया।</div>'; });
+  }
+
+  document.getElementById("uploadForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(!isSuper){ say("सिर्फ़ Super Admin अपलोड कर सकता है।", false); return; }
+    var f = document.getElementById("fileInput").files[0];
+    if(!f){ say("पहले फ़ाइल चुनिए।", false); return; }
+
+    var fd = new FormData();
+    fd.append("file", f);
+    fd.append("title", document.getElementById("titleInput").value || f.name);
+    fd.append("kind", document.getElementById("kindInput").value);
+
+    var btn = document.getElementById("uploadBtn");
+    btn.disabled = true; btn.textContent = "अपलोड हो रहा है...";
+
+    api("/api/admin/content/upload", { method:"POST", body: fd }).then(function(r){
+      if(r.ok){ say("फ़ाइल अपलोड हो गई।", true); document.getElementById("uploadForm").reset(); loadContent(); }
+      else { say((r.data && r.data.message) || "अपलोड नहीं हुआ।", false); }
+    }).catch(function(){ say("अपलोड नहीं हुआ।", false); })
+      .then(function(){ btn.disabled = false; btn.textContent = "अपलोड करें"; });
+  });
+
+  function loadAdmins(){
+    var box = document.getElementById("adminsBox");
+    api("/api/admin/admins").then(function(r){
+      var list = (r.data && r.data.admins) || [];
+      if(!list.length){ box.innerHTML = '<div class="empty">कोई एडमिन नहीं।</div>'; return; }
+      var h = '<table class="tbl"><tr><th>ईमेल</th><th>भूमिका</th><th>स्थिति</th></tr>';
+      list.forEach(function(a){
+        h += '<tr><td>' + esc(a.email) + '</td><td>' + esc(a.role) + '</td>' +
+             '<td>' + (a.is_active ? '<span class="pill paid">चालू</span>' : '<span class="pill cancel">बंद</span>') + '</td></tr>';
+      });
+      box.innerHTML = h + '</table>';
+    }).catch(function(){ box.innerHTML = '<div class="empty">लोड नहीं हो पाया।</div>'; });
+  }
+
+  document.getElementById("adminForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(!isSuper){ say("सिर्फ़ Super Admin एडमिन जोड़ सकता है।", false); return; }
+    var btn = document.getElementById("adminBtn");
+    btn.disabled = true;
+    api("/api/admin/admins", {
+      method:"POST",
+      body: JSON.stringify({
+        email: document.getElementById("adminEmail").value.trim(),
+        password: document.getElementById("adminPass").value
+      })
+    }).then(function(r){
+      if(r.ok){ say("एडमिन जोड़ दिया गया।", true); document.getElementById("adminForm").reset(); loadAdmins(); }
+      else { say((r.data && r.data.message) || "नहीं जुड़ा।", false); }
+    }).catch(function(){ say("नहीं जुड़ा।", false); })
+      .then(function(){ btn.disabled = false; });
+  });
+
+  function loadAudit(){
+    var box = document.getElementById("auditBox");
+    api("/api/admin/audit").then(function(r){
+      var list = (r.data && r.data.entries) || [];
+      if(!list.length){ box.innerHTML = '<div class="empty">अभी कुछ दर्ज नहीं।</div>'; return; }
+      var h = '<table class="tbl"><tr><th>कब</th><th>किसने</th><th>क्या</th></tr>';
+      list.forEach(function(a){
+        h += '<tr><td>' + esc((a.created_at || "").replace("T"," ").slice(0,16)) + '</td>' +
+             '<td>' + esc(a.actor_email) + '</td>' +
+             '<td>' + esc(a.action) + '</td></tr>';
+      });
+      box.innerHTML = h + '</table>';
+    }).catch(function(){ box.innerHTML = '<div class="empty">लोड नहीं हो पाया।</div>'; });
+  }
+
+  function loadSettings(){
+    api("/api/admin/settings").then(function(r){
+      var s = (r.data && r.data.settings) || {};
+      ["site_name","contact_email","contact_whatsapp","book_price_paise","ebook_price_paise"].forEach(function(k){
+        var el = document.getElementById("s_" + k);
+        if(el && s[k] !== undefined) el.value = s[k];
+      });
+    }).catch(function(){});
+  }
+
+  document.getElementById("settingsForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(!isSuper){ say("सिर्फ़ Super Admin सेटिंग्स बदल सकता है।", false); return; }
+    var btn = document.getElementById("settingsBtn");
+    btn.disabled = true;
+
+    var body = {};
+    ["site_name","contact_email","contact_whatsapp","book_price_paise","ebook_price_paise"].forEach(function(k){
+      var el = document.getElementById("s_" + k);
+      if(el) body[k] = el.value;
+    });
+
+    api("/api/admin/settings", { method:"PATCH", body: JSON.stringify(body) })
+      .then(function(r){
+        say(r.ok ? "सेटिंग्स सेव हो गईं।" : ((r.data && r.data.message) || "सेव नहीं हुईं।"), r.ok);
+      })
+      .catch(function(){ say("सेव नहीं हुईं।", false); })
+      .then(function(){ btn.disabled = false; });
+  });
+
+  api("/api/admin/me").then(function(r){
+    if(r.ok && r.data && r.data.user){
+      var rl = r.data.user.role || role;
+      roleEl.textContent = (rl === "super_admin") ? "SUPER ADMIN" : "ADMIN (read-only)";
+      roleEl.className = "badge " + (rl === "super_admin" ? "super" : "admin");
+      isSuper = (rl === "super_admin");
+    }
+  }).catch(function(){});
+
+  loadCustomers();
+})();
+</script>
+
+</body>
+</html>
