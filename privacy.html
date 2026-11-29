@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="गोपनीयता नीति — TM & Psychology Reload 2.0">
+<title>गोपनीयता नीति | TM &amp; PSYCHOLOGY RELOAD 2.0</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;background:#080d19;color:#e8edf5;line-height:1.85}
+  a{color:#e8bd62;text-decoration:none}
+  .wrap{width:min(820px,92%);margin:auto}
+
+  header{background:#0d1424;border-bottom:1px solid #263249;position:sticky;top:0;z-index:10}
+  .nav{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0}
+  .brand{color:#e8bd62;font-weight:bold;letter-spacing:1px;font-size:14px}
+  .brand small{display:block;color:#b8c4d8;font-size:10px;letter-spacing:2px}
+  .nav a.back{border:1px solid #e8bd62;color:#e8bd62;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:bold}
+
+  main{padding:34px 0 60px}
+  h1{font-size:clamp(23px,4vw,32px);color:#f2c66d;margin-bottom:8px}
+  .updated{color:#8798ad;font-size:13px;margin-bottom:26px}
+  h2{font-size:17px;color:#e8bd62;margin:28px 0 10px}
+  p{color:#c8d3e2;font-size:15px;margin-bottom:12px}
+  ul{margin:0 0 14px 22px}
+  li{color:#c8d3e2;font-size:15px;margin-bottom:7px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #22304a;color:#c8d3e2}
+  th{color:#e8bd62;font-size:13px}
+  .box{background:#111c2e;border:1px solid #2b3f5a;border-radius:10px;padding:16px 18px;margin:18px 0}
+  .box p{margin:0;font-size:14.5px}
+  .safe{background:#10241a;border:1px solid #2c6b48;border-radius:10px;padding:16px 18px;margin:18px 0;color:#a8e6b0;font-size:14.5px}
+
+  footer{text-align:center;padding:26px 15px;background:#050912;border-top:1px solid #263249;color:#8fa0b8;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      TM • TRADING EDUCATION
+      <small>TM &amp; PSYCHOLOGY RELOAD 2.0</small>
+    </a>
+    <a class="back" href="index.html">← मुख्य पेज</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>गोपनीयता नीति</h1>
+  <p class="updated">अंतिम अद्यतन: 29 नवंबर 2026</p>
+
+  <p>
+    हम आपकी जानकारी की सुरक्षा को गंभीरता से लेते हैं। यह पेज बताता है कि
+    हम कौन सी जानकारी लेते हैं, क्यों लेते हैं, और क्या कभी नहीं लेते।
+  </p>
+
+  <h2>1. हम क्या जानकारी लेते हैं</h2>
+  <table>
+    <tr><th>जानकारी</th><th>क्यों</th></tr>
+    <tr><td>ईमेल पता</td><td>अकाउंट बनाने और लॉगिन के लिए</td></tr>
+    <tr><td>पासवर्ड (एन्क्रिप्टेड रूप में)</td><td>लॉगिन की सुरक्षा के लिए</td></tr>
+    <tr><td>नाम, फ़ोन, देश, समय क्षेत्र</td><td>सिर्फ़ आपकी प्रोफ़ाइल में — आप भरें तो</td></tr>
+    <tr><td>ऑर्डर की जानकारी</td><td>क्या खरीदा, कब, कितने में</td></tr>
+    <tr><td>डिलीवरी का पता</td><td>छपी किताब भेजने के लिए</td></tr>
+    <tr><td>UPI का UTR / संदर्भ संख्या</td><td>भुगतान की पुष्टि के लिए</td></tr>
+    <tr><td>लॉगिन का समय और डिवाइस</td><td>सुरक्षा — कहाँ-कहाँ लॉगिन है</td></tr>
+  </table>
+
+  <div class="safe">
+    <b>हम कभी नहीं लेते:</b> UPI PIN, कार्ड नंबर, CVV, बैंक पासवर्ड,
+    या आपके बैंक का लॉगिन। भुगतान आपके अपने UPI ऐप में होता है —
+    वह जानकारी हमारे सिस्टम तक कभी नहीं पहुँचती।
+  </div>
+
+  <h2>2. पासवर्ड कैसे रखा जाता है</h2>
+  <p>
+    आपका पासवर्ड हम कभी सीधे नहीं रखते। उसे एक सुरक्षित तरीक़े
+    (PBKDF2-SHA256, 1 लाख बार) से बदलकर रखा जाता है। इससे कोई हमारा
+    डेटाबेस देख भी ले तो आपका पासवर्ड नहीं पढ़ सकता।
+  </p>
+
+  <h2>3. जानकारी किसे नहीं दी जाती</h2>
+  <ul>
+    <li>हम आपकी जानकारी किसी को बेचते नहीं।</li>
+    <li>विज्ञापन कंपनियों को आपका ईमेल या फ़ोन नहीं दिया जाता।</li>
+    <li>कानूनी आदेश के अलावा किसी बाहरी व्यक्ति को नहीं दिया जाता।</li>
+  </ul>
+
+  <h2>4. कौन सी सेवाएँ इस्तेमाल होती हैं</h2>
+  <ul>
+    <li><b>Cloudflare</b> — वेबसाइट, सर्वर और डेटाबेस होस्टिंग</li>
+    <li><b>Google</b> — सिर्फ़ तब, जब आप खुद "Google से लॉगिन" चुनें</li>
+  </ul>
+  <p>
+    Google से लॉगिन करने पर हमें सिर्फ़ आपका नाम, ईमेल और प्रोफ़ाइल चित्र
+    मिलता है। हम आपके Google खाते की कोई और जानकारी नहीं देख सकते।
+  </p>
+
+  <h2>5. कुकीज़ और ब्राउज़र स्टोरेज</h2>
+  <p>
+    हम लॉगिन बनाए रखने के लिए ब्राउज़र में एक सुरक्षा टोकन रखते हैं।
+    यह आपके डिवाइस पर ही रहता है। हम कोई विज्ञापन कुकी नहीं लगाते।
+    लॉगआउट करने पर वह हट जाता है।
+  </p>
+
+  <h2>6. आपके अधिकार</h2>
+  <ul>
+    <li>अपनी जानकारी देख सकते हैं — प्रोफ़ाइल पेज से</li>
+    <li>उसे बदल सकते हैं — कभी भी</li>
+    <li>पासवर्ड बदल सकते हैं — सेटिंग्स से</li>
+    <li>सभी डिवाइस से लॉगआउट कर सकते हैं</li>
+    <li>अकाउंट हटाने के लिए हमसे संपर्क कर सकते हैं</li>
+  </ul>
+
+  <h2>7. जानकारी कितने समय तक रहती है</h2>
+  <p>
+    जब तक आपका अकाउंट चालू है, तब तक आपकी जानकारी रहती है। अकाउंट हटाने
+    पर व्यक्तिगत जानकारी हटा दी जाती है। ऑर्डर और भुगतान का रिकॉर्ड
+    लेखा-जोखा के लिए कुछ समय तक रखा जा सकता है।
+  </p>
+
+  <h2>8. सुरक्षा</h2>
+  <ul>
+    <li>पूरी वेबसाइट HTTPS पर चलती है।</li>
+    <li>हर अनुरोध पर लॉगिन की जाँच होती है।</li>
+    <li>ग़लत पासवर्ड की कोशिशों पर रोक लग जाती है।</li>
+    <li>सिर्फ़ हमारी वेबसाइट ही सर्वर से बात कर सकती है।</li>
+  </ul>
+
+  <h2>9. बच्चों के बारे में</h2>
+  <p>
+    यह वेबसाइट 18 वर्ष से कम उम्र के लोगों के लिए नहीं है। हम जान-बूझकर
+    बच्चों की जानकारी नहीं लेते।
+  </p>
+
+  <h2>10. संपर्क</h2>
+  <p>
+    गोपनीयता से जुड़ा कोई सवाल हो तो
+    <a href="index.html#contact">संपर्क पेज</a> से हमसे जुड़िए।
+  </p>
+
+  <div class="box">
+    <p>
+      यह नीति बदल सकती है। बदलाव इसी पेज पर प्रकाशित किए जाएँगे।
+    </p>
+  </div>
+
+  <p style="margin-top:26px;font-size:13px;color:#8798ad">
+    <a href="terms.html">नियम और शर्तें</a> &nbsp;•&nbsp;
+    <a href="refund.html">रिफंड नीति</a> &nbsp;•&nbsp;
+    <a href="index.html">मुख्य पेज</a>
+  </p>
+</main>
+
+<footer>
+  <p><strong>TM • TRADING EDUCATION</strong></p>
+  <p>© 2026 TM &amp; PSYCHOLOGY RELOAD 2.0 — केवल शैक्षिक सामग्री। निवेश सलाह नहीं।</p>
+</footer>
+
+</body>
+</html>
