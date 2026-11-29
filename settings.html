@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<meta name="robots" content="noindex, nofollow">
+<title>सेटिंग्स | TM &amp; PSYCHOLOGY RELOAD 2.0</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;background:#080d19;color:#f5f5f5;line-height:1.7}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(720px,92%);margin:auto}
+
+  header{background:#0d1424;border-bottom:1px solid #263249;position:sticky;top:0;z-index:20}
+  .nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0}
+  .brand{color:#e8bd62;font-weight:bold;letter-spacing:1px;font-size:15px}
+  .brand small{display:block;color:#b8c4d8;font-size:10px;letter-spacing:2px}
+  .nav a.back{border:1px solid #e8bd62;color:#e8bd62;padding:8px 13px;border-radius:6px;font-size:13px;font-weight:bold}
+
+  main{padding:26px 0 50px}
+  h1{font-size:clamp(21px,4vw,27px);color:#f2c66d;margin-bottom:20px}
+  h2{font-size:16px;color:#e8bd62;margin-bottom:12px}
+
+  .msg{margin:12px 0;padding:12px 14px;border-radius:9px;font-size:14px;display:none}
+  .msg.show{display:block}
+  .msg.ok{background:#14301f;border:1px solid #2c6b48;color:#a8e6b0}
+  .msg.err{background:#331616;border:1px solid #6b2c2c;color:#ff9999}
+
+  .card{background:#111c2e;border:1px solid #26364d;border-radius:12px;padding:20px;margin-bottom:16px}
+  label{display:block;font-size:13px;color:#aebbd0;margin:14px 0 6px}
+  label:first-child{margin-top:0}
+  input{
+    width:100%;padding:12px;border:1px solid #30405a;border-radius:9px;
+    background:#0b1524;color:#fff;font-size:15px;font-family:inherit;outline:none
+  }
+  input:focus{border-color:#e8bd62}
+
+  .btn{
+    display:inline-block;padding:13px 20px;margin-top:18px;border:0;border-radius:9px;
+    background:#e8bd62;color:#101827;font-size:14px;font-weight:bold;cursor:pointer;font-family:inherit
+  }
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .btn.ghost{background:transparent;border:1px solid #e8bd62;color:#e8bd62}
+  .btn.danger{background:transparent;border:1px solid #b4534f;color:#ff9999}
+
+  .line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+  .tag{display:inline-block;padding:3px 11px;border-radius:20px;font-size:11px;font-weight:bold}
+  .tag.ok{background:#14301f;border:1px solid #2c6b48;color:#49d69b}
+  .tag.no{background:#331616;border:1px solid #6b2c2c;color:#ff9999}
+
+  .sess{font-size:13px;padding:10px 0;border-bottom:1px solid #1a2739}
+  .sess:last-child{border-bottom:0}
+  .sess b{color:#f5f5f5}
+  .sess span{color:#8798ad}
+
+  .hint{color:#7d8b9e;font-size:12px;margin-top:8px}
+  footer{text-align:center;padding:24px 14px;background:#050912;border-top:1px solid #263249;color:#8fa0b8;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      TM • TRADING EDUCATION
+      <small>TM &amp; PSYCHOLOGY RELOAD 2.0</small>
+    </a>
+    <a class="back" href="dashboard.html">← मेरा अकाउंट</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>सेटिंग्स और सुरक्षा</h1>
+
+  <div class="msg" id="msg"></div>
+
+  <div class="card">
+    <h2>पासवर्ड बदलें</h2>
+    <form id="pwForm">
+      <label for="cur">पुराना पासवर्ड</label>
+      <input id="cur" type="password" autocomplete="current-password" required maxlength="128">
+
+      <label for="nw">नया पासवर्ड (12 अक्षर से ज़्यादा)</label>
+      <input id="nw" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+
+      <label for="nw2">नया पासवर्ड दोबारा</label>
+      <input id="nw2" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+
+      <button class="btn" id="pwBtn" type="submit">पासवर्ड बदलें</button>
+      <p class="hint">पासवर्ड बदलने पर बाक़ी सभी जगह से logout हो जाएगा।</p>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Google अकाउंट</h2>
+    <div class="line">
+      <div>
+        <b id="gEmail">जाँच हो रही है...</b>
+        <div class="hint" id="gHint">Google से login करने के लिए जोड़ें।</div>
+      </div>
+      <span class="tag no" id="gTag">—</span>
+    </div>
+
+    <button class="btn" id="gLinkBtn" style="display:none">Google जोड़ें</button>
+    <button class="btn danger" id="gUnlinkBtn" style="display:none">Google हटाएँ</button>
+  </div>
+
+  <div class="card">
+    <h2>जहाँ-जहाँ login है</h2>
+    <div id="sessBox" class="hint">लोड हो रहा है...</div>
+    <button class="btn ghost" id="revokeBtn">बाक़ी सब जगह से logout</button>
+  </div>
+</main>
+
+<footer>
+  <p><strong>TM • TRADING EDUCATION</strong></p>
+  <p>© 2026 TM &amp; PSYCHOLOGY RELOAD 2.0</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var API = "https://tm-psychology-reload-api.tradershivam251-7cc.workers.dev";
+  var TOKEN_KEY = "tm_auth_token";
+
+  var msg = document.getElementById("msg");
+
+  function token(){
+    return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
+  }
+
+  function say(text, ok){
+    msg.textContent = text;
+    msg.className = "msg show " + (ok ? "ok" : "err");
+    if(ok){ setTimeout(function(){ msg.className = "msg"; }, 4000); }
+  }
+
+  var t = token();
+  if(!t){ location.replace("login.html"); return; }
+
+  function call(path, opts){
+    opts = opts || {};
+    opts.headers = opts.headers || {};
+    opts.headers["Authorization"] = "Bearer " + t;
+    if(opts.body){ opts.headers["Content-Type"] = "application/json"; }
+    opts.cache = "no-store";
+    return fetch(API + path, opts).then(function(r){
+      if(r.status === 401){ sessionStorage.clear(); localStorage.clear(); location.replace("login.html"); throw new Error("unauth"); }
+      return r.json().then(function(d){ return { ok:r.ok, data:d }; });
+    });
+  }
+
+  document.getElementById("pwForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    var cur = document.getElementById("cur").value;
+    var nw = document.getElementById("nw").value;
+    var nw2 = document.getElementById("nw2").value;
+
+    if(nw !== nw2){ say("दोनों नए पासवर्ड एक जैसे नहीं हैं।", false); return; }
+    if(nw.length < 12){ say("नया पासवर्ड 12 अक्षर से बड़ा होना चाहिए।", false); return; }
+
+    var btn = document.getElementById("pwBtn");
+    btn.disabled = true;
+    btn.textContent = "बदला जा रहा है...";
+
+    call("/api/account/password", {
+      method:"POST",
+      body: JSON.stringify({ current_password: cur, new_password: nw })
+    }).then(function(r){
+      if(r.ok && r.data.success){
+        say("पासवर्ड बदल गया। अब दोबारा login कीजिए।", true);
+        document.getElementById("pwForm").reset();
+        setTimeout(function(){
+          sessionStorage.clear();
+          localStorage.clear();
+          location.replace("login.html");
+        }, 1600);
+      } else {
+        say((r.data && r.data.message) || "पासवर्ड नहीं बदला।", false);
+      }
+    }).catch(function(){
+      say("सर्वर से संपर्क नहीं हो पाया।", false);
+    }).then(function(){
+      btn.disabled = false;
+      btn.textContent = "पासवर्ड बदलें";
+    });
+  });
+
+  function loadGoogle(){
+    call("/api/auth/google/link/status").then(function(r){
+      var linked = !!(r.data && r.data.linked);
+      var gEmail = (r.data && r.data.google_email) || "";
+
+      document.getElementById("gTag").textContent = linked ? "जुड़ा है" : "नहीं जुड़ा";
+      document.getElementById("gTag").className = "tag " + (linked ? "ok" : "no");
+      document.getElementById("gEmail").textContent = linked ? (gEmail || "Google अकाउंट") : "Google अकाउंट नहीं जुड़ा";
+      document.getElementById("gHint").textContent = linked
+        ? "Google से सीधे login कर सकते हैं।"
+        : "Google से login करने के लिए जोड़ें।";
+
+      document.getElementById("gLinkBtn").style.display = linked ? "none" : "inline-block";
+      document.getElementById("gUnlinkBtn").style.display = linked ? "inline-block" : "none";
+    }).catch(function(){
+      document.getElementById("gEmail").textContent = "जानकारी नहीं मिली";
+    });
+  }
+
+  document.getElementById("gLinkBtn").addEventListener("click", function(){
+    var btn = this;
+    btn.disabled = true;
+    call("/api/auth/google/link/start", { method:"POST" }).then(function(r){
+      if(r.ok && r.data && r.data.auth_url){
+        window.location.assign(r.data.auth_url);
+      } else if(r.ok && r.data && r.data.linked){
+        say("Google पहले से जुड़ा है।", true);
+        loadGoogle();
+      } else {
+        say((r.data && r.data.message) || "Google जोड़ना शुरू नहीं हो पाया।", false);
+      }
+    }).catch(function(){
+      say("सर्वर से संपर्क नहीं हो पाया।", false);
+    }).then(function(){ btn.disabled = false; });
+  });
+
+  document.getElementById("gUnlinkBtn").addEventListener("click", function(){
+    if(!confirm("Google अकाउंट हटाना है? इसके बाद Google से login नहीं होगा।")) return;
+    var btn = this;
+    btn.disabled = true;
+    call("/api/auth/google/unlink", { method:"POST" }).then(function(r){
+      if(r.ok && r.data.success){ say("Google अकाउंट हटा दिया गया।", true); loadGoogle(); }
+      else { say((r.data && r.data.message) || "नहीं हटाया जा सका।", false); }
+    }).catch(function(){
+      say("सर्वर से संपर्क नहीं हो पाया।", false);
+    }).then(function(){ btn.disabled = false; });
+  });
+
+  function loadSessions(){
+    var box = document.getElementById("sessBox");
+    call("/api/sessions").then(function(r){
+      var list = (r.data && r.data.sessions) || [];
+      if(!list.length){ box.innerHTML = "कोई session नहीं।"; return; }
+      var h = "";
+      list.forEach(function(s){
+        h += '<div class="sess"><b>' + (s.current ? "यह डिवाइस" : "दूसरा डिवाइस") + '</b><br>' +
+             '<span>' + (s.created_at || "").replace("T"," ").slice(0,16) +
+             (s.expires_at ? " • समाप्त: " + String(s.expires_at).replace("T"," ").slice(0,16) : "") +
+             '</span></div>';
+      });
+      box.innerHTML = h;
+    }).catch(function(){ box.innerHTML = "जानकारी नहीं मिली।"; });
+  }
+
+  document.getElementById("revokeBtn").addEventListener("click", function(){
+    if(!confirm("बाक़ी सभी जगह से logout कर दें?")) return;
+    var btn = this;
+    btn.disabled = true;
+    call("/api/sessions/revoke-others", { method:"POST" }).then(function(r){
+      if(r.ok && r.data.success){ say("बाक़ी सभी जगह से logout हो गया।", true); loadSessions(); }
+      else { say((r.data && r.data.message) || "नहीं हो पाया।", false); }
+    }).catch(function(){
+      say("सर्वर से संपर्क नहीं हो पाया।", false);
+    }).then(function(){ btn.disabled = false; });
+  });
+
+  loadGoogle();
+  loadSessions();
+})();
+</script>
+
+</body>
+</html>
