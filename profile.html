@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<meta name="robots" content="noindex, nofollow">
+<title>प्रोफ़ाइल | TM &amp; PSYCHOLOGY RELOAD 2.0</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;background:#080d19;color:#f5f5f5;line-height:1.7}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(720px,92%);margin:auto}
+
+  header{background:#0d1424;border-bottom:1px solid #263249;position:sticky;top:0;z-index:20}
+  .nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0}
+  .brand{color:#e8bd62;font-weight:bold;letter-spacing:1px;font-size:15px}
+  .brand small{display:block;color:#b8c4d8;font-size:10px;letter-spacing:2px}
+  .nav a.back{border:1px solid #e8bd62;color:#e8bd62;padding:8px 13px;border-radius:6px;font-size:13px;font-weight:bold}
+
+  main{padding:26px 0 50px}
+  h1{font-size:clamp(21px,4vw,27px);color:#f2c66d;margin-bottom:6px}
+  .sub{color:#aebbd0;font-size:14px;margin-bottom:20px}
+
+  .msg{margin:12px 0;padding:12px 14px;border-radius:9px;font-size:14px;display:none}
+  .msg.show{display:block}
+  .msg.ok{background:#14301f;border:1px solid #2c6b48;color:#a8e6b0}
+  .msg.err{background:#331616;border:1px solid #6b2c2c;color:#ff9999}
+
+  .card{background:#111c2e;border:1px solid #26364d;border-radius:12px;padding:20px}
+  label{display:block;font-size:13px;color:#aebbd0;margin:16px 0 6px}
+  label:first-child{margin-top:0}
+  input,textarea,select{
+    width:100%;padding:12px;border:1px solid #30405a;border-radius:9px;
+    background:#0b1524;color:#fff;font-size:15px;font-family:inherit;outline:none
+  }
+  input:focus,textarea:focus,select:focus{border-color:#e8bd62}
+  textarea{min-height:90px;resize:vertical}
+
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .btn{
+    display:block;width:100%;margin-top:22px;padding:14px;border:0;border-radius:9px;
+    background:#e8bd62;color:#101827;font-size:15px;font-weight:bold;cursor:pointer;font-family:inherit
+  }
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .btn.ghost{background:transparent;border:1px solid #e8bd62;color:#e8bd62;margin-top:10px}
+
+  .hint{color:#7d8b9e;font-size:12px;margin-top:6px}
+  footer{text-align:center;padding:24px 14px;background:#050912;border-top:1px solid #263249;color:#8fa0b8;font-size:12px}
+
+  @media(max-width:560px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      TM • TRADING EDUCATION
+      <small>TM &amp; PSYCHOLOGY RELOAD 2.0</small>
+    </a>
+    <a class="back" href="dashboard.html">← मेरा अकाउंट</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>मेरी प्रोफ़ाइल</h1>
+  <p class="sub">यह जानकारी सिर्फ़ आपको दिखती है।</p>
+
+  <div class="msg" id="msg"></div>
+
+  <div class="card">
+    <form id="f">
+      <label for="full_name">पूरा नाम</label>
+      <input id="full_name" type="text" maxlength="80" placeholder="आपका पूरा नाम">
+
+      <label for="display_name">दिखने वाला नाम</label>
+      <input id="display_name" type="text" maxlength="40" placeholder="छोटा नाम">
+
+      <div class="row2">
+        <div>
+          <label for="phone">फ़ोन</label>
+          <input id="phone" type="tel" maxlength="20" placeholder="+91...">
+        </div>
+        <div>
+          <label for="country">देश</label>
+          <input id="country" type="text" maxlength="60" placeholder="India">
+        </div>
+      </div>
+
+      <label for="timezone">समय क्षेत्र</label>
+      <select id="timezone">
+        <option value="">चुनिए</option>
+        <option value="Asia/Kolkata">भारत — Asia/Kolkata</option>
+        <option value="Asia/Dubai">दुबई — Asia/Dubai</option>
+        <option value="Asia/Singapore">सिंगापुर — Asia/Singapore</option>
+        <option value="Europe/London">लंदन — Europe/London</option>
+        <option value="America/New_York">न्यूयॉर्क — America/New_York</option>
+      </select>
+
+      <label for="bio">अपने बारे में</label>
+      <textarea id="bio" maxlength="400" placeholder="कुछ भी लिखिए..."></textarea>
+
+      <button class="btn" id="saveBtn" type="submit">सेव करें</button>
+      <a class="btn ghost" href="settings.html">पासवर्ड और सुरक्षा →</a>
+    </form>
+  </div>
+</main>
+
+<footer>
+  <p><strong>TM • TRADING EDUCATION</strong></p>
+  <p>© 2026 TM &amp; PSYCHOLOGY RELOAD 2.0</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var API = "https://tm-psychology-reload-api.tradershivam251-7cc.workers.dev";
+  var TOKEN_KEY = "tm_auth_token";
+
+  var msg = document.getElementById("msg");
+  var fields = ["full_name","display_name","phone","country","timezone","bio"];
+
+  function token(){
+    return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
+  }
+
+  function say(text, ok){
+    msg.textContent = text;
+    msg.className = "msg show " + (ok ? "ok" : "err");
+    if(ok){ setTimeout(function(){ msg.className = "msg"; }, 4000); }
+  }
+
+  var t = token();
+  if(!t){ location.replace("login.html"); return; }
+
+  function load(){
+    fetch(API + "/api/profile", {
+      headers: { "Authorization": "Bearer " + t },
+      cache: "no-store"
+    }).then(function(r){
+      if(r.status === 401){ sessionStorage.clear(); localStorage.clear(); location.replace("login.html"); return null; }
+      return r.json();
+    }).then(function(d){
+      if(!d || !d.success || !d.profile) return;
+      fields.forEach(function(k){
+        var el = document.getElementById(k);
+        if(el && d.profile[k] != null) el.value = d.profile[k];
+      });
+    }).catch(function(){
+      say("प्रोफ़ाइल लोड नहीं हो पाई।", false);
+    });
+  }
+
+  document.getElementById("f").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    var body = {};
+    fields.forEach(function(k){
+      var el = document.getElementById(k);
+      if(el) body[k] = el.value.trim();
+    });
+
+    var btn = document.getElementById("saveBtn");
+    btn.disabled = true;
+    btn.textContent = "सेव हो रहा है...";
+
+    fetch(API + "/api/profile", {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + t
+      },
+      body: JSON.stringify(body),
+      cache: "no-store"
+    }).then(function(r){
+      return r.json().then(function(d){ return { ok:r.ok, data:d }; });
+    }).then(function(res){
+      if(res.ok && res.data.success){ say("प्रोफ़ाइल सेव हो गई।", true); }
+      else { say((res.data && res.data.message) || "सेव नहीं हुई।", false); }
+    }).catch(function(){
+      say("सर्वर से संपर्क नहीं हो पाया।", false);
+    }).then(function(){
+      btn.disabled = false;
+      btn.textContent = "सेव करें";
+    });
+  });
+
+  load();
+})();
+</script>
+
+</body>
+</html>
