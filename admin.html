@@ -228,7 +228,7 @@
   }
 
   document.getElementById("logoutBtn").addEventListener("click", function(){
-    api("/api/admin/logout", { method:"POST" }).catch(function(){}).then(function(){
+   api(isSuper ? "/api/super-admin/logout" : "/api/admin/logout", { method:"POST" }).catch(function(){}).then(function(){
       sessionStorage.removeItem(TOKEN_KEY);
       sessionStorage.removeItem(ROLE_KEY);
       sessionStorage.removeItem(EMAIL_KEY);
@@ -452,7 +452,7 @@
       .then(function(){ btn.disabled = false; });
   });
 
-  api("/api/admin/me").then(function(r){
+   api(isSuper ? "/api/super-admin/me" : "/api/admin/me").then(function(r){
     if(r.ok && r.data && r.data.user){
       var rl = r.data.user.role || role;
       roleEl.textContent = (rl === "super_admin") ? "SUPER ADMIN" : "ADMIN (read-only)";
