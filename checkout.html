@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<meta name="robots" content="noindex, nofollow">
+<title>ऑर्डर | TM &amp; PSYCHOLOGY RELOAD 2.0</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;background:#080d19;color:#f5f5f5;line-height:1.7}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(720px,92%);margin:auto}
+
+  header{background:#0d1424;border-bottom:1px solid #263249;position:sticky;top:0;z-index:20}
+  .nav{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0}
+  .brand{color:#e8bd62;font-weight:bold;letter-spacing:1px;font-size:14px}
+  .brand small{display:block;color:#b8c4d8;font-size:10px;letter-spacing:2px}
+  .nav a.back{border:1px solid #e8bd62;color:#e8bd62;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:bold}
+
+  main{padding:24px 0 60px}
+  h1{font-size:clamp(20px,4vw,27px);color:#f2c66d;margin-bottom:16px}
+
+  .card{background:#111c2e;border:1px solid #26364d;border-radius:12px;padding:18px;margin-bottom:14px}
+  .card h2{font-size:15px;color:#e8bd62;margin-bottom:12px}
+
+  .msg{margin:10px 0;padding:12px 14px;border-radius:9px;font-size:14px;display:none}
+  .msg.show{display:block}
+  .msg.ok{background:#14301f;border:1px solid #2c6b48;color:#a8e6b0}
+  .msg.err{background:#331616;border:1px solid #6b2c2c;color:#ff9999}
+
+  label{display:block;font-size:13px;color:#aebbd0;margin:13px 0 6px}
+  label:first-child{margin-top:0}
+  input,textarea{
+    width:100%;padding:12px;border:1px solid #30405a;border-radius:9px;
+    background:#0b1524;color:#fff;font-size:15px;font-family:inherit;outline:none
+  }
+  input:focus,textarea:focus{border-color:#e8bd62}
+  textarea{min-height:76px;resize:vertical}
+
+  .row{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;color:#c8d3e2}
+  .row b{color:#f5f5f5}
+  .total{border-top:1px solid #26364d;margin-top:6px;padding-top:10px;font-size:17px}
+  .total b{color:#49d69b}
+
+  .btn{
+    display:block;width:100%;margin-top:18px;padding:15px;border:0;border-radius:9px;
+    background:#e8bd62;color:#101827;font-size:16px;font-weight:bold;
+    cursor:pointer;font-family:inherit;text-align:center
+  }
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn.ghost{background:transparent;border:1px solid #e8bd62;color:#e8bd62;font-size:14px;padding:12px}
+
+  .check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13.5px;color:#c8d3e2}
+  .check input{width:20px;height:20px;flex:0 0 20px;margin-top:2px}
+
+  .paybox{background:#0f1a2a;border:1px dashed #2b4059;border-radius:12px;padding:16px;text-align:center;margin:12px 0}
+  .paybox .lbl{font-size:12px;color:#8798ad;letter-spacing:.5px}
+  .paybox .id{font-size:18px;color:#e8bd62;font-weight:bold;word-break:break-all;margin-top:4px}
+  .paybox .amt{font-size:26px;color:#49d69b;font-weight:bold;margin-top:8px}
+
+  .qrcode{margin:14px auto 6px;width:220px;height:220px;background:#fff;border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:center}
+  .qrcode img{width:100%;height:100%;display:block;border-radius:4px}
+
+  .codebox{background:#152238;border:1px solid #3a5372;border-radius:10px;padding:14px;text-align:center;margin:14px 0}
+  .codebox .lbl{font-size:12px;color:#8798ad}
+  .codebox .val{font-size:28px;letter-spacing:6px;font-weight:bold;color:#f2c66d;margin-top:4px}
+  .codebox .hint{font-size:12px;color:#9baac1;margin-top:8px;line-height:1.5}
+
+  .hide{display:none !important}
+  footer{text-align:center;padding:24px 14px;background:#050912;border-top:1px solid #263249;color:#8fa0b8;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      TM • TRADING EDUCATION
+      <small>TM &amp; PSYCHOLOGY RELOAD 2.0</small>
+    </a>
+    <a class="back" href="book.html">← किताब का पेज</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>ऑर्डर पूरा कीजिए</h1>
+
+  <div class="msg" id="msg"></div>
+
+  <div id="step1">
+
+    <div class="card">
+      <h2>आप क्या ले रहे हैं</h2>
+      <div id="productBox">लोड हो रहा है...</div>
+    </div>
+
+    <div class="card" id="shipBox">
+      <h2>डिलीवरी का पता</h2>
+      <label for="sname">पूरा नाम</label>
+      <input id="sname" type="text" maxlength="80" placeholder="जिसको किताब भेजनी है">
+
+      <label for="sphone">फ़ोन नंबर</label>
+      <input id="sphone" type="tel" maxlength="20" placeholder="10 अंकों का मोबाइल नंबर">
+
+      <label for="saddr">पूरा पता</label>
+      <textarea id="saddr" maxlength="300" placeholder="मकान, गली, शहर, राज्य, पिन कोड"></textarea>
+    </div>
+
+    <div class="card">
+      <label class="check">
+        <input type="checkbox" id="agree">
+        <span>
+          मैंने <a href="refund.html" target="_blank" style="color:#e8bd62;text-decoration:underline">रिफंड और रिटर्न नीति</a>
+          पढ़ ली है और उससे सहमत हूँ। (छपी किताब पर 48 घंटे की समय-सीमा और 50% कटौती लागू है)
+        </span>
+      </label>
+
+      <button class="btn" id="createBtn" disabled>ऑर्डर बनाइए</button>
+    </div>
+  </div>
+
+  <div id="step2" class="hide">
+
+    <div class="card">
+      <h2>भुगतान कीजिए</h2>
+      <p style="color:#aebbd0;font-size:13.5px;margin-bottom:12px">
+        QR स्कैन कीजिए या नीचे दिया बटन दबाइए। राशि पहले से भरी मिलेगी।
+      </p>
+
+      <div class="qrcode" id="qrWrap">
+        <img id="qrImg" alt="UPI QR" src="">
+      </div>
+
+      <div class="paybox">
+        <div class="lbl">UPI ID</div>
+        <div class="id" id="upiId">—</div>
+        <div class="lbl" style="margin-top:10px">राशि</div>
+        <div class="amt" id="upiAmt">—</div>
+      </div>
+
+      <a class="btn" id="upiBtn" href="#" style="text-decoration:none">UPI ऐप में खोलिए</a>
+
+      <div class="codebox">
+        <div class="lbl">आपका ऑर्डर कोड</div>
+        <div class="val" id="orderCode">—</div>
+        <div class="hint">
+          UPI ऐप में भुगतान करते समय <b>Remark / Note</b> में यही कोड लिखिए।
+          इससे हमें आपका भुगतान तुरंत पहचानने में मदद मिलेगी।
+        </div>
+      </div>
+
+      <label for="utr">UTR / Reference नंबर</label>
+      <input id="utr" type="text" maxlength="40" placeholder="जैसे 430982110223">
+      <p style="color:#7d8b9e;font-size:12px;margin-top:6px">
+        UPI ऐप में "Transaction ID" या "UTR" लिखा मिलेगा।
+      </p>
+
+      <button class="btn" id="utrBtn">भुगतान की पुष्टि भेजिए</button>
+    </div>
+  </div>
+
+  <div id="step3" class="hide">
+    <div class="card" style="text-align:center">
+      <h2 style="font-size:18px">✅ ऑर्डर दर्ज हो गया</h2>
+      <p style="color:#c8d3e2;font-size:14px;margin-top:10px">
+        हम आपका भुगतान जाँच रहे हैं। जाँच होते ही access अपने आप चालू हो जाएगा।
+      </p>
+      <p style="color:#8798ad;font-size:13px;margin-top:10px">
+        ऑर्डर कोड: <b id="doneCode" style="color:#e8bd62">—</b>
+      </p>
+      <a class="btn ghost" href="dashboard.html" style="margin-top:18px">मेरा अकाउंट खोलिए</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p><strong>TM • TRADING EDUCATION</strong></p>
+  <p>© 2026 TM &amp; PSYCHOLOGY RELOAD 2.0</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var API = "https://tm-psychology-reload-api.tradershivam251-303.workers.dev";
+  var TOKEN_KEY = "tm_auth_token";
+
+  var msg = document.getElementById("msg");
+  var step1 = document.getElementById("step1");
+  var step2 = document.getElementById("step2");
+  var step3 = document.getElementById("step3");
+  var shipBox = document.getElementById("shipBox");
+  var agree = document.getElementById("agree");
+  var createBtn = document.getElementById("createBtn");
+
+  var productCode = "physical_book";
+  var isPhysical = true;
+  var currentOrder = null;
+
+  var NAMES = {
+    physical_book: "छपी हुई किताब",
+    ebook: "eBook (PDF)"
+  };
+
+  function token(){
+    return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
+  }
+
+  function say(text, ok){
+    msg.textContent = text;
+    msg.className = "msg show " + (ok ? "ok" : "err");
+  }
+
+  function money(paise){
+    return "₹" + Math.round((Number(paise) || 0) / 100).toLocaleString("en-IN");
+  }
+
+  var t = token();
+  if(!t){ location.replace("login.html"); return; }
+
+  var params = new URLSearchParams(location.search);
+  if(params.get("product") === "ebook"){
+    productCode = "ebook";
+    isPhysical = false;
+  }
+  if(!isPhysical){ shipBox.classList.add("hide"); }
+
+  fetch(API + "/api/public/settings", { cache:"no-store" })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var s = (d && d.settings) || {};
+      var price = isPhysical ? s.book_price_paise : s.ebook_price_paise;
+      var list  = isPhysical ? s.book_list_price_paise : "";
+
+      var html = '<div class="row"><span>' + NAMES[productCode] + '</span><b>' + money(price) + '</b></div>';
+      if(isPhysical && list && Number(list) > Number(price)){
+        html += '<div class="row"><span>सूची कीमत</span><span style="text-decoration:line-through;color:#8798ad">' + money(list) + '</span></div>';
+      }
+      html += '<div class="row total"><span>कुल</span><b>' + money(price) + '</b></div>';
+      document.getElementById("productBox").innerHTML = html;
+    })
+    .catch(function(){
+      document.getElementById("productBox").innerHTML =
+        '<div class="row"><span>' + NAMES[productCode] + '</span><b>—</b></div>';
+    });
+
+  agree.addEventListener("change", function(){
+    createBtn.disabled = !agree.checked;
+  });
+
+  createBtn.addEventListener("click", function(){
+    var body = { product_code: productCode, quantity: 1 };
+
+    if(isPhysical){
+      var name = document.getElementById("sname").value.trim();
+      var phone = document.getElementById("sphone").value.replace(/\D/g, "");
+      var addr = document.getElementById("saddr").value.trim();
+
+      if(name.length < 3){ say("पूरा नाम लिखिए।", false); return; }
+      if(phone.length < 10){ say("10 अंकों का सही मोबाइल नंबर डालिए।", false); return; }
+      if(addr.length < 15){ say("पूरा पता लिखिए (मकान, गली, शहर, पिन कोड)।", false); return; }
+
+      body.shipping_name = name;
+      body.shipping_phone = phone;
+      body.shipping_address = addr;
+    }
+
+    createBtn.disabled = true;
+    createBtn.textContent = "ऑर्डर बन रहा है...";
+
+    fetch(API + "/api/orders", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + t
+      },
+      body: JSON.stringify(body),
+      cache: "no-store"
+    }).then(function(r){
+      if(r.status === 401){
+        sessionStorage.clear();
+        localStorage.clear();
+        location.replace("login.html");
+        return null;
+      }
+      return r.json().then(function(d){ return { ok:r.ok, data:d }; });
+    }).then(function(res){
+      if(!res) return;
+
+      if(!res.ok || !res.data.success){
+        say((res.data && res.data.message) || "ऑर्डर नहीं बना। दोबारा कोशिश कीजिए।", false);
+        createBtn.disabled = false;
+        createBtn.textContent = "ऑर्डर बनाइए";
+        return;
+      }
+
+      currentOrder = res.data.order;
+      var upi = res.data.upi_id || "";
+      var upiName = res.data.upi_name || "TM Psychology Reload";
+      var amount = (currentOrder.amount_paise / 100).toFixed(2);
+      var note = currentOrder.code || "";
+
+      document.getElementById("upiId").textContent = upi || "UPI ID सेट नहीं है";
+      document.getElementById("upiAmt").textContent = money(currentOrder.amount_paise);
+      document.getElementById("orderCode").textContent = note || "—";
+
+      var link = "upi://pay?pa=" + encodeURIComponent(upi)
+               + "&pn=" + encodeURIComponent(upiName)
+               + "&am=" + amount
+               + "&cu=INR"
+               + "&tn=" + encodeURIComponent("Order " + note);
+
+      document.getElementById("upiBtn").href = link;
+
+      var qr = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data="
+             + encodeURIComponent(link);
+
+      var img = document.getElementById("qrImg");
+      img.onerror = function(){
+        document.getElementById("qrWrap").style.display = "none";
+      };
+      img.src = qr;
+
+      step1.classList.add("hide");
+      step2.classList.remove("hide");
+      window.scrollTo(0, 0);
+    }).catch(function(){
+      say("सर्वर से संपर्क नहीं हो पाया।", false);
+      createBtn.disabled = false;
+      createBtn.textContent = "ऑर्डर बनाइए";
+    });
+  });
+
+  document.getElementById("utrBtn").addEventListener("click", function(){
+    var utr = document.getElementById("utr").value.trim().replace(/\s/g, "");
+    var btn = this;
+
+    if(!/^[A-Za-z0-9]{6,40}$/.test(utr)){
+      say("UTR सही नहीं लग रहा। 12 अंकों का नंबर डालिए।", false);
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "भेजा जा रहा है...";
+
+    fetch(API + "/api/orders/" + encodeURIComponent(currentOrder.id) + "/utr", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + t
+      },
+      body: JSON.stringify({ utr: utr }),
+      cache: "no-store"
+    }).then(function(r){
+      return r.json().then(function(d){ return { ok:r.ok, data:d }; });
+    }).then(function(res){
+      if(res.ok && res.data.success){
+        document.getElementById("doneCode").textContent = currentOrder.code || "—";
+        step2.classList.add("hide");
+        step3.classList.remove("hide");
+        window.scrollTo(0, 0);
+      } else {
+        say((res.data && res.data.message) || "UTR दर्ज नहीं हुआ।", false);
+        btn.disabled = false;
+        btn.textContent = "भुगतान की पुष्टि भेजिए";
+      }
+    }).catch(function(){
+      say("सर्वर से संपर्क नहीं हो पाया।", false);
+      btn.disabled = false;
+      btn.textContent = "भुगतान की पुष्टि भेजिए";
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
