@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<meta name="robots" content="noindex, nofollow">
+<title>रसीद | TM &amp; PSYCHOLOGY RELOAD 2.0</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;background:#080d19;color:#f5f5f5;line-height:1.65}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(680px,94%);margin:auto}
+
+  header{background:#0d1424;border-bottom:1px solid #263249;padding:12px 0}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{color:#e8bd62;font-weight:bold;letter-spacing:1px;font-size:13px}
+  .brand small{display:block;color:#b8c4d8;font-size:10px;letter-spacing:2px}
+  .nav a.back{border:1px solid #e8bd62;color:#e8bd62;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:bold}
+
+  main{padding:22px 0 50px}
+
+  .paper{background:#ffffff;color:#15202e;border-radius:12px;padding:26px 22px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;border-bottom:2px solid #e8bd62;padding-bottom:14px;margin-bottom:16px}
+  .shop{font-size:15px;font-weight:bold;letter-spacing:.5px;color:#0f1b2b}
+  .shop small{display:block;font-size:11px;color:#6b7a8d;letter-spacing:1.5px;font-weight:normal;margin-top:2px}
+  .doc{text-align:right}
+  .doc .t{font-size:12px;letter-spacing:2px;color:#6b7a8d}
+  .doc .n{font-size:15px;font-weight:bold;color:#0f1b2b;margin-top:2px}
+
+  table{width:100%;border-collapse:collapse;margin:6px 0 0}
+  th{text-align:left;font-size:11px;letter-spacing:1px;color:#6b7a8d;padding:8px 0;border-bottom:1px solid #dfe6ef}
+  td{padding:10px 0;font-size:14px;border-bottom:1px solid #eef2f7;vertical-align:top}
+  td.r,th.r{text-align:right}
+
+  .totals{margin-top:14px}
+  .tr{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;color:#3d4a5c}
+  .tr.grand{border-top:2px solid #e8bd62;margin-top:8px;padding-top:10px;font-size:17px;font-weight:bold;color:#0f1b2b}
+
+  .meta{margin-top:18px;font-size:13px;color:#3d4a5c}
+  .meta div{padding:4px 0}
+  .meta b{color:#0f1b2b}
+
+  .paid{display:inline-block;margin-top:14px;background:#e6f7ee;color:#0d7a44;border:1px solid #9fdcbb;border-radius:6px;padding:6px 12px;font-size:13px;font-weight:bold}
+  .pending{display:inline-block;margin-top:14px;background:#fff5e0;color:#8a5a00;border:1px solid #f0cf8e;border-radius:6px;padding:6px 12px;font-size:13px;font-weight:bold}
+
+  .foot{margin-top:20px;padding-top:14px;border-top:1px solid #dfe6ef;font-size:11.5px;color:#6b7a8d;line-height:1.7}
+
+  .actions{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+  .btn{flex:1;min-width:150px;padding:14px;border:0;border-radius:9px;background:#e8bd62;color:#101827;font-size:15px;font-weight:bold;cursor:pointer;font-family:inherit;text-align:center}
+  .btn.ghost{background:transparent;border:1px solid #e8bd62;color:#e8bd62}
+
+  .msg{background:#111c2e;border:1px solid #26364d;border-radius:10px;padding:18px;font-size:14px;color:#c8d3e2}
+  .hide{display:none !important}
+
+  @media print{
+    body{background:#fff;color:#000}
+    header,.actions,footer{display:none !important}
+    main{padding:0}
+    .wrap{width:100%}
+    .paper{box-shadow:none;border-radius:0;padding:0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      TM • TRADING EDUCATION
+      <small>TM &amp; PSYCHOLOGY RELOAD 2.0</small>
+    </a>
+    <a class="back" href="dashboard.html">← मेरा अकाउंट</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="msg" id="msg">रसीद लोड हो रही है...</div>
+
+  <div id="paperBox" class="hide">
+    <div class="paper">
+
+      <div class="top">
+        <div class="shop">
+          TM &amp; PSYCHOLOGY RELOAD 2.0
+          <small>TRADING EDUCATION</small>
+        </div>
+        <div class="doc">
+          <div class="t">भुगतान रसीद</div>
+          <div class="n" id="billNo">—</div>
+        </div>
+      </div>
+
+      <table>
+        <tr>
+          <th>विवरण</th>
+          <th class="r">राशि</th>
+        </tr>
+        <tbody id="itemsBody"></tbody>
+      </table>
+
+      <div class="totals">
+        <div class="tr grand"><span>कुल</span><span id="grand">—</span></div>
+      </div>
+
+      <div class="meta">
+        <div><b>तारीख:</b> <span id="dateTxt">—</span></div>
+        <div><b>ग्राहक:</b> <span id="custTxt">—</span></div>
+        <div><b>भुगतान का तरीक़ा:</b> UPI</div>
+        <div><b>UTR / संदर्भ संख्या:</b> <span id="utrTxt">—</span></div>
+      </div>
+
+      <div id="statusBadge"></div>
+
+      <div class="foot">
+        यह रसीद केवल भुगतान के रिकॉर्ड के लिए है। यह कोई कर (GST) बिल नहीं है।<br>
+        यह वेबसाइट केवल शैक्षिक सामग्री देती है — निवेश सलाह नहीं।
+      </div>
+
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="printBtn">प्रिंट / PDF सेव कीजिए</button>
+      <a class="btn ghost" href="dashboard.html">← मेरा अकाउंट</a>
+    </div>
+  </div>
+
+</main>
+
+<footer style="text-align:center;padding:22px 14px;background:#050912;border-top:1px solid #263249;color:#8fa0b8;font-size:12px">
+  <p><strong>TM • TRADING EDUCATION</strong></p>
+  <p>© 2026 TM &amp; PSYCHOLOGY RELOAD 2.0</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var API = "https://tm-psychology-reload-api.tradershivam251-303.workers.dev";
+  var TOKEN_KEY = "tm_auth_token";
+
+  var msg = document.getElementById("msg");
+  var paperBox = document.getElementById("paperBox");
+
+  function token(){
+    return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
+  }
+
+  function money(paise){
+    return "₹" + Math.round((Number(paise) || 0) / 100).toLocaleString("en-IN");
+  }
+
+  function dt(iso){
+    if(!iso) return "—";
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return String(iso);
+    var dd = String(d.getDate()).padStart(2, "0");
+    var mm = String(d.getMonth() + 1).padStart(2, "0");
+    var yy = d.getFullYear();
+    var hh = String(d.getHours()).padStart(2, "0");
+    var mi = String(d.getMinutes()).padStart(2, "0");
+    return dd + "/" + mm + "/" + yy + " — " + hh + ":" + mi;
+  }
+
+  function fail(text){
+    msg.textContent = text;
+    msg.classList.remove("hide");
+    paperBox.classList.add("hide");
+  }
+
+  var t = token();
+  if(!t){ location.replace("login.html"); return; }
+
+  var orderId = new URLSearchParams(location.search).get("id") || "";
+  if(!orderId){ fail("कोई ऑर्डर नहीं चुना गया। मेरा अकाउंट से ऑर्डर खोलकर रसीद देखिए।"); return; }
+
+  function get(path){
+    return fetch(API + path, {
+      headers: { "Authorization": "Bearer " + t },
+      cache: "no-store"
+    }).then(function(r){
+      if(r.status === 401){
+        sessionStorage.clear();
+        localStorage.clear();
+        location.replace("login.html");
+        return null;
+      }
+      return r.json();
+    });
+  }
+
+  Promise.all([
+    get("/api/my/orders"),
+    get("/api/public/settings"),
+    get("/api/me")
+  ]).then(function(res){
+    if(!res[0]) return;
+
+    var orders = (res[0] && res[0].orders) || [];
+    var settings = (res[1] && res[1].settings) || {};
+    var me = (res[2] && (res[2].user || res[2])) || {};
+
+    var order = null;
+    for(var i = 0; i < orders.length; i++){
+      if(orders[i].id === orderId){ order = orders[i]; break; }
+    }
+
+    if(!order){
+      fail("यह ऑर्डर नहीं मिला। हो सकता है यह किसी और अकाउंट का हो।");
+      return;
+    }
+
+    var bookPrice = Number(settings.book_price_paise) || 0;
+    var ebookPrice = Number(settings.ebook_price_paise) || 0;
+    var amount = Number(order.amount_paise) || 0;
+
+    var label = "TM & Psychology Reload 2.0 — शैक्षिक सामग्री";
+    var qty = 1;
+
+    if(bookPrice > 0 && amount % bookPrice === 0 && amount >= bookPrice){
+      qty = amount / bookPrice;
+      label = "छपी हुई किताब";
+    } else if(ebookPrice > 0 && amount % ebookPrice === 0 && amount >= ebookPrice){
+      qty = amount / ebookPrice;
+      label = "eBook (PDF)";
+    }
+
+    document.getElementById("billNo").textContent =
+      (order.id || "").slice(0, 4).toUpperCase() || "—";
+
+    document.getElementById("itemsBody").innerHTML =
+      "<tr><td>" + label + "<br><span style='font-size:12px;color:#6b7a8d'>संख्या: " + qty + "</span></td>" +
+      "<td class='r'>" + money(amount) + "</td></tr>";
+
+    document.getElementById("grand").textContent = money(amount);
+    document.getElementById("dateTxt").textContent = dt(order.created_at);
+    document.getElementById("utrTxt").textContent = order.upi_reference || "—";
+
+    var name = me.name || me.full_name || "";
+    var email = me.email || "";
+    var who = [name, email].filter(Boolean).join(" • ");
+    document.getElementById("custTxt").textContent = who || "—";
+
+    var st = String(order.status || "pending").toLowerCase();
+    var badge = document.getElementById("statusBadge");
+
+    if(st === "paid" || st === "completed" || st === "delivered"){
+      badge.className = "paid";
+      badge.textContent = "भुगतान हो गया ✅";
+    } else if(st === "cancelled" || st === "refunded"){
+      badge.className = "pending";
+      badge.textContent = "रद्द / वापस";
+    } else {
+      badge.className = "pending";
+      badge.textContent = "भुगतान की जाँच चल रही है";
+    }
+
+    msg.classList.add("hide");
+    paperBox.classList.remove("hide");
+  }).catch(function(){
+    fail("रसीद लोड नहीं हो पाई। दोबारा कोशिश कीजिए।");
+  });
+
+  document.getElementById("printBtn").addEventListener("click", function(){
+    window.print();
+  });
+})();
+</script>
+
+</body>
+</html>
