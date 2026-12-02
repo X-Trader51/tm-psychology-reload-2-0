@@ -117,7 +117,9 @@ form.addEventListener("submit",async event=>{
 
   sessionStorage.setItem("tm_auth_token",data.token);
   sessionStorage.setItem("tm_user_email",data.user.email);
-
+  localStorage.setItem("tm_auth_token",data.token);
+  localStorage.setItem("tm_user_email",data.user.email);
+  
   showMessage("Login सफल! मुख्य वेबसाइट खोली जा रही है।");
   window.location.assign("dashboard.html");
 
