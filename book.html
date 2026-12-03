@@ -100,7 +100,7 @@
       <div class="switch" role="tablist" aria-label="किताब का रूप चुनें">
         <button id="btnPhysical" class="on" role="tab" aria-selected="true" aria-controls="panelPhysical">
           छपी किताब
-          <small>₹1,150 • हाथ में</small>
+          <small>₹1 • हाथ में</small>
         </button>
         <button id="btnEbook" role="tab" aria-selected="false" aria-controls="panelEbook">
           eBook
@@ -139,7 +139,7 @@
        </div>
      </div>
       <div class="price-row">
-        <span class="price" id="priceNow">₹1,150</span>
+        <span class="price" id="priceNow">₹1</span>
         <span class="strike" id="priceWas">₹1,200</span>
      </div>
       <div class="save" id="priceSave">₹50 की बचत • मूल्य में सभी टैक्स शामिल</div>
@@ -275,7 +275,7 @@
     panP.classList.toggle("hidden", !physical);
     panE.classList.toggle("hidden", physical);
     if (physical){
-      priceNow.textContent   = "₹1,150";
+      priceNow.textContent   = "₹1";
       priceWas.textContent   = "₹1,200";
       priceWas.style.display = "";
       priceSave.textContent  = "₹50 की बचत • मूल्य में सभी टैक्स शामिल";
