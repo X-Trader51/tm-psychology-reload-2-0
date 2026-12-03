@@ -188,9 +188,9 @@
   var ROLE_KEY  = "tm_admin_role";
   var EMAIL_KEY = "tm_admin_email";
 
-  var token = sessionStorage.getItem(TOKEN_KEY);
-  var role  = sessionStorage.getItem(ROLE_KEY) || "admin";
-  var email = sessionStorage.getItem(EMAIL_KEY) || "";
+     var token = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
+  var role  = sessionStorage.getItem(ROLE_KEY) || localStorage.getItem(ROLE_KEY) || "admin";
+  var email = sessionStorage.getItem(EMAIL_KEY) || localStorage.getItem(EMAIL_KEY) || "";
   var isSuper = (role === "super_admin");
 
   var msg = document.getElementById("msg");
