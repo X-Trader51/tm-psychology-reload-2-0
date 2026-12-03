@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ईमेल जाँच</title>
+<style>
+  body{font-family:monospace;background:#0b1220;color:#e6edf7;padding:16px;line-height:1.6;font-size:13px}
+  h3{color:#e8bd62;font-family:Arial;margin:14px 0 6px}
+  pre{background:#111c2e;border:1px solid #26364d;border-radius:8px;padding:10px;white-space:pre-wrap;word-break:break-all;margin:0}
+  button{background:#e8bd62;color:#101827;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;font-size:15px;margin-top:14px}
+  .ok{color:#7ee2a8}.bad{color:#ff9b9b}
+</style>
+</head>
+<body>
+
+<h3>ईमेल जाँच — Apps Script</h3>
+<pre id="out">बटन दबाइए...</pre>
+
+<button id="go">टेस्ट ईमेल भेजिए</button>
+
+<script>
+(function(){
+  "use strict";
+
+  var MAIL_URL = "https://script.google.com/macros/s/AKfycbz5LzTWjQc1c4CVPYyIeqv9O1csb5yOnDLu97C70gTke2IqsHG-BSqrRXJxS8u8URt_0Q/exec";
+  var MAIL_SECRET = "2.0RELOADED-TM";
+
+  var out = document.getElementById("out");
+
+  function show(t, ok){
+    out.textContent = t;
+    out.className = ok === true ? "ok" : (ok === false ? "bad" : "");
+  }
+
+  document.getElementById("go").addEventListener("click", function(){
+    show("भेजा जा रहा है...", null);
+
+    var payload = {
+      secret: MAIL_SECRET,
+      email: "tradershivam251@zohomail.in",
+      code: "TEST01",
+      amount: "₹1,150",
+      utr: "TEST999",
+      date: "03/12/2026",
+      item: "छपी हुई किताब (x1)",
+      link: "https://tm-psychology-reload-2-0-4nw.pages.dev/invoice.html?id=test"
+    };
+
+    fetch(MAIL_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    })
+    .then(function(r){
+      return r.text().then(function(t){
+        show("HTTP " + r.status + "\n\n" + t.slice(0, 800), r.ok);
+      });
+    })
+    .catch(function(err){
+      show("नेटवर्क गड़बड़: " + (err && err.message ? err.message : String(err))
+        + "\n\nइसका मतलब: साइट से Apps Script तक बात नहीं पहुँच रही।", false);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
