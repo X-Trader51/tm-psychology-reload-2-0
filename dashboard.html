@@ -4,56 +4,56 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d19">
-<meta name="description" content="मेरा अकाउंट — TM & Psychology Reload 2.0">
+<meta name="robots" content="noindex, nofollow">
 <title>मेरा अकाउंट | TM &amp; PSYCHOLOGY RELOAD 2.0</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:Arial,Helvetica,sans-serif;background:#080d19;color:#f5f5f5;line-height:1.7}
+  body{font-family:Arial,Helvetica,sans-serif;background:#080d19;color:#f5f5f5;line-height:1.65}
   a{color:inherit;text-decoration:none}
-  .wrap{width:min(1000px,92%);margin:auto}
+  .wrap{width:min(720px,94%);margin:auto}
 
-  header{background:#0d1424;border-bottom:1px solid #263249;position:sticky;top:0;z-index:20}
-  .nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0}
-  .brand{color:#e8bd62;font-weight:bold;letter-spacing:1px;font-size:15px}
+  header{background:#0d1424;border-bottom:1px solid #263249;padding:12px 0;position:sticky;top:0;z-index:20}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{color:#e8bd62;font-weight:bold;letter-spacing:1px;font-size:13px}
   .brand small{display:block;color:#b8c4d8;font-size:10px;letter-spacing:2px}
-  .nav-actions{display:flex;gap:8px;flex-wrap:wrap}
-  .nav-actions a{padding:8px 13px;border:1px solid #e8bd62;border-radius:6px;color:#e8bd62;font-size:13px;font-weight:bold}
-  .nav-actions a.solid{background:#e8bd62;color:#101827}
+  .nav a.back{border:1px solid #e8bd62;color:#e8bd62;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:bold}
 
-  .hello{padding:32px 0 10px}
-  .hello h1{font-size:clamp(22px,4vw,30px);color:#f2c66d;margin-bottom:6px}
-  .hello p{color:#aebbd0;font-size:14px}
+  main{padding:22px 0 60px}
+  h1{font-size:clamp(20px,4vw,26px);color:#f2c66d;margin-bottom:4px}
+  .mail{color:#8798ad;font-size:13px;margin-bottom:18px;word-break:break-all}
 
-  .msg{margin:14px 0;padding:12px 14px;border-radius:9px;font-size:14px;display:none}
-  .msg.show{display:block}
-  .msg.ok{background:#14301f;border:1px solid #2c6b48;color:#a8e6b0}
-  .msg.err{background:#331616;border:1px solid #6b2c2c;color:#ff9999}
+  .card{background:#111c2e;border:1px solid #26364d;border-radius:12px;padding:16px;margin-bottom:14px}
+  .card h2{font-size:15px;color:#e8bd62;margin-bottom:12px}
 
-  section{padding:22px 0}
-  h2{font-size:17px;color:#e8bd62;margin-bottom:14px;letter-spacing:.5px}
+  .empty{color:#8798ad;font-size:14px;padding:8px 0}
 
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-  .card{background:#111c2e;border:1px solid #26364d;border-radius:12px;padding:20px}
-  .card .tag{display:inline-block;font-size:11px;font-weight:bold;padding:3px 10px;border-radius:20px;margin-bottom:10px}
-  .tag.locked{background:#331616;border:1px solid #6b2c2c;color:#ff9999}
-  .tag.open{background:#14301f;border:1px solid #2c6b48;color:#49d69b}
-  .card h3{font-size:16px;color:#f2c66d;margin-bottom:8px}
-  .card p{font-size:14px;color:#b8c4d8}
-  .card .btn{display:block;text-align:center;margin-top:14px;padding:12px;border-radius:8px;font-weight:bold;font-size:14px;background:#e8bd62;color:#101827}
-  .card .btn.ghost{background:transparent;border:1px solid #e8bd62;color:#e8bd62}
+  .order{border:1px solid #24344a;border-radius:10px;padding:12px;margin-bottom:10px;background:#0e1828}
+  .orow{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+  .code{font-size:15px;font-weight:bold;color:#e8bd62;letter-spacing:1.5px}
+  .amt{font-size:15px;font-weight:bold;color:#49d69b}
+  .meta{font-size:12px;color:#8798ad;margin-top:6px;line-height:1.8}
 
-  .rows{background:#111c2e;border:1px solid #26364d;border-radius:12px;overflow:hidden}
-  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid #1e2c3f;font-size:14px}
-  .row:last-child{border-bottom:0}
-  .row span.k{color:#aebbd0}
-  .row span.v{color:#f5f5f5;font-weight:bold;text-align:right;word-break:break-all}
-  .row a.v{color:#e8bd62}
+  .badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:bold;margin-top:8px}
+  .b-paid{background:#14301f;border:1px solid #2c6b48;color:#a8e6b0}
+  .b-wait{background:#332a14;border:1px solid #6b5a21;color:#e6d0a8}
+  .b-off{background:#331616;border:1px solid #6b2c2c;color:#ff9999}
 
-  .empty{background:#0f1a2a;border:1px dashed #2b4059;border-radius:12px;padding:26px;text-align:center;color:#8798ad;font-size:14px}
+  .lnk{display:inline-block;margin-top:10px;padding:8px 14px;border:1px solid #e8bd62;border-radius:8px;color:#e8bd62;font-size:12.5px;font-weight:bold}
 
-  footer{text-align:center;padding:26px 15px;background:#050912;border-top:1px solid #263249;color:#aebbd0;font-size:12px;margin-top:20px}
+  .acc{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:#152238;border:1px solid #3a5372;border-radius:20px;padding:6px 14px;font-size:12.5px;color:#cfe0f5}
 
-  @media(max-width:600px){.nav{justify-content:center}.nav-actions{width:100%;justify-content:center}}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{display:block;text-align:center;padding:13px;border-radius:9px;font-size:14px;font-weight:bold;
+       background:#e8bd62;color:#101827;border:0;font-family:inherit;cursor:pointer}
+  .btn.ghost{background:transparent;border:1px solid #e8bd62;color:#e8bd62}
+  .btn.wide{grid-column:1 / -1}
+  .btn.danger{background:transparent;border:1px solid #6b2c2c;color:#ff9999}
+
+  .msg{background:#111c2e;border:1px solid #26364d;border-radius:10px;padding:16px;font-size:14px;color:#c8d3e2}
+  .hide{display:none !important}
+
+  footer{text-align:center;padding:22px 14px;background:#050912;border-top:1px solid #263249;color:#8fa0b8;font-size:12px}
 </style>
 </head>
 <body>
@@ -64,74 +64,42 @@
       TM • TRADING EDUCATION
       <small>TM &amp; PSYCHOLOGY RELOAD 2.0</small>
     </a>
-    <div class="nav-actions">
-      <a href="book.html">किताब देखें</a>
-      <a href="#" id="logoutBtn" class="solid">Logout</a>
-    </div>
+    <a class="back" href="index.html">← मुख्य पेज</a>
   </div>
 </header>
 
 <main class="wrap">
 
-  <div class="hello">
-    <h1>नमस्ते 👋</h1>
-    <p id="userEmail">जानकारी लोड हो रही है...</p>
+  <h1 id="greet">नमस्ते 👋</h1>
+  <div class="mail" id="whoami">लोड हो रहा है...</div>
+
+  <div class="card">
+    <h2>मेरी खरीदी</h2>
+    <div id="ordersBox"><div class="empty">लोड हो रहा है...</div></div>
+    <a class="lnk" href="orders.html">सारे ऑर्डर देखिए →</a>
   </div>
 
-  <div class="msg" id="msg"></div>
-
-  <section>
-    <h2>मेरी खरीदी</h2>
-    <div id="purchaseBox">
-      <div class="empty">अभी कोई खरीदारी नहीं है।</div>
-    </div>
-  </section>
-
-  <section>
+  <div class="card">
     <h2>मेरी सुविधाएँ</h2>
-    <div class="cards">
+    <div id="accessBox"><div class="empty">लोड हो रहा है...</div></div>
+  </div>
 
-      <div class="card">
-        <div class="tag locked" id="bookTag">बंद</div>
-        <h3>छपी हुई किताब</h3>
-        <p>ऑर्डर और डिलीवरी की स्थिति यहाँ दिखेगी।</p>
-        <a class="btn" href="book.html">किताब खरीदें — ₹1</a>
-      </div>
-
-      <div class="card">
-        <div class="tag locked" id="ebookTag">बंद</div>
-        <h3>eBook (PDF)</h3>
-        <p>खरीदने के बाद यहीं से डाउनलोड कर सकेंगे।</p>
-        <a class="btn ghost" href="book.html#ebook">eBook खरीदें — ₹600</a>
-      </div>
-
-      <div class="card">
-        <div class="tag locked" id="labTag">बंद</div>
-        <h3>चार्टिंग प्लेटफ़ॉर्म</h3>
-        <p>छपी किताब खरीदने वालों के लिए।</p>
-        <a class="btn ghost" href="book.html">किताब के साथ मिलेगा</a>
-      </div>
-
+  <div class="card">
+    <h2>और क्या कर सकते हैं</h2>
+    <div class="grid">
+      <a class="btn" href="book.html">किताब देखिए</a>
+      <a class="btn ghost" href="profile.html">प्रोफ़ाइल</a>
+      <a class="btn ghost" href="settings.html">सेटिंग्स</a>
+      <a class="btn ghost" href="index.html">मुख्य पेज</a>
+      <button class="btn danger wide" id="logoutBtn">लॉगआउट</button>
     </div>
-  </section>
-
-  <section>
-    <h2>मेरा अकाउंट</h2>
-    <div class="rows">
-      <div class="row"><span class="k">ईमेल</span><span class="v" id="rowEmail">—</span></div>
-      <div class="row"><span class="k">Google जुड़ा है?</span><span class="v" id="rowGoogle">—</span></div>
-      <div class="row"><span class="k">प्रोफ़ाइल</span><a class="v" href="profile.html">खोलें →</a></div>
-      <div class="row"><span class="k">सेटिंग्स</span><a class="v" href="settings.html">खोलें →</a></div>
-      <div class="row"><span class="k">पासवर्ड बदलें</span><a class="v" href="settings.html#password">बदलें →</a></div>
-    </div>
-  </section>
+  </div>
 
 </main>
 
 <footer>
   <p><strong>TM • TRADING EDUCATION</strong></p>
   <p>© 2026 TM &amp; PSYCHOLOGY RELOAD 2.0</p>
-  <p style="color:#8798ad">केवल शैक्षिक सामग्री। निवेश सलाह नहीं।</p>
 </footer>
 
 <script>
@@ -142,75 +110,135 @@
   var TOKEN_KEY = "tm_auth_token";
   var EMAIL_KEY = "tm_user_email";
 
-  var msg = document.getElementById("msg");
+  var greet = document.getElementById("greet");
+  var whoami = document.getElementById("whoami");
+  var ordersBox = document.getElementById("ordersBox");
+  var accessBox = document.getElementById("accessBox");
 
   function token(){
     return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
   }
 
-  function show(text, ok){
-    msg.textContent = text;
-    msg.className = "msg show " + (ok ? "ok" : "err");
+  function money(paise){
+    return "₹" + Math.round((Number(paise) || 0) / 100).toLocaleString("en-IN");
   }
 
-  function clearSession(){
-    sessionStorage.removeItem(TOKEN_KEY);
-    sessionStorage.removeItem(EMAIL_KEY);
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(EMAIL_KEY);
+  function dt(iso){
+    if(!iso) return "—";
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return String(iso).slice(0,10);
+    var dd = String(d.getDate()).padStart(2, "0");
+    var mm = String(d.getMonth() + 1).padStart(2, "0");
+    return dd + "/" + mm + "/" + d.getFullYear();
   }
 
-  function goLogin(){
-    clearSession();
-    window.location.replace("login.html");
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
-  document.getElementById("logoutBtn").addEventListener("click", async function(e){
-    e.preventDefault();
-    var t = token();
-    try{
-      if(t){
-        await fetch(API + "/api/logout", {
-          method:"POST",
-          headers:{ "Authorization":"Bearer " + t },
-          cache:"no-store"
-        });
+  var LABELS = {
+    book: "छपी किताब का access",
+    ebook: "eBook download",
+    lab: "चार्टिंग / Lab access"
+  };
+
+  var t = token();
+  if(!t){ location.replace("login.html"); return; }
+
+  function get(path){
+    return fetch(API + path, {
+      headers: { "Authorization": "Bearer " + t },
+      cache: "no-store"
+    }).then(function(r){
+      if(r.status === 401){
+        sessionStorage.clear();
+        localStorage.clear();
+        location.replace("login.html");
+        return null;
       }
-    }catch(err){}
-    clearSession();
-    window.location.replace("index.html");
+      return r.json();
+    });
+  }
+
+  get("/api/me").then(function(d){
+    if(!d) return;
+    var u = (d && d.user) || {};
+    var email = u.email || sessionStorage.getItem(EMAIL_KEY) || "";
+    whoami.textContent = email;
+    greet.textContent = "नमस्ते 👋";
+  }).catch(function(){
+    whoami.textContent = sessionStorage.getItem(EMAIL_KEY) || "";
   });
 
-  async function load(){
-    var t = token();
-    if(!t){ goLogin(); return; }
+  get("/api/my/orders").then(function(d){
+    if(!d) return;
+    var list = (d && d.orders) || [];
 
-    try{
-      var res = await fetch(API + "/api/me", {
-        method:"GET",
-        headers:{ "Authorization":"Bearer " + t },
-        cache:"no-store"
-      });
-
-      var data = await res.json();
-
-      if(!res.ok || !data.success || !data.user){ goLogin(); return; }
-
-      var email = data.user.email || "—";
-
-      document.getElementById("userEmail").textContent = email;
-      document.getElementById("rowEmail").textContent = email;
-      document.getElementById("rowGoogle").textContent =
-        data.google_linked ? "हाँ ✅" : "नहीं";
-
-      sessionStorage.setItem(EMAIL_KEY, email);
-
-    }catch(err){
-      show("सर्वर से संपर्क नहीं हो पाया। दोबारा कोशिश कीजिए।", false);
+    if(!list.length){
+      ordersBox.innerHTML = '<div class="empty">अभी कोई खरीद नहीं। किताब का पेज देखिए।</div>';
+      return;
     }
-  }
 
-  load();
+    var h = "";
+    list.slice(0, 3).forEach(function(o){
+      var st = String(o.status || "pending").toLowerCase();
+      var cls = "b-wait", txt = "भुगतान की जाँच चल रही है";
+
+      if(st === "paid" || st === "completed" || st === "delivered"){
+        cls = "b-paid"; txt = "भुगतान हो गया ✅";
+      } else if(st === "cancelled" || st === "refunded"){
+        cls = "b-off"; txt = "रद्द / वापस";
+      }
+
+      h += '<div class="order">'
+        + '<div class="orow">'
+        +   '<span class="code">' + esc(String(o.id || "").slice(0,4).toUpperCase()) + '</span>'
+        +   '<span class="amt">' + money(o.amount_paise) + '</span>'
+        + '</div>'
+        + '<div class="meta">'
+        +   'तारीख: ' + dt(o.created_at)
+        +   ' · UTR: ' + esc(o.upi_reference || "—")
+        + '</div>'
+        + '<div class="badge ' + cls + '">' + txt + '</div><br>'
+        + '<a class="lnk" href="invoice.html?id=' + encodeURIComponent(o.id) + '">रसीद देखिए</a>'
+        + '</div>';
+    });
+
+    ordersBox.innerHTML = h;
+  }).catch(function(){
+    ordersBox.innerHTML = '<div class="empty">ऑर्डर लोड नहीं हो पाए।</div>';
+  });
+
+  get("/api/my/access").then(function(d){
+    if(!d) return;
+    var acc = (d && d.access) || [];
+
+    if(!acc.length){
+      accessBox.innerHTML = '<div class="empty">अभी कोई access नहीं। छपी किताब खरीदने पर चालू होगा।</div>';
+      return;
+    }
+
+    var h = '<div class="acc">';
+    acc.forEach(function(k){
+      h += '<span class="chip">' + esc(LABELS[k] || k) + '</span>';
+    });
+    accessBox.innerHTML = h + '</div>';
+  }).catch(function(){
+    accessBox.innerHTML = '<div class="empty">जानकारी लोड नहीं हो पाई।</div>';
+  });
+
+  document.getElementById("logoutBtn").addEventListener("click", function(){
+    fetch(API + "/api/logout", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + t }
+    }).catch(function(){}).then(function(){
+      sessionStorage.clear();
+      localStorage.clear();
+      location.replace("login.html");
+    });
+  });
 })();
 </script>
 
