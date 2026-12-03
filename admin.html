@@ -231,7 +231,10 @@
    api(isSuper ? "/api/super-admin/logout" : "/api/admin/logout", { method:"POST" }).catch(function(){}).then(function(){
       sessionStorage.removeItem(TOKEN_KEY);
       sessionStorage.removeItem(ROLE_KEY);
-      sessionStorage.removeItem(EMAIL_KEY);
+      sessionStorage.removeItem(EMAIL_KEY)
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(ROLE_KEY);
+      localStorage.removeItem(EMAIL_KEY);
       location.replace("admin-login.html");
     });
   });
