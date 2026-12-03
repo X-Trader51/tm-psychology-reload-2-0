@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>सहायक | TM &amp; PSYCHOLOGY RELOAD 2.0</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;background:#080d19;color:#f5f5f5;line-height:1.65;display:flex;flex-direction:column;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+
+  header{background:#0d1424;border-bottom:1px solid #263249;padding:12px 0;position:sticky;top:0;z-index:10}
+  .wrap{width:min(720px,94%);margin:auto}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{color:#e8bd62;font-weight:bold;letter-spacing:1px;font-size:13px}
+  .brand small{display:block;color:#b8c4d8;font-size:10px;letter-spacing:2px}
+  .back{border:1px solid #e8bd62;color:#e8bd62;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:bold}
+
+  main{flex:1;padding:16px 0 20px;display:flex;flex-direction:column}
+  .chat{flex:1;display:flex;flex-direction:column;gap:10px;padding-bottom:12px}
+
+  .msg{max-width:86%;padding:11px 14px;border-radius:12px;font-size:14px;white-space:pre-wrap;word-wrap:break-word}
+  .me{align-self:flex-end;background:#e8bd62;color:#101827;border-bottom-right-radius:4px}
+  .bot{align-self:flex-start;background:#111c2e;border:1px solid #26364d;color:#e6edf7;border-bottom-left-radius:4px}
+  .sys{align-self:center;background:transparent;color:#7d8b9e;font-size:12px;text-align:center;max-width:100%}
+
+  .bar{position:sticky;bottom:0;background:#080d19;padding:10px 0 14px;border-top:1px solid #1a2739}
+  .row{display:flex;gap:8px;align-items:flex-end}
+  textarea{
+    flex:1;padding:11px 13px;border:1px solid #30405a;border-radius:10px;
+    background:#091322;color:#fff;font-size:15px;font-family:inherit;resize:none;
+    min-height:46px;max-height:120px;line-height:1.4
+  }
+  button{
+    padding:12px 18px;border:0;border-radius:10px;background:#e8bd62;color:#101827;
+    font-size:14px;font-weight:bold;font-family:inherit;cursor:pointer;white-space:nowrap
+  }
+  button:disabled{opacity:.5}
+  .hint{color:#6b7a8f;font-size:11.5px;margin-top:6px;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">TM • TRADING EDUCATION<small>सहायक</small></a>
+    <a class="back" href="index.html">← बाहर</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="chat" id="chat"></div>
+</main>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="row">
+      <textarea id="q" rows="1" placeholder="अपना सवाल लिखिए..." maxlength="500"></textarea>
+      <button id="send">भेजिए</button>
+    </div>
+    <div class="hint">यह सिर्फ सिखाने के लिए है — कोई ट्रेडिंग सलाह नहीं देता।</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CHAT_URL = "https://tm-chat-ai.tradershivam251-303.workers.dev";
+
+  var chat = document.getElementById("chat");
+  var q = document.getElementById("q");
+  var send = document.getElementById("send");
+  var busy = false;
+
+  function add(text, cls){
+    var d = document.createElement("div");
+    d.className = "msg " + cls;
+    d.textContent = text;
+    chat.appendChild(d);
+    window.scrollTo(0, document.body.scrollHeight);
+    return d;
+  }
+
+  add("नमस्ते! मैं यहाँ पढ़ाने के लिए हूँ।\nचार्ट, सपोर्ट-रेज़िस्टेंस, कैंडलस्टिक, इंडिकेटर, रिस्क — कुछ भी पूछिए।", "bot");
+
+  function ask(){
+    var text = q.value.trim();
+    if(!text || busy) return;
+
+    busy = true;
+    send.disabled = true;
+    add(text, "me");
+    q.value = "";
+    q.style.height = "46px";
+
+    var wait = add("सोच रहा हूँ...", "sys");
+
+    fetch(CHAT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      wait.remove();
+      if(d && d.ok && d.reply){
+        add(d.reply, "bot");
+      } else {
+        add("जवाब नहीं मिल पाया। WhatsApp कीजिए: 7007309176", "bot");
+      }
+    })
+    .catch(function(){
+      wait.remove();
+      add("नेटवर्क की गड़बड़ है। WhatsApp कीजिए: 7007309176", "bot");
+    })
+    .then(function(){
+      busy = false;
+      send.disabled = false;
+      q.focus();
+    });
+  }
+
+  send.addEventListener("click", ask);
+
+  q.addEventListener("keydown", function(e){
+    if(e.key === "Enter" && !e.shiftKey){
+      e.preventDefault();
+      ask();
+    }
+  });
+
+  q.addEventListener("input", function(){
+    q.style.height = "46px";
+    q.style.height = Math.min(q.scrollHeight, 120) + "px";
+  });
+})();
+</script>
+
+</body>
+</html>
