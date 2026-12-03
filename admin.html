@@ -20,6 +20,7 @@
   .badge{padding:4px 11px;border-radius:20px;font-weight:bold;font-size:11px}
   .badge.super{background:#14301f;border:1px solid #2c6b48;color:#49d69b}
   .badge.admin{background:#1b2436;border:1px solid #38506e;color:#8fb4e0}
+  .badge.out{background:#331616;border:1px solid #6b2c2c;color:#ff9999}
   .btn{padding:8px 13px;border-radius:7px;border:1px solid #e5c47c;background:transparent;color:#e5c47c;font-size:12px;font-weight:bold;cursor:pointer;font-family:inherit}
   .btn.solid{background:#e5c47c;color:#101827}
   .btn.sm{padding:6px 10px;font-size:11px}
@@ -95,16 +96,19 @@
 
   <div class="msg" id="msg"></div>
 
+  <!-- CUSTOMERS -->
   <section class="panel on" id="p-customers">
     <h2>ग्राहक</h2>
     <div class="card" id="customersBox"><div class="empty">लोड हो रहा है...</div></div>
   </section>
 
+  <!-- ORDERS -->
   <section class="panel" id="p-orders">
     <h2>ऑर्डर</h2>
     <div class="card" id="ordersBox"><div class="empty">लोड हो रहा है...</div></div>
   </section>
 
+  <!-- CONTENT -->
   <section class="panel" id="p-content">
     <h2>नई फ़ाइल अपलोड करें</h2>
     <div class="card">
@@ -138,6 +142,7 @@
     <div class="card" id="contentBox"><div class="empty">लोड हो रहा है...</div></div>
   </section>
 
+  <!-- ADMINS -->
   <section class="panel" id="p-admins">
     <h2>एडमिन जोड़ें</h2>
     <div class="card">
@@ -151,11 +156,13 @@
     <div class="card" id="adminsBox"><div class="empty">लोड हो रहा है...</div></div>
   </section>
 
+  <!-- AUDIT -->
   <section class="panel" id="p-audit">
     <h2>किसने क्या किया</h2>
     <div class="card" id="auditBox"><div class="empty">लोड हो रहा है...</div></div>
   </section>
 
+  <!-- SETTINGS -->
   <section class="panel" id="p-settings">
     <h2>वेबसाइट सेटिंग्स</h2>
     <div class="card">
@@ -188,7 +195,7 @@
   var ROLE_KEY  = "tm_admin_role";
   var EMAIL_KEY = "tm_admin_email";
 
-     var token = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
+  var token = sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY);
   var role  = sessionStorage.getItem(ROLE_KEY) || localStorage.getItem(ROLE_KEY) || "admin";
   var email = sessionStorage.getItem(EMAIL_KEY) || localStorage.getItem(EMAIL_KEY) || "";
   var isSuper = (role === "super_admin");
@@ -228,10 +235,10 @@
   }
 
   document.getElementById("logoutBtn").addEventListener("click", function(){
-   api(isSuper ? "/api/super-admin/logout" : "/api/admin/logout", { method:"POST" }).catch(function(){}).then(function(){
+    api("/api/admin/logout", { method:"POST" }).catch(function(){}).then(function(){
       sessionStorage.removeItem(TOKEN_KEY);
       sessionStorage.removeItem(ROLE_KEY);
-      sessionStorage.removeItem(EMAIL_KEY)
+      sessionStorage.removeItem(EMAIL_KEY);
       localStorage.removeItem(TOKEN_KEY);
       localStorage.removeItem(ROLE_KEY);
       localStorage.removeItem(EMAIL_KEY);
@@ -244,6 +251,7 @@
     load(on);
   });
 
+  /* tabs */
   document.getElementById("tabs").addEventListener("click", function(e){
     var b = e.target.closest("button[data-t]");
     if(!b) return;
@@ -254,6 +262,8 @@
     document.getElementById("p-" + t).classList.add("on");
     load(t);
   });
+
+  /* ---------- loaders ---------- */
 
   function load(t){
     if(t === "customers") loadCustomers();
@@ -267,6 +277,10 @@
   function loadCustomers(){
     var box = document.getElementById("customersBox");
     api("/api/admin/customers").then(function(r){
+      if(!r.ok){
+        box.innerHTML = '<div class="empty">गड़बड़: ' + esc((r.data && r.data.message) || "HTTP error") + '</div>';
+        return;
+      }
       var list = (r.data && (r.data.customers || r.data.users)) || [];
       if(!list.length){ box.innerHTML = '<div class="empty">अभी कोई ग्राहक नहीं।</div>'; return; }
       var h = '<table class="tbl"><tr><th>ईमेल</th><th>स्थिति</th><th>बना</th><th>एक्शन</th></tr>';
@@ -301,6 +315,10 @@
   function loadOrders(){
     var box = document.getElementById("ordersBox");
     api("/api/admin/orders").then(function(r){
+      if(!r.ok){
+        box.innerHTML = '<div class="empty">गड़बड़: ' + esc((r.data && r.data.message) || "HTTP error") + '</div>';
+        return;
+      }
       var list = (r.data && r.data.orders) || [];
       if(!list.length){ box.innerHTML = '<div class="empty">अभी कोई ऑर्डर नहीं।</div>'; return; }
       var h = '<table class="tbl"><tr><th>#</th><th>राशि</th><th>स्थिति</th><th>UTR</th><th>तारीख</th><th>एक्शन</th></tr>';
@@ -334,6 +352,7 @@
         if(r.ok){
           var g = (r.data && r.data.granted) || [];
           say("भुगतान दर्ज हो गया। access: " + (g.join(", ") || "पहले से था"), true);
+          sendReceipt(oid, utr);
           loadOrders();
         } else {
           say((r.data && r.data.message) || "नहीं हो पाया।", false);
@@ -455,7 +474,50 @@
       .then(function(){ btn.disabled = false; });
   });
 
-   api(isSuper ? "/api/super-admin/me" : "/api/admin/me").then(function(r){
+  var MAIL_URL = "https://script.google.com/macros/s/AKfycbz5LzTWjQc1c4CVPYyIeqv9O1csb5yOnDLu97C70gTke2IqsHG-BSqrRXJxS8u8URt_0Q/exec";
+  var MAIL_SECRET = "2.0RELOADED-TM";
+
+  function sendReceipt(orderId, utr){
+    api("/api/admin/orders").then(function(res){
+      if(!res.ok) return;
+
+      var list = (res.data && res.data.orders) || [];
+      var o = null;
+
+      for(var i = 0; i < list.length; i++){
+        if(list[i].id === orderId){ o = list[i]; break; }
+      }
+
+      if(!o || !o.email) return;
+
+      var code = String(o.id).slice(0, 4).toUpperCase();
+
+      var item = "TM & Psychology Reload 2.0";
+      if(o.items && o.items.length){
+        item = o.items[0].name + " (x" + (o.items[0].quantity || 1) + ")";
+      }
+
+      var payload = {
+        secret: MAIL_SECRET,
+        email: o.email,
+        code: code,
+        amount: "₹" + Math.round((o.amount_paise || 0) / 100),
+        utr: utr || o.upi_reference || "—",
+        date: String(o.created_at || "").slice(0, 10),
+        item: item,
+        link: "https://tm-psychology-reload-2-0-4nw.pages.dev/invoice.html?id=" + encodeURIComponent(o.id)
+      };
+
+      fetch(MAIL_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).catch(function(){});
+    }).catch(function(){});
+  }
+
+  /* first load */
+  api(isSuper ? "/api/super-admin/me" : "/api/admin/me").then(function(r){
     if(r.ok && r.data && r.data.user){
       var rl = r.data.user.role || role;
       roleEl.textContent = (rl === "super_admin") ? "SUPER ADMIN" : "ADMIN (read-only)";
