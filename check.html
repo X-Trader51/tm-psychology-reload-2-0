@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>जाँच</title>
+<style>
+  body{font-family:monospace;background:#0b1220;color:#e6edf7;padding:16px;line-height:1.6;font-size:13px}
+  h3{color:#e8bd62;font-family:Arial;margin:14px 0 6px}
+  pre{background:#111c2e;border:1px solid #26364d;border-radius:8px;padding:10px;white-space:pre-wrap;word-break:break-all;margin:0}
+  .ok{color:#7ee2a8}.bad{color:#ff9b9b}
+</style>
+</head>
+<body>
+
+<h3>1. टोकन मिला?</h3>
+<pre id="t">जाँच हो रही है...</pre>
+
+<h3>2. /api/admin/orders का जवाब</h3>
+<pre id="o">—</pre>
+
+<h3>3. /api/admin/customers का जवाब</h3>
+<pre id="c">—</pre>
+
+<h3>4. /api/admin/me का जवाब</h3>
+<pre id="m">—</pre>
+
+<script>
+(function(){
+  "use strict";
+
+  var API = "https://tm-psychology-reload-api.tradershivam251-303.workers.dev";
+
+  function show(id, text, ok){
+    var el = document.getElementById(id);
+    el.textContent = text;
+    el.className = ok === true ? "ok" : (ok === false ? "bad" : "");
+  }
+
+  var token = sessionStorage.getItem("tm_admin_token") || localStorage.getItem("tm_admin_token");
+
+  if(!token){
+    show("t", "टोकन नहीं मिला — पहले admin-login.html से लॉगिन कीजिए", false);
+    return;
+  }
+
+  show("t", "मिल गया: " + token.slice(0, 12) + "... (" + token.length + " अक्षर)\nrole: "
+    + (sessionStorage.getItem("tm_admin_role") || "—")
+    + "\nemail: " + (sessionStorage.getItem("tm_admin_email") || "—"), true);
+
+  function hit(id, path){
+    fetch(API + path, {
+      headers: { "Authorization": "Bearer " + token },
+      cache: "no-store"
+    }).then(function(r){
+      return r.text().then(function(txt){
+        var body = txt;
+        try { body = JSON.stringify(JSON.parse(txt), null, 1); } catch(e){}
+        show(id, "HTTP " + r.status + "\n\n" + body.slice(0, 1200), r.ok);
+      });
+    }).catch(function(err){
+      show(id, "नेटवर्क गड़बड़: " + (err && err.message ? err.message : String(err)), false);
+    });
+  }
+
+  hit("o", "/api/admin/orders");
+  hit("c", "/api/admin/customers");
+  hit("m", "/api/admin/me");
+})();
+</script>
+
+</body>
+</html>
