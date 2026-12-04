@@ -108,7 +108,7 @@
       if(d && d.ok && d.reply){
         add(d.reply, "bot");
       } else {
-        add("जवाब नहीं मिल पाया। WhatsApp कीजिए: 7007309176", "bot");
+           add("गड़बड़: " + ((d && d.error) || "unknown"), "bot");
       }
     })
     .catch(function(){
