@@ -97,10 +97,21 @@
 
     var wait = add("सोच रहा हूँ...", "sys");
 
-    fetch(CHAT_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: text })
+    var COINS = ["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","DOGEUSDT"];
+
+    Promise.all(COINS.map(function(s){
+      return fetch("https://api.binance.com/api/v3/ticker/price?symbol=" + s)
+        .then(function(r){ return r.json(); })
+        .then(function(d){ return s.replace("USDT","") + " $" + Number(d.price).toFixed(2); })
+        .catch(function(){ return null; });
+    }))
+    .then(function(list){
+      var prices = list.filter(function(x){ return x; }).join(", ");
+      return fetch(CHAT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text, prices: prices })
+      });
     })
     .then(function(r){ return r.json(); })
     .then(function(d){
@@ -108,7 +119,7 @@
       if(d && d.ok && d.reply){
         add(d.reply, "bot");
       } else {
-           add("गड़बड़: " + ((d && d.error) || "unknown"), "bot");
+        add("जवाब नहीं मिल पाया। WhatsApp कीजिए: 7007309176", "bot");
       }
     })
     .catch(function(){
