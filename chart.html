@@ -23,9 +23,30 @@
 
   #chart{flex:1 1 auto;width:100%;min-height:420px;background:#0b1320}
 
+  #rbar{
+    display:none;align-items:center;gap:8px;flex-wrap:wrap;
+    background:#141f33;border-top:1px solid #26364d;border-bottom:1px solid #26364d;
+    padding:8px 10px;font-size:13px
+  }
+  #rbar.on{display:flex}
+  #rbar .lbl{color:#e8bd62;font-weight:bold;font-size:12px;letter-spacing:1px}
+  #rbar button{
+    padding:7px 12px;border:1px solid #30405a;border-radius:7px;background:#0f1a2a;
+    color:#e6edf7;font-size:13px;font-weight:bold;font-family:inherit;cursor:pointer
+  }
+  #rbar button.play{background:#e8bd62;color:#101827;border-color:#e8bd62}
+  #rbar button.exit{background:#3a1c1c;color:#ffcccc;border-color:#a33}
+  #rbar .pos{margin-left:auto;color:#8fa0b5;font-size:12px}
+
+  #replayBtn{
+    border:1px solid #30405a;background:#0f1a2a;color:#e8bd62;padding:6px 11px;
+    border-radius:6px;font-size:12px;font-weight:bold;font-family:inherit;cursor:pointer
+  }
+
   @media (max-width:700px){
     header{display:none}
-    #chart{min-height:0;height:100vh}
+    #chart{min-height:0;height:calc(100vh - 46px)}
+    #rbar.on ~ #chart{height:calc(100vh - 100px)}
   }
 
   #err{
@@ -40,9 +61,21 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="index.html">TM • TRADING EDUCATION<small>चार्ट टर्मिनल</small></a>
-    <a class="back" href="chat.html">सहायक →</a>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button id="replayBtn">⏮ रीप्ले</button>
+      <a class="back" href="chat.html">सहायक →</a>
+    </div>
   </div>
 </header>
+
+<div id="rbar">
+  <span class="lbl">रीप्ले</span>
+  <button id="rPrev">◀ पीछे</button>
+  <button id="rPlay" class="play">▶ चलाओ</button>
+  <button id="rNext">आगे ▶</button>
+  <button id="rExit" class="exit">✕ बंद</button>
+  <span class="pos" id="rPos">—</span>
+</div>
 
 <div id="chart"></div>
 <div id="err"></div>
@@ -246,13 +279,15 @@
       });
   }
 
+  function loadBars(symbol, exchange, interval, countBack){
+    if (exchange === "BINANCE") return binanceBars(symbol, interval, countBack);
+    return yahooBars(symbol, interval);
+  }
+
   var feed = {
     getBars: function(req){
       try {
-        if (req.exchange === "BINANCE") {
-          return binanceBars(req.symbol, req.interval, req.countBack);
-        }
-        return yahooBars(req.symbol, req.interval);
+        return loadBars(req.symbol, req.exchange, req.interval, req.countBack);
       } catch (e) {
         showErr("getBars: " + e.message);
         return Promise.resolve([]);
@@ -281,7 +316,18 @@
       exchange: "BINANCE",
       interval: "15m",
       feed: feed,
-      timezone: "Asia/Kolkata"
+      timezone: "Asia/Kolkata",
+      theme: "dark",
+      intervals: ["1m","3m","5m","15m","30m","1h","2h","4h","6h","12h","D","W","M"],
+      persist: true,
+      fullscreen: true,
+      panels: true,
+      rail: true,
+      topbar: true,
+      statusline: true,
+      mobile: "auto",
+      typingNavigation: true,
+      shortcutsEditor: true
     });
   } catch (e) {
     showErr("createWidget: " + e.message);
@@ -293,6 +339,114 @@
       if (widget && typeof widget.resize === "function") widget.resize();
     } catch(e){}
   });
+
+  var rbar   = document.getElementById("rbar");
+  var rPos   = document.getElementById("rPos");
+  var rPlay  = document.getElementById("rPlay");
+  var rPrev  = document.getElementById("rPrev");
+  var rNext  = document.getElementById("rNext");
+  var rExit  = document.getElementById("rExit");
+  var rBtn   = document.getElementById("replayBtn");
+
+  var RP = { on:false, bars:[], i:0, timer:null, interval:"" };
+
+  function rpDraw(){
+    try {
+      widget.series.setData(RP.bars.slice(0, RP.i));
+      if (rPos) rPos.textContent = RP.i + " / " + RP.bars.length;
+    } catch (e) {
+      showErr("replay draw: " + e.message);
+    }
+  }
+
+  function rpStopTimer(){
+    if (RP.timer) { clearInterval(RP.timer); RP.timer = null; }
+    if (rPlay) rPlay.textContent = "▶ चलाओ";
+  }
+
+  function rpStart(){
+    rBtn.disabled = true;
+    rBtn.textContent = "लोड हो रहा है...";
+
+    var sym = widget.symbol();
+    var ex  = widget.exchange();
+    var iv  = widget.interval();
+
+    loadBars(sym, ex, iv, 1000)
+      .then(function(bars){
+        if (!bars || bars.length < 30) {
+          showErr("रीप्ले के लिए डेटा कम है — दूसरा टाइमफ्रेम चुनिए");
+          rBtn.disabled = false;
+          rBtn.textContent = "⏮ रीप्ले";
+          return;
+        }
+
+        RP.on = true;
+        RP.bars = bars;
+        RP.interval = iv;
+        RP.i = Math.max(20, Math.floor(bars.length * 0.5));
+
+        rbar.classList.add("on");
+        rBtn.disabled = false;
+        rBtn.textContent = "⏮ रीप्ले";
+
+        rpDraw();
+      })
+      .catch(function(){
+        showErr("रीप्ले डेटा नहीं मिला");
+        rBtn.disabled = false;
+        rBtn.textContent = "⏮ रीप्ले";
+      });
+  }
+
+  function rpExit(){
+    rpStopTimer();
+    RP.on = false;
+    RP.bars = [];
+    RP.i = 0;
+    rbar.classList.remove("on");
+
+    try {
+      widget.setInterval(RP.interval || widget.interval());
+    } catch (e) {
+      try { widget.setSymbol(widget.symbol(), widget.exchange()); } catch(e2){}
+    }
+  }
+
+  rBtn.addEventListener("click", function(){
+    if (RP.on) { rpExit(); return; }
+    rpStart();
+  });
+
+  rNext.addEventListener("click", function(){
+    if (!RP.on) return;
+    rpStopTimer();
+    RP.i = Math.min(RP.bars.length, RP.i + 1);
+    rpDraw();
+  });
+
+  rPrev.addEventListener("click", function(){
+    if (!RP.on) return;
+    rpStopTimer();
+    RP.i = Math.max(1, RP.i - 1);
+    rpDraw();
+  });
+
+  rPlay.addEventListener("click", function(){
+    if (!RP.on) return;
+
+    if (RP.timer) { rpStopTimer(); return; }
+
+    rPlay.textContent = "⏸ रोको";
+
+    RP.timer = setInterval(function(){
+      if (RP.i >= RP.bars.length) { rpStopTimer(); return; }
+      RP.i++;
+      rpDraw();
+    }, 700);
+  });
+
+  rExit.addEventListener("click", rpExit);
 
 })();
 </script>
