@@ -7,7 +7,7 @@
 <title>चार्ट | TM &amp; PSYCHOLOGY RELOAD 2.0</title>
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="preconnect" href="https://api.binance.com">
-<link rel="preconnect" href="https://proxy.cors.dev">
+<link rel="preconnect" href="https://tm-chat-ai.tradershivam251-303.workers.dev">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%}
@@ -159,10 +159,10 @@
     { s:"HBARUSDT", e:"BINANCE", n:"HBAR (HEDERA)" },
     { s:"INJUSDT",  e:"BINANCE", n:"INJ (INJECTIVE)" },
 
-    { s:"XAUUSD=X", e:"COMEX", n:"XAUUSD (GOLD) — सोना" },
-    { s:"XAGUSD=X", e:"COMEX", n:"XAGUSD (SILVER) — चाँदी" },
-    { s:"XPTUSD=X", e:"COMEX", n:"XPTUSD (PLATINUM) — प्लैटिनम" },
-    { s:"XPDUSD=X", e:"COMEX", n:"XPDUSD (PALLADIUM)" },
+    { s:"GC=F", e:"COMEX", n:"XAUUSD (GOLD) — सोना" },
+    { s:"SI=F", e:"COMEX", n:"XAGUSD (SILVER) — चाँदी" },
+    { s:"PL=F", e:"COMEX", n:"XPTUSD (PLATINUM) — प्लैटिनम" },
+    { s:"PA=F", e:"COMEX", n:"XPDUSD (PALLADIUM)" },
     { s:"CL=F", e:"NYMEX", n:"CL (CRUDE OIL WTI)" },
     { s:"BZ=F", e:"NYMEX", n:"BZ (BRENT OIL)" },
     { s:"NG=F", e:"NYMEX", n:"NG (NATURAL GAS)" },
@@ -217,21 +217,13 @@
       });
   }
 
-  var YAHOO_FALLBACK = {
-    "XAUUSD=X": "GC=F",
-    "XAGUSD=X": "SI=F",
-    "XPTUSD=X": "PL=F",
-    "XPDUSD=X": "PA=F",
-    "NIFTY_FIN_SERVICE.NS": "^CNXFIN"
-  };
-
-  function yahooBars(symbol, interval, _tried){
+  function yahooBars(symbol, interval){
     var map = YAHOO_IV[interval] || YAHOO_IV["5m"];
 
     var target = "https://query1.finance.yahoo.com/v8/finance/chart/" +
       encodeURIComponent(symbol) + "?interval=" + map.i + "&range=" + map.r;
 
-    return fetch("https://proxy.cors.dev/" + target)
+    return fetch("https://tm-chat-ai.tradershivam251-303.workers.dev/yh?u=" + encodeURIComponent(target))
       .then(function(r){ return r.json(); })
       .then(function(d){
         var res = d && d.chart && d.chart.result && d.chart.result[0];
@@ -250,14 +242,8 @@
             volume: v[i] == null ? undefined : +v[i]
           });
         }
-
-        if (out.length) return out;
-
-        var alt = YAHOO_FALLBACK[symbol];
-        if (alt && !_tried) return yahooBars(alt, interval, true);
-
         return out;
-      })
+      });
   }
 
   var feed = {
