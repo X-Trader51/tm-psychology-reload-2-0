@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>चार्ट | TM &amp; PSYCHOLOGY RELOAD 2.0</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{font-family:Arial,Helvetica,sans-serif;background:#080d19;color:#f5f5f5;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+
+  header{background:#0d1424;border-bottom:1px solid #263249;padding:8px 0;flex:0 0 auto}
+  .wrap{width:min(1400px,98%);margin:auto}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .brand{color:#e8bd62;font-weight:bold;letter-spacing:1px;font-size:13px}
+  .brand small{display:block;color:#b8c4d8;font-size:10px;letter-spacing:2px}
+  .back{border:1px solid #e8bd62;color:#e8bd62;padding:6px 11px;border-radius:6px;font-size:12px;font-weight:bold}
+
+  #chart{flex:1 1 auto;width:100%;min-height:420px;background:#0b1320}
+
+  #load{
+    position:fixed;inset:0;background:#080d19;display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:14px;z-index:50;font-size:14px;color:#b8c4d8
+  }
+  #load .sp{
+    width:34px;height:34px;border:3px solid #26364d;border-top-color:#e8bd62;
+    border-radius:50%;animation:sp 0.8s linear infinite
+  }
+  @keyframes sp{to{transform:rotate(360deg)}}
+
+  #err{
+    position:fixed;left:8px;right:8px;bottom:8px;z-index:99;
+    background:#2a1414;border:1px solid #ff9999;color:#ffcccc;padding:10px 12px;
+    border-radius:8px;font-size:12.5px;line-height:1.5;display:none;word-break:break-word
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">TM • TRADING EDUCATION<small>चार्ट टर्मिनल</small></a>
+    <a class="back" href="chat.html">सहायक →</a>
+  </div>
+</header>
+
+<div id="chart"></div>
+
+<div id="load"><div class="sp"></div><div>चार्ट खुल रहा है...</div></div>
+<div id="err"></div>
+
+<script src="https://unpkg.com/openalgo-charts@2.7.5/dist/openalgo-charts.standalone.js"></script>
+<script src="https://unpkg.com/openalgo-charts@2.7.5/dist/openalgo-charts.draw.standalone.js"></script>
+<script src="https://unpkg.com/openalgo-charts@2.7.5/dist/openalgo-charts.indicators.standalone.js"></script>
+<script src="https://unpkg.com/openalgo-charts@2.7.5/dist/openalgo-charts.widget.standalone.js"></script>
+
+<script>
+(function(){
+  "use strict";
+
+  var errBox = document.getElementById("err");
+  var loadBox = document.getElementById("load");
+
+  function showErr(msg){
+    if (loadBox) loadBox.style.display = "none";
+    errBox.style.display = "block";
+    errBox.textContent = "गड़बड़: " + msg;
+  }
+
+  function done(){
+    if (loadBox) loadBox.style.display = "none";
+  }
+
+  if (typeof OpenAlgoCharts === "undefined" || !OpenAlgoCharts.widget) {
+    showErr("लाइब्रेरी लोड नहीं हुई (OpenAlgoCharts नहीं मिला)");
+    return;
+  }
+
+  var createWidget = OpenAlgoCharts.widget.createWidget;
+  if (typeof createWidget !== "function") {
+    showErr("createWidget नहीं मिला");
+    return;
+  }
+
+  var SYMBOLS = [
+    { s:"BTCUSDT",  e:"BINANCE", n:"Bitcoin" },
+    { s:"ETHUSDT",  e:"BINANCE", n:"Ethereum" },
+    { s:"SOLUSDT",  e:"BINANCE", n:"Solana" },
+    { s:"BNBUSDT",  e:"BINANCE", n:"BNB" },
+    { s:"XRPUSDT",  e:"BINANCE", n:"XRP" },
+    { s:"DOGEUSDT", e:"BINANCE", n:"Dogecoin" },
+    { s:"ADAUSDT",  e:"BINANCE", n:"Cardano" },
+    { s:"AVAXUSDT", e:"BINANCE", n:"Avalanche" },
+    { s:"LINKUSDT", e:"BINANCE", n:"Chainlink" },
+    { s:"DOTUSDT",  e:"BINANCE", n:"Polkadot" },
+    { s:"LTCUSDT",  e:"BINANCE", n:"Litecoin" },
+    { s:"TRXUSDT",  e:"BINANCE", n:"Tron" },
+    { s:"ATOMUSDT", e:"BINANCE", n:"Cosmos" },
+    { s:"NEARUSDT", e:"BINANCE", n:"NEAR" },
+    { s:"APTUSDT",  e:"BINANCE", n:"Aptos" },
+    { s:"ARBUSDT",  e:"BINANCE", n:"Arbitrum" },
+    { s:"OPUSDT",   e:"BINANCE", n:"Optimism" },
+    { s:"SUIUSDT",  e:"BINANCE", n:"Sui" },
+    { s:"PEPEUSDT", e:"BINANCE", n:"Pepe" },
+    { s:"SHIBUSDT", e:"BINANCE", n:"Shiba Inu" },
+    { s:"FILUSDT",  e:"BINANCE", n:"Filecoin" },
+    { s:"ETCUSDT",  e:"BINANCE", n:"Ethereum Classic" },
+    { s:"XLMUSDT",  e:"BINANCE", n:"Stellar" },
+    { s:"HBARUSDT", e:"BINANCE", n:"Hedera" },
+    { s:"INJUSDT",  e:"BINANCE", n:"Injective" },
+
+    { s:"^NSEI",       e:"YAHOO", n:"NIFTY 50" },
+    { s:"^NSEBANK",    e:"YAHOO", n:"BANK NIFTY" },
+    { s:"^BSESN",      e:"YAHOO", n:"SENSEX" },
+    { s:"^CNXIT",      e:"YAHOO", n:"NIFTY IT" },
+    { s:"^CNXPHARMA",  e:"YAHOO", n:"NIFTY PHARMA" },
+    { s:"^CNXAUTO",    e:"YAHOO", n:"NIFTY AUTO" },
+
+    { s:"GC=F", e:"YAHOO", n:"GOLD — सोना" },
+    { s:"SI=F", e:"YAHOO", n:"SILVER — चाँदी" },
+    { s:"PL=F", e:"YAHOO", n:"PLATINUM — प्लैटिनम" },
+    { s:"PA=F", e:"YAHOO", n:"PALLADIUM" },
+    { s:"CL=F", e:"YAHOO", n:"CRUDE OIL" },
+    { s:"BZ=F", e:"YAHOO", n:"BRENT OIL" },
+    { s:"NG=F", e:"YAHOO", n:"NATURAL GAS" },
+    { s:"HG=F", e:"YAHOO", n:"COPPER — तांबा" },
+    { s:"ZC=F", e:"YAHOO", n:"CORN — मक्का" },
+    { s:"ZW=F", e:"YAHOO", n:"WHEAT — गेहूँ" },
+    { s:"KC=F", e:"YAHOO", n:"COFFEE — कॉफ़ी" },
+    { s:"CT=F", e:"YAHOO", n:"COTTON — कपास" },
+
+    { s:"RELIANCE.NS",   e:"YAHOO", n:"RELIANCE" },
+    { s:"TCS.NS",        e:"YAHOO", n:"TCS" },
+    { s:"HDFCBANK.NS",   e:"YAHOO", n:"HDFC BANK" },
+    { s:"INFY.NS",       e:"YAHOO", n:"INFOSYS" },
+    { s:"ICICIBANK.NS",  e:"YAHOO", n:"ICICI BANK" },
+    { s:"SBIN.NS",       e:"YAHOO", n:"SBI" },
+    { s:"ITC.NS",        e:"YAHOO", n:"ITC" },
+    { s:"TATAMOTORS.NS", e:"YAHOO", n:"TATA MOTORS" },
+    { s:"BHARTIARTL.NS", e:"YAHOO", n:"AIRTEL" },
+    { s:"LT.NS",         e:"YAHOO", n:"L&T" },
+    { s:"AXISBANK.NS",   e:"YAHOO", n:"AXIS BANK" },
+    { s:"MARUTI.NS",     e:"YAHOO", n:"MARUTI" },
+    { s:"BAJFINANCE.NS", e:"YAHOO", n:"BAJFINANCE" },
+    { s:"HINDUNILVR.NS", e:"YAHOO", n:"HINDUSTAN UNILEVER" },
+
+    { s:"AAPL",  e:"YAHOO", n:"Apple" },
+    { s:"MSFT",  e:"YAHOO", n:"Microsoft" },
+    { s:"NVDA",  e:"YAHOO", n:"NVIDIA" },
+    { s:"TSLA",  e:"YAHOO", n:"Tesla" },
+    { s:"GOOGL", e:"YAHOO", n:"Google" },
+    { s:"AMZN",  e:"YAHOO", n:"Amazon" },
+    { s:"META",  e:"YAHOO", n:"Meta" },
+    { s:"EURUSD=X", e:"YAHOO", n:"EUR / USD" },
+    { s:"USDINR=X", e:"YAHOO", n:"USD / INR" }
+  ];
+
+  var BINANCE_IV = {
+    "1m":"1m","3m":"3m","5m":"5m","15m":"15m","30m":"30m",
+    "1h":"1h","2h":"2h","4h":"4h","6h":"6h","12h":"12h",
+    "D":"1d","W":"1w","M":"1M"
+  };
+
+  var YAHOO_IV = {
+    "1m": { i:"1m",  r:"5d"  },
+    "5m": { i:"5m",  r:"1mo" },
+    "15m":{ i:"15m", r:"1mo" },
+    "30m":{ i:"30m", r:"1mo" },
+    "1h": { i:"60m", r:"3mo" },
+    "D":  { i:"1d",  r:"2y"  },
+    "W":  { i:"1wk", r:"5y"  }
+  };
+
+  function binanceBars(symbol, interval, countBack){
+    var iv = BINANCE_IV[interval] || "1m";
+    var limit = Math.min(Math.max(countBack || 500, 50), 1000);
+
+    return fetch("https://api.binance.com/api/v3/klines?symbol=" + symbol + "&interval=" + iv + "&limit=" + limit)
+      .then(function(r){ return r.json(); })
+      .then(function(rows){
+        if (!Array.isArray(rows)) return [];
+        return rows.map(function(k){
+          return {
+            time: Math.floor(k[0] / 1000),
+            open: +k[1], high: +k[2], low: +k[3], close: +k[4],
+            volume: +k[5]
+          };
+        });
+      });
+  }
+
+  function yahooBars(symbol, interval){
+    var map = YAHOO_IV[interval] || YAHOO_IV["5m"];
+
+    var target = "https://query1.finance.yahoo.com/v8/finance/chart/" +
+      encodeURIComponent(symbol) + "?interval=" + map.i + "&range=" + map.r;
+
+    return fetch("https://proxy.cors.dev/" + target)
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var res = d && d.chart && d.chart.result && d.chart.result[0];
+        if (!res) return [];
+
+        var ts = res.timestamp || [];
+        var q = (res.indicators && res.indicators.quote && res.indicators.quote[0]) || {};
+        var o = q.open || [], h = q.high || [], l = q.low || [], c = q.close || [], v = q.volume || [];
+
+        var out = [];
+        for (var i = 0; i < ts.length; i++) {
+          if (o[i] == null || h[i] == null || l[i] == null || c[i] == null) continue;
+          out.push({
+            time: ts[i],
+            open: +o[i], high: +h[i], low: +l[i], close: +c[i],
+            volume: v[i] == null ? undefined : +v[i]
+          });
+        }
+        return out;
+      });
+  }
+
+  var feed = {
+    getBars: function(req){
+      try {
+        if (req.exchange === "BINANCE") {
+          return binanceBars(req.symbol, req.interval, req.countBack);
+        }
+        return yahooBars(req.symbol, req.interval);
+      } catch (e) {
+        showErr("getBars: " + e.message);
+        return Promise.resolve([]);
+      }
+    },
+
+    searchSymbols: function(request){
+      var q = String(request && request.query || "").toUpperCase().trim();
+
+      var list = SYMBOLS.filter(function(x){
+        if (!q) return true;
+        return x.s.toUpperCase().indexOf(q) !== -1 || x.n.toUpperCase().indexOf(q) !== -1;
+      }).slice(0, 40);
+
+      return Promise.resolve(list.map(function(x){
+        return { symbol: x.s, exchange: x.e, name: x.n };
+      }));
+    }
+  };
+
+  var widget;
+
+  try {
+    widget = createWidget("#chart", {
+      symbol: "BTCUSDT",
+      exchange: "BINANCE",
+      interval: "15m",
+      feed: feed,
+      timezone: "Asia/Kolkata"
+    });
+    done();
+  } catch (e) {
+    showErr("createWidget: " + e.message);
+    return;
+  }
+
+  window.addEventListener("resize", function(){
+    try {
+      if (widget && typeof widget.resize === "function") widget.resize();
+    } catch(e){}
+  });
+
+  setTimeout(done, 2500);
+
+})();
+</script>
+
+</body>
+</html>
