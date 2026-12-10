@@ -34,6 +34,7 @@
     padding:7px 12px;border:1px solid #30405a;border-radius:7px;background:#0f1a2a;
     color:#e6edf7;font-size:13px;font-weight:bold;font-family:inherit;cursor:pointer
   }
+  #rbar button:hover{background:#1a2740}
   #rbar button.play{background:#e8bd62;color:#101827;border-color:#e8bd62}
   #rbar button.exit{background:#3a1c1c;color:#ffcccc;border-color:#a33}
   #rbar .pos{margin-left:auto;color:#8fa0b5;font-size:12px}
@@ -223,20 +224,30 @@
   };
 
   var YAHOO_IV = {
-    "1m": { i:"1m",  r:"5d"  },
-    "5m": { i:"5m",  r:"1mo" },
-    "15m":{ i:"15m", r:"1mo" },
-    "30m":{ i:"30m", r:"1mo" },
-    "1h": { i:"60m", r:"3mo" },
-    "D":  { i:"1d",  r:"2y"  },
-    "W":  { i:"1wk", r:"5y"  }
+    "1m": { i:"1m",  r:"7d"  },
+    "3m": { i:"5m",  r:"1mo" },
+    "5m": { i:"5m",  r:"3mo" },
+    "15m":{ i:"15m", r:"6mo" },
+    "30m":{ i:"30m", r:"1y"  },
+    "1h": { i:"60m", r:"2y"  },
+    "2h": { i:"60m", r:"3y"  },
+    "4h": { i:"60m", r:"5y"  },
+    "6h": { i:"60m", r:"5y"  },
+    "12h":{ i:"1d",  r:"10y" },
+    "D":  { i:"1d",  r:"10y" },
+    "W":  { i:"1wk", r:"max" },
+    "M":  { i:"1mo", r:"max" }
   };
 
-  function binanceBars(symbol, interval, countBack){
+  function binanceBars(symbol, interval, countBack, from, to){
     var iv = BINANCE_IV[interval] || "1m";
     var limit = Math.min(Math.max(countBack || 500, 50), 1000);
 
-    return fetch("https://api.binance.com/api/v3/klines?symbol=" + symbol + "&interval=" + iv + "&limit=" + limit)
+    var url = "https://api.binance.com/api/v3/klines?symbol=" + symbol + "&interval=" + iv + "&limit=" + limit;
+    if (from) url += "&startTime=" + (from * 1000);
+    if (to) url += "&endTime=" + (to * 1000);
+
+    return fetch(url)
       .then(function(r){ return r.json(); })
       .then(function(rows){
         if (!Array.isArray(rows)) return [];
@@ -279,22 +290,22 @@
       });
   }
 
-  function loadBars(symbol, exchange, interval, countBack){
-    if (exchange === "BINANCE") return binanceBars(symbol, interval, countBack);
+  function loadBars(symbol, exchange, interval, countBack, from, to){
+    if (exchange === "BINANCE") return binanceBars(symbol, interval, countBack, from, to);
     return yahooBars(symbol, interval);
   }
 
   var feed = {
     getBars: function(req){
       try {
-        return loadBars(req.symbol, req.exchange, req.interval, req.countBack);
+        return loadBars(req.symbol, req.exchange, req.interval, req.countBack, req.from, req.to);
       } catch (e) {
         showErr("getBars: " + e.message);
         return Promise.resolve([]);
       }
     },
 
-       subscribeBars: function(req, onBar, opts){
+    subscribeBars: function(req, onBar, opts){
       try {
         if (req.exchange !== "BINANCE") return function(){};
 
@@ -320,7 +331,7 @@
         return function(){};
       }
     },
-   
+
     searchSymbols: function(request){
       var q = String(request && request.query || "").toUpperCase().trim();
 
@@ -375,7 +386,15 @@
   var rExit  = document.getElementById("rExit");
   var rBtn   = document.getElementById("replayBtn");
 
-  var RP = { on:false, bars:[], i:0, timer:null, interval:"" };
+  var RP = {
+    on: false,
+    bars: [],
+    i: 0,
+    timer: null,
+    symbol: "",
+    exchange: "",
+    interval: ""
+  };
 
   function rpDraw(){
     try {
@@ -388,7 +407,7 @@
 
   function rpStopTimer(){
     if (RP.timer) { clearInterval(RP.timer); RP.timer = null; }
-    if (rPlay) rPlay.textContent = "▶ चलाओ";
+    if (rPlay) { rPlay.textContent = "▶ चलाओ"; }
   }
 
   function rpStart(){
@@ -399,7 +418,7 @@
     var ex  = widget.exchange();
     var iv  = widget.interval();
 
-    loadBars(sym, ex, iv, 1000)
+    loadBars(sym, ex, iv, 1000, null, null)
       .then(function(bars){
         if (!bars || bars.length < 30) {
           showErr("रीप्ले के लिए डेटा कम है — दूसरा टाइमफ्रेम चुनिए");
@@ -410,6 +429,8 @@
 
         RP.on = true;
         RP.bars = bars;
+        RP.symbol = sym;
+        RP.exchange = ex;
         RP.interval = iv;
         RP.i = Math.max(20, Math.floor(bars.length * 0.5));
 
@@ -477,6 +498,8 @@
 
 })();
 </script>
-
+ 
+</body>
+</html>
 </body>
 </html>
