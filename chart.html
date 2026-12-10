@@ -294,6 +294,33 @@
       }
     },
 
+       subscribeBars: function(req, onBar, opts){
+      try {
+        if (req.exchange !== "BINANCE") return function(){};
+
+        var iv = BINANCE_IV[req.interval] || "1m";
+        var stream = req.symbol.toLowerCase() + "@kline_" + iv;
+        var ws = new WebSocket("wss://stream.binance.com:9443/ws/" + stream);
+
+        ws.onmessage = function(ev){
+          try {
+            var m = JSON.parse(ev.data);
+            var k = m.k;
+            if (!k) return;
+            onBar({
+              time: Math.floor(k.t / 1000),
+              open: +k.o, high: +k.h, low: +k.l, close: +k.c,
+              volume: +k.v
+            });
+          } catch(e){}
+        };
+
+        return function(){ try { ws.close(); } catch(e){} };
+      } catch (e) {
+        return function(){};
+      }
+    },
+   
     searchSymbols: function(request){
       var q = String(request && request.query || "").toUpperCase().trim();
 
