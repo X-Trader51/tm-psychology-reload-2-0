@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d19">
 <title>चार्ट | TM &amp; PSYCHOLOGY RELOAD 2.0</title>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://api.binance.com">
+<link rel="preconnect" href="https://proxy.cors.dev">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%}
@@ -20,15 +23,10 @@
 
   #chart{flex:1 1 auto;width:100%;min-height:420px;background:#0b1320}
 
-  #load{
-    position:fixed;inset:0;background:#080d19;display:flex;align-items:center;justify-content:center;
-    flex-direction:column;gap:14px;z-index:50;font-size:14px;color:#b8c4d8
+  @media (max-width:700px){
+    header{display:none}
+    #chart{min-height:0;height:100vh}
   }
-  #load .sp{
-    width:34px;height:34px;border:3px solid #26364d;border-top-color:#e8bd62;
-    border-radius:50%;animation:sp 0.8s linear infinite
-  }
-  @keyframes sp{to{transform:rotate(360deg)}}
 
   #err{
     position:fixed;left:8px;right:8px;bottom:8px;z-index:99;
@@ -47,8 +45,6 @@
 </header>
 
 <div id="chart"></div>
-
-<div id="load"><div class="sp"></div><div>चार्ट खुल रहा है...</div></div>
 <div id="err"></div>
 
 <script src="https://unpkg.com/openalgo-charts@2.7.5/dist/openalgo-charts.standalone.js"></script>
@@ -61,16 +57,9 @@
   "use strict";
 
   var errBox = document.getElementById("err");
-  var loadBox = document.getElementById("load");
-
   function showErr(msg){
-    if (loadBox) loadBox.style.display = "none";
     errBox.style.display = "block";
     errBox.textContent = "गड़बड़: " + msg;
-  }
-
-  function done(){
-    if (loadBox) loadBox.style.display = "none";
   }
 
   if (typeof OpenAlgoCharts === "undefined" || !OpenAlgoCharts.widget) {
@@ -85,76 +74,113 @@
   }
 
   var SYMBOLS = [
-    { s:"BTCUSDT",  e:"BINANCE", n:"Bitcoin" },
-    { s:"ETHUSDT",  e:"BINANCE", n:"Ethereum" },
-    { s:"SOLUSDT",  e:"BINANCE", n:"Solana" },
-    { s:"BNBUSDT",  e:"BINANCE", n:"BNB" },
-    { s:"XRPUSDT",  e:"BINANCE", n:"XRP" },
-    { s:"DOGEUSDT", e:"BINANCE", n:"Dogecoin" },
-    { s:"ADAUSDT",  e:"BINANCE", n:"Cardano" },
-    { s:"AVAXUSDT", e:"BINANCE", n:"Avalanche" },
-    { s:"LINKUSDT", e:"BINANCE", n:"Chainlink" },
-    { s:"DOTUSDT",  e:"BINANCE", n:"Polkadot" },
-    { s:"LTCUSDT",  e:"BINANCE", n:"Litecoin" },
-    { s:"TRXUSDT",  e:"BINANCE", n:"Tron" },
-    { s:"ATOMUSDT", e:"BINANCE", n:"Cosmos" },
-    { s:"NEARUSDT", e:"BINANCE", n:"NEAR" },
-    { s:"APTUSDT",  e:"BINANCE", n:"Aptos" },
-    { s:"ARBUSDT",  e:"BINANCE", n:"Arbitrum" },
-    { s:"OPUSDT",   e:"BINANCE", n:"Optimism" },
-    { s:"SUIUSDT",  e:"BINANCE", n:"Sui" },
-    { s:"PEPEUSDT", e:"BINANCE", n:"Pepe" },
-    { s:"SHIBUSDT", e:"BINANCE", n:"Shiba Inu" },
-    { s:"FILUSDT",  e:"BINANCE", n:"Filecoin" },
-    { s:"ETCUSDT",  e:"BINANCE", n:"Ethereum Classic" },
-    { s:"XLMUSDT",  e:"BINANCE", n:"Stellar" },
-    { s:"HBARUSDT", e:"BINANCE", n:"Hedera" },
-    { s:"INJUSDT",  e:"BINANCE", n:"Injective" },
+    { s:"^NSEI",       e:"NSE", n:"NIFTY 50 (NSE)" },
+    { s:"^NSEBANK",    e:"NSE", n:"BANK NIFTY (NSE)" },
+    { s:"NIFTY_FIN_SERVICE.NS", e:"NSE", n:"FIN NIFTY (NSE)" },
+    { s:"^CNXIT",      e:"NSE", n:"NIFTY IT (NSE)" },
+    { s:"^CNXPHARMA",  e:"NSE", n:"NIFTY PHARMA (NSE)" },
+    { s:"^CNXAUTO",    e:"NSE", n:"NIFTY AUTO (NSE)" },
+    { s:"^CNXFMCG",    e:"NSE", n:"NIFTY FMCG (NSE)" },
+    { s:"^CNXMETAL",   e:"NSE", n:"NIFTY METAL (NSE)" },
+    { s:"^CNXENERGY",  e:"NSE", n:"NIFTY ENERGY (NSE)" },
+    { s:"^CNXREALTY",  e:"NSE", n:"NIFTY REALTY (NSE)" },
+    { s:"^BSESN",      e:"BSE", n:"SENSEX (BSE)" },
 
-    { s:"^NSEI",       e:"YAHOO", n:"NIFTY 50" },
-    { s:"^NSEBANK",    e:"YAHOO", n:"BANK NIFTY" },
-    { s:"^BSESN",      e:"YAHOO", n:"SENSEX" },
-    { s:"^CNXIT",      e:"YAHOO", n:"NIFTY IT" },
-    { s:"^CNXPHARMA",  e:"YAHOO", n:"NIFTY PHARMA" },
-    { s:"^CNXAUTO",    e:"YAHOO", n:"NIFTY AUTO" },
+    { s:"RELIANCE.NS",   e:"NSE", n:"RELIANCE (Reliance Industries)" },
+    { s:"TCS.NS",        e:"NSE", n:"TCS (Tata Consultancy)" },
+    { s:"HDFCBANK.NS",   e:"NSE", n:"HDFCBANK (HDFC Bank)" },
+    { s:"ICICIBANK.NS",  e:"NSE", n:"ICICIBANK (ICICI Bank)" },
+    { s:"INFY.NS",       e:"NSE", n:"INFY (Infosys)" },
+    { s:"SBIN.NS",       e:"NSE", n:"SBIN (State Bank of India)" },
+    { s:"KOTAKBANK.NS",  e:"NSE", n:"KOTAKBANK (Kotak Mahindra)" },
+    { s:"AXISBANK.NS",   e:"NSE", n:"AXISBANK (Axis Bank)" },
+    { s:"BHARTIARTL.NS", e:"NSE", n:"BHARTIARTL (Airtel)" },
+    { s:"ITC.NS",        e:"NSE", n:"ITC (ITC)" },
+    { s:"LT.NS",         e:"NSE", n:"LT (Larsen & Toubro)" },
+    { s:"HINDUNILVR.NS", e:"NSE", n:"HINDUNILVR (Hindustan Unilever)" },
+    { s:"MARUTI.NS",     e:"NSE", n:"MARUTI (Maruti Suzuki)" },
+    { s:"BAJFINANCE.NS", e:"NSE", n:"BAJFINANCE (Bajaj Finance)" },
+    { s:"ASIANPAINT.NS", e:"NSE", n:"ASIANPAINT (Asian Paints)" },
+    { s:"TITAN.NS",      e:"NSE", n:"TITAN (Titan Company)" },
+    { s:"KALYANKJIL.NS", e:"NSE", n:"KALYANKJIL (Kalyan Jewellers)" },
+    { s:"DMART.NS",      e:"NSE", n:"DMART (Avenue Supermarts)" },
+    { s:"TRENT.NS",      e:"NSE", n:"TRENT (Trent)" },
+    { s:"NESTLEIND.NS",  e:"NSE", n:"NESTLEIND (Nestle India)" },
+    { s:"BRITANNIA.NS",  e:"NSE", n:"BRITANNIA (Britannia)" },
+    { s:"DABUR.NS",      e:"NSE", n:"DABUR (Dabur India)" },
+    { s:"TATAMOTORS.NS", e:"NSE", n:"TATAMOTORS (Tata Motors)" },
+    { s:"TATASTEEL.NS",  e:"NSE", n:"TATASTEEL (Tata Steel)" },
+    { s:"JSWSTEEL.NS",   e:"NSE", n:"JSWSTEEL (JSW Steel)" },
+    { s:"VEDL.NS",       e:"NSE", n:"VEDL (Vedanta)" },
+    { s:"SUNPHARMA.NS",  e:"NSE", n:"SUNPHARMA (Sun Pharma)" },
+    { s:"DRREDDY.NS",    e:"NSE", n:"DRREDDY (Dr Reddy's)" },
+    { s:"CIPLA.NS",      e:"NSE", n:"CIPLA (Cipla)" },
+    { s:"WIPRO.NS",      e:"NSE", n:"WIPRO (Wipro)" },
+    { s:"HCLTECH.NS",    e:"NSE", n:"HCLTECH (HCL Technologies)" },
+    { s:"TECHM.NS",      e:"NSE", n:"TECHM (Tech Mahindra)" },
+    { s:"ONGC.NS",       e:"NSE", n:"ONGC (ONGC)" },
+    { s:"NTPC.NS",       e:"NSE", n:"NTPC (NTPC)" },
+    { s:"POWERGRID.NS",  e:"NSE", n:"POWERGRID (Power Grid)" },
+    { s:"COALINDIA.NS",  e:"NSE", n:"COALINDIA (Coal India)" },
+    { s:"ADANIENT.NS",   e:"NSE", n:"ADANIENT (Adani Enterprises)" },
+    { s:"ADANIPORTS.NS", e:"NSE", n:"ADANIPORTS (Adani Ports)" },
+    { s:"DLF.NS",        e:"NSE", n:"DLF (DLF)" },
+    { s:"GODREJPROP.NS", e:"NSE", n:"GODREJPROP (Godrej Properties)" },
+    { s:"INDIGO.NS",     e:"NSE", n:"INDIGO (IndiGo)" },
+    { s:"IRCTC.NS",      e:"NSE", n:"IRCTC (IRCTC)" },
+    { s:"HAL.NS",        e:"NSE", n:"HAL (Hindustan Aeronautics)" },
+    { s:"BEL.NS",        e:"NSE", n:"BEL (Bharat Electronics)" },
+    { s:"PAYTM.NS",      e:"NSE", n:"PAYTM (One97 / Paytm)" },
+    { s:"ZOMATO.NS",     e:"NSE", n:"ZOMATO (Zomato)" },
 
-    { s:"GC=F", e:"YAHOO", n:"GOLD — सोना" },
-    { s:"SI=F", e:"YAHOO", n:"SILVER — चाँदी" },
-    { s:"PL=F", e:"YAHOO", n:"PLATINUM — प्लैटिनम" },
-    { s:"PA=F", e:"YAHOO", n:"PALLADIUM" },
-    { s:"CL=F", e:"YAHOO", n:"CRUDE OIL" },
-    { s:"BZ=F", e:"YAHOO", n:"BRENT OIL" },
-    { s:"NG=F", e:"YAHOO", n:"NATURAL GAS" },
-    { s:"HG=F", e:"YAHOO", n:"COPPER — तांबा" },
-    { s:"ZC=F", e:"YAHOO", n:"CORN — मक्का" },
-    { s:"ZW=F", e:"YAHOO", n:"WHEAT — गेहूँ" },
-    { s:"KC=F", e:"YAHOO", n:"COFFEE — कॉफ़ी" },
-    { s:"CT=F", e:"YAHOO", n:"COTTON — कपास" },
+    { s:"BTCUSDT",  e:"BINANCE", n:"BTC (BITCOIN)" },
+    { s:"ETHUSDT",  e:"BINANCE", n:"ETH (ETHEREUM)" },
+    { s:"SOLUSDT",  e:"BINANCE", n:"SOL (SOLANA)" },
+    { s:"BNBUSDT",  e:"BINANCE", n:"BNB (BNB)" },
+    { s:"XRPUSDT",  e:"BINANCE", n:"XRP (XRP)" },
+    { s:"DOGEUSDT", e:"BINANCE", n:"DOGE (DOGECOIN)" },
+    { s:"ADAUSDT",  e:"BINANCE", n:"ADA (CARDANO)" },
+    { s:"AVAXUSDT", e:"BINANCE", n:"AVAX (AVALANCHE)" },
+    { s:"LINKUSDT", e:"BINANCE", n:"LINK (CHAINLINK)" },
+    { s:"DOTUSDT",  e:"BINANCE", n:"DOT (POLKADOT)" },
+    { s:"LTCUSDT",  e:"BINANCE", n:"LTC (LITECOIN)" },
+    { s:"TRXUSDT",  e:"BINANCE", n:"TRX (TRON)" },
+    { s:"ATOMUSDT", e:"BINANCE", n:"ATOM (COSMOS)" },
+    { s:"NEARUSDT", e:"BINANCE", n:"NEAR (NEAR)" },
+    { s:"APTUSDT",  e:"BINANCE", n:"APT (APTOS)" },
+    { s:"ARBUSDT",  e:"BINANCE", n:"ARB (ARBITRUM)" },
+    { s:"OPUSDT",   e:"BINANCE", n:"OP (OPTIMISM)" },
+    { s:"SUIUSDT",  e:"BINANCE", n:"SUI (SUI)" },
+    { s:"PEPEUSDT", e:"BINANCE", n:"PEPE (PEPE)" },
+    { s:"SHIBUSDT", e:"BINANCE", n:"SHIB (SHIBA INU)" },
+    { s:"FILUSDT",  e:"BINANCE", n:"FIL (FILECOIN)" },
+    { s:"ETCUSDT",  e:"BINANCE", n:"ETC (ETHEREUM CLASSIC)" },
+    { s:"XLMUSDT",  e:"BINANCE", n:"XLM (STELLAR)" },
+    { s:"HBARUSDT", e:"BINANCE", n:"HBAR (HEDERA)" },
+    { s:"INJUSDT",  e:"BINANCE", n:"INJ (INJECTIVE)" },
 
-    { s:"RELIANCE.NS",   e:"YAHOO", n:"RELIANCE" },
-    { s:"TCS.NS",        e:"YAHOO", n:"TCS" },
-    { s:"HDFCBANK.NS",   e:"YAHOO", n:"HDFC BANK" },
-    { s:"INFY.NS",       e:"YAHOO", n:"INFOSYS" },
-    { s:"ICICIBANK.NS",  e:"YAHOO", n:"ICICI BANK" },
-    { s:"SBIN.NS",       e:"YAHOO", n:"SBI" },
-    { s:"ITC.NS",        e:"YAHOO", n:"ITC" },
-    { s:"TATAMOTORS.NS", e:"YAHOO", n:"TATA MOTORS" },
-    { s:"BHARTIARTL.NS", e:"YAHOO", n:"AIRTEL" },
-    { s:"LT.NS",         e:"YAHOO", n:"L&T" },
-    { s:"AXISBANK.NS",   e:"YAHOO", n:"AXIS BANK" },
-    { s:"MARUTI.NS",     e:"YAHOO", n:"MARUTI" },
-    { s:"BAJFINANCE.NS", e:"YAHOO", n:"BAJFINANCE" },
-    { s:"HINDUNILVR.NS", e:"YAHOO", n:"HINDUSTAN UNILEVER" },
+    { s:"XAUUSD=X", e:"COMEX", n:"XAUUSD (GOLD) — सोना" },
+    { s:"XAGUSD=X", e:"COMEX", n:"XAGUSD (SILVER) — चाँदी" },
+    { s:"XPTUSD=X", e:"COMEX", n:"XPTUSD (PLATINUM) — प्लैटिनम" },
+    { s:"XPDUSD=X", e:"COMEX", n:"XPDUSD (PALLADIUM)" },
+    { s:"CL=F", e:"NYMEX", n:"CL (CRUDE OIL WTI)" },
+    { s:"BZ=F", e:"NYMEX", n:"BZ (BRENT OIL)" },
+    { s:"NG=F", e:"NYMEX", n:"NG (NATURAL GAS)" },
+    { s:"HG=F", e:"COMEX", n:"HG (COPPER) — तांबा" },
+    { s:"ZC=F", e:"CBOT", n:"ZC (CORN) — मक्का" },
+    { s:"ZW=F", e:"CBOT", n:"ZW (WHEAT) — गेहूँ" },
+    { s:"KC=F", e:"ICE", n:"KC (COFFEE) — कॉफ़ी" },
+    { s:"CT=F", e:"ICE", n:"CT (COTTON) — कपास" },
 
-    { s:"AAPL",  e:"YAHOO", n:"Apple" },
-    { s:"MSFT",  e:"YAHOO", n:"Microsoft" },
-    { s:"NVDA",  e:"YAHOO", n:"NVIDIA" },
-    { s:"TSLA",  e:"YAHOO", n:"Tesla" },
-    { s:"GOOGL", e:"YAHOO", n:"Google" },
-    { s:"AMZN",  e:"YAHOO", n:"Amazon" },
-    { s:"META",  e:"YAHOO", n:"Meta" },
-    { s:"EURUSD=X", e:"YAHOO", n:"EUR / USD" },
-    { s:"USDINR=X", e:"YAHOO", n:"USD / INR" }
+    { s:"AAPL",  e:"NASDAQ", n:"AAPL (APPLE)" },
+    { s:"MSFT",  e:"NASDAQ", n:"MSFT (MICROSOFT)" },
+    { s:"NVDA",  e:"NASDAQ", n:"NVDA (NVIDIA)" },
+    { s:"TSLA",  e:"NASDAQ", n:"TSLA (TESLA)" },
+    { s:"GOOGL", e:"NASDAQ", n:"GOOGL (GOOGLE)" },
+    { s:"AMZN",  e:"NASDAQ", n:"AMZN (AMAZON)" },
+    { s:"META",  e:"NASDAQ", n:"META (META)" },
+    { s:"EURUSD=X", e:"FOREX", n:"EURUSD (EURO / DOLLAR)" },
+    { s:"USDINR=X", e:"FOREX", n:"USDINR (DOLLAR / RUPEE)" }
   ];
 
   var BINANCE_IV = {
@@ -191,7 +217,15 @@
       });
   }
 
-  function yahooBars(symbol, interval){
+  var YAHOO_FALLBACK = {
+    "XAUUSD=X": "GC=F",
+    "XAGUSD=X": "SI=F",
+    "XPTUSD=X": "PL=F",
+    "XPDUSD=X": "PA=F",
+    "NIFTY_FIN_SERVICE.NS": "^CNXFIN"
+  };
+
+  function yahooBars(symbol, interval, _tried){
     var map = YAHOO_IV[interval] || YAHOO_IV["5m"];
 
     var target = "https://query1.finance.yahoo.com/v8/finance/chart/" +
@@ -216,8 +250,14 @@
             volume: v[i] == null ? undefined : +v[i]
           });
         }
+
+        if (out.length) return out;
+
+        var alt = YAHOO_FALLBACK[symbol];
+        if (alt && !_tried) return yahooBars(alt, interval, true);
+
         return out;
-      });
+      })
   }
 
   var feed = {
@@ -257,7 +297,6 @@
       feed: feed,
       timezone: "Asia/Kolkata"
     });
-    done();
   } catch (e) {
     showErr("createWidget: " + e.message);
     return;
@@ -268,8 +307,6 @@
       if (widget && typeof widget.resize === "function") widget.resize();
     } catch(e){}
   });
-
-  setTimeout(done, 2500);
 
 })();
 </script>
