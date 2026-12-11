@@ -5,38 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d19">
 <title>सहायक | TM &amp; PSYCHOLOGY RELOAD 2.0</title>
+<link rel="preconnect" href="https://api.binance.com">
+<link rel="preconnect" href="https://tm-chat-ai.tradershivam251-303.workers.dev">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:Arial,Helvetica,sans-serif;background:#080d19;color:#f5f5f5;line-height:1.65;display:flex;flex-direction:column;min-height:100vh}
+  body{font-family:Arial,Helvetica,sans-serif;background:#070b14;color:#eef2f8;line-height:1.65;
+       display:flex;flex-direction:column;min-height:100vh;
+       background-image:radial-gradient(1000px 640px at 8% -10%,#1b2a4a 0%,transparent 62%),
+                        radial-gradient(820px 560px at 94% 4%,#3a2a12 0%,transparent 58%);
+       background-attachment:fixed}
   a{color:inherit;text-decoration:none}
 
-  header{background:#0d1424;border-bottom:1px solid #263249;padding:12px 0;position:sticky;top:0;z-index:10}
-  .wrap{width:min(720px,94%);margin:auto}
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  header{background:rgba(9,14,24,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+         border-bottom:1px solid rgba(232,189,98,.2);padding:10px 0;position:sticky;top:0;z-index:10}
+  .wrap{width:min(760px,94%);margin:auto}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .brand{color:#e8bd62;font-weight:bold;letter-spacing:1px;font-size:13px}
-  .brand small{display:block;color:#b8c4d8;font-size:10px;letter-spacing:2px}
-  .back{border:1px solid #e8bd62;color:#e8bd62;padding:7px 12px;border-radius:6px;font-size:12px;font-weight:bold}
+  .brand small{display:block;color:#b8c4d8;font-size:10px;letter-spacing:2px;font-weight:normal}
+  .navr{display:flex;gap:7px}
+  .back{border:1px solid rgba(232,189,98,.55);color:#e8bd62;padding:6px 11px;border-radius:8px;font-size:12px;font-weight:bold}
 
-  main{flex:1;padding:16px 0 20px;display:flex;flex-direction:column}
-  .chat{flex:1;display:flex;flex-direction:column;gap:10px;padding-bottom:12px}
+  main{flex:1;padding:16px 0 14px;display:flex;flex-direction:column}
+  .chat{flex:1;display:flex;flex-direction:column;gap:10px;padding-bottom:10px}
 
-  .msg{max-width:86%;padding:11px 14px;border-radius:12px;font-size:14px;white-space:pre-wrap;word-wrap:break-word}
-  .me{align-self:flex-end;background:#e8bd62;color:#101827;border-bottom-right-radius:4px}
-  .bot{align-self:flex-start;background:#111c2e;border:1px solid #26364d;color:#e6edf7;border-bottom-left-radius:4px}
-  .sys{align-self:center;background:transparent;color:#7d8b9e;font-size:12px;text-align:center;max-width:100%}
+  .msg{max-width:86%;padding:11px 14px;border-radius:14px;font-size:14px;white-space:pre-wrap;word-wrap:break-word;
+       box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  .me{align-self:flex-end;background:linear-gradient(135deg,#e8bd62,#c99a34);color:#101827;border-bottom-right-radius:4px}
+  .bot{align-self:flex-start;background:linear-gradient(150deg,rgba(19,28,45,.97),rgba(11,17,28,.97));
+       border:1px solid rgba(120,145,180,.22);color:#e6edf7;border-bottom-left-radius:4px}
+  .sys{align-self:center;background:transparent;color:#7d8b9e;font-size:12px;text-align:center;max-width:100%;box-shadow:none}
+  .err{border-color:rgba(255,153,153,.5) !important;color:#ffcccc !important}
 
-  .bar{position:sticky;bottom:0;background:#080d19;padding:10px 0 14px;border-top:1px solid #1a2739}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+  .chip{padding:7px 12px;border-radius:20px;font-size:12.5px;font-weight:bold;
+        border:1px solid rgba(232,189,98,.4);color:#e8bd62;background:rgba(232,189,98,.06);
+        cursor:pointer;font-family:inherit}
+  .chip:active{background:rgba(232,189,98,.18)}
+
+  .bar{position:sticky;bottom:0;background:rgba(7,11,20,.94);backdrop-filter:blur(10px);
+       padding:10px 0 14px;border-top:1px solid rgba(120,145,180,.18)}
   .row{display:flex;gap:8px;align-items:flex-end}
   textarea{
-    flex:1;padding:11px 13px;border:1px solid #30405a;border-radius:10px;
-    background:#091322;color:#fff;font-size:15px;font-family:inherit;resize:none;
+    flex:1;padding:11px 13px;border:1px solid #30405a;border-radius:12px;
+    background:#0b1424;color:#fff;font-size:15px;font-family:inherit;resize:none;
     min-height:46px;max-height:120px;line-height:1.4
   }
-  button{
-    padding:12px 18px;border:0;border-radius:10px;background:#e8bd62;color:#101827;
+  button.send{
+    padding:12px 18px;border:0;border-radius:12px;
+    background:linear-gradient(135deg,#e8bd62,#c99a34);color:#101827;
     font-size:14px;font-weight:bold;font-family:inherit;cursor:pointer;white-space:nowrap
   }
-  button:disabled{opacity:.5}
+  button.send:disabled{opacity:.5}
   .hint{color:#6b7a8f;font-size:11.5px;margin-top:6px;text-align:center}
 </style>
 </head>
@@ -45,19 +64,30 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="index.html">TM • TRADING EDUCATION<small>सहायक</small></a>
-    <a class="back" href="index.html">← बाहर</a>
+    <div class="navr">
+      <a class="back" href="chart.html">चार्ट</a>
+      <a class="back" href="journal.html">जर्नल</a>
+      <a class="back" href="index.html">← बाहर</a>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
   <div class="chat" id="chat"></div>
+
+  <div class="chips" id="chips">
+    <button class="chip" data-q="BTC का भाव क्या है?">BTC का भाव</button>
+    <button class="chip" data-q="Swing high kya hota hai?">Swing high</button>
+    <button class="chip" data-q="Payment ke baad kya karna hai?">Payment ke baad</button>
+    <button class="chip" data-q="Stop loss kahan lagayein?">Stop loss</button>
+  </div>
 </main>
 
 <div class="bar">
   <div class="wrap">
     <div class="row">
       <textarea id="q" rows="1" placeholder="अपना सवाल लिखिए..." maxlength="500"></textarea>
-      <button id="send">भेजिए</button>
+      <button class="send" id="send">भेजिए</button>
     </div>
     <div class="hint">यह सिर्फ सिखाने के लिए है — कोई ट्रेडिंग सलाह नहीं देता।</div>
   </div>
@@ -68,6 +98,7 @@
   "use strict";
 
   var CHAT_URL = "https://tm-chat-ai.tradershivam251-303.workers.dev";
+  var STORE = "tm_chat_history";
 
   var chat = document.getElementById("chat");
   var q = document.getElementById("q");
@@ -83,15 +114,41 @@
     return d;
   }
 
-  add("नमस्ते! मैं यहाँ पढ़ाने के लिए हूँ।\nचार्ट, सपोर्ट-रेज़िस्टेंस, कैंडलस्टिक, इंडिकेटर, रिस्क — कुछ भी पूछिए।", "bot");
+  function loadHistory(){
+    try {
+      var raw = localStorage.getItem(STORE);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.slice(-40) : [];
+    } catch(e){ return []; }
+  }
+
+  function saveHistory(list){
+    try { localStorage.setItem(STORE, JSON.stringify(list.slice(-40))); } catch(e){}
+  }
+
+  var history = loadHistory();
+
+  if (history.length) {
+    history.forEach(function(m){ add(m.text, m.role === "me" ? "me" : "bot"); });
+  } else {
+    add("नमस्ते! मैं यहाँ पढ़ाने के लिए हूँ।\nचार्ट, सपोर्ट-रेज़िस्टेंस, कैंडलस्टिक, इंडिकेटर, रिस्क — कुछ भी पूछिए।", "bot");
+  }
+
+  function push(role, text){
+    history.push({ role: role, text: text, t: Date.now() });
+    saveHistory(history);
+  }
 
   function ask(){
     var text = q.value.trim();
-    if(!text || busy) return;
+    if (!text || busy) return;
 
     busy = true;
     send.disabled = true;
+
     add(text, "me");
+    push("me", text);
+
     q.value = "";
     q.style.height = "46px";
 
@@ -113,18 +170,25 @@
         body: JSON.stringify({ message: text, prices: prices })
       });
     })
-    .then(function(r){ return r.json(); })
-    .then(function(d){
+    .then(function(r){
+      return r.json().then(function(d){ return { status: r.status, body: d }; });
+    })
+    .then(function(res){
       wait.remove();
-      if(d && d.ok && d.reply){
+      var d = res.body;
+
+      if (d && d.ok && d.reply) {
         add(d.reply, "bot");
+        push("bot", d.reply);
       } else {
-        add("जवाब नहीं मिल पाया। WhatsApp कीजिए: 7007309176", "bot");
+        var why = (d && d.error) ? d.error : ("HTTP " + res.status);
+        add("गड़बड़: " + why + "\n\nWhatsApp कीजिए: 7007309176", "bot err");
       }
     })
-    .catch(function(){
+    .catch(function(err){
       wait.remove();
-      add("नेटवर्क की गड़बड़ है। WhatsApp कीजिए: 7007309176", "bot");
+      add("नेटवर्क की गड़बड़: " + (err && err.message ? err.message : "unknown") +
+          "\n\nWhatsApp कीजिए: 7007309176", "bot err");
     })
     .then(function(){
       busy = false;
@@ -136,7 +200,7 @@
   send.addEventListener("click", ask);
 
   q.addEventListener("keydown", function(e){
-    if(e.key === "Enter" && !e.shiftKey){
+    if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       ask();
     }
@@ -146,6 +210,14 @@
     q.style.height = "46px";
     q.style.height = Math.min(q.scrollHeight, 120) + "px";
   });
+
+  document.getElementById("chips").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-q]");
+    if (!b) return;
+    q.value = b.getAttribute("data-q");
+    ask();
+  });
+
 })();
 </script>
 
