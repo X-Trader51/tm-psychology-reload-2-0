@@ -75,7 +75,7 @@
   <button id="rPlay" class="play">▶ चलाओ</button>
   <button id="rNext">आगे ▶</button>
   <button id="rExit" class="exit">✕ बंद</button>
-   <button id="tBuy" style="background:#0f2a1e;color:#49d69b;border-color:#2f7f5f">BUY</button>
+  <button id="tBuy" style="background:#0f2a1e;color:#49d69b;border-color:#2f7f5f">BUY</button>
   <button id="tSell" style="background:#2a1414;color:#ff9999;border-color:#7f2f2f">SELL</button>
   <button id="tClose" style="background:#1a2740;color:#e6edf7">ट्रेड बंद</button>
   <span class="pos" id="rPos">—</span>
@@ -399,6 +399,8 @@
     interval: ""
   };
 
+  var TRADE = null;
+
   function rpDraw(){
     try {
       widget.series.setData(RP.bars.slice(0, RP.i));
@@ -452,6 +454,7 @@
 
   function rpExit(){
     rpStopTimer();
+    TRADE = null;
     RP.on = false;
     RP.bars = [];
     RP.i = 0;
@@ -497,12 +500,61 @@
     }, 700);
   });
 
+  function lastClose(){
+    if (!RP.bars || !RP.i) return null;
+    var b = RP.bars[RP.i - 1];
+    return b ? Number(b.close) : null;
+  }
+
+  function saveTrade(t){
+    try {
+      var raw = localStorage.getItem("tm_journal");
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) arr = [];
+      arr.push(t);
+      localStorage.setItem("tm_journal", JSON.stringify(arr));
+    } catch(e){}
+  }
+
+  function openTrade(side){
+    if (!RP.on) { showErr("पहले रीप्ले चालू कीजिए"); return; }
+    if (TRADE) { showErr("एक ट्रेड पहले से खुला है — पहले बंद कीजिए"); return; }
+    var p = lastClose();
+    if (!p) return;
+    TRADE = { symbol: widget.symbol(), interval: widget.interval(), side: side, entry: p, openedAt: Date.now() };
+    rPos.textContent = side + " @" + p.toFixed(2) + "  ·  " + RP.i + "/" + RP.bars.length;
+  }
+
+  document.getElementById("tBuy").addEventListener("click", function(){ openTrade("BUY"); });
+  document.getElementById("tSell").addEventListener("click", function(){ openTrade("SELL"); });
+
+  document.getElementById("tClose").addEventListener("click", function(){
+    if (!TRADE) { showErr("कोई ट्रेड खुला नहीं है"); return; }
+    var p = lastClose();
+    if (!p) return;
+
+    var pnl = TRADE.side === "BUY" ? (p - TRADE.entry) : (TRADE.entry - p);
+
+    saveTrade({
+      symbol: TRADE.symbol,
+      interval: TRADE.interval,
+      side: TRADE.side,
+      entry: TRADE.entry,
+      exit: p,
+      sl: null,
+      pnl: Number(pnl.toFixed(2)),
+      openedAt: TRADE.openedAt,
+      closedAt: Date.now()
+    });
+
+    TRADE = null;
+    rPos.textContent = "सेव ✓  " + RP.i + "/" + RP.bars.length;
+  });
+
   rExit.addEventListener("click", rpExit);
 
 })();
 </script>
- 
-</body>
-</html>
+
 </body>
 </html>
