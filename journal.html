@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>ट्रेड जर्नल | TM &amp; PSYCHOLOGY RELOAD 2.0</title>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;background:#070b14;color:#eef2f8;line-height:1.65;
+       background-image:radial-gradient(1100px 700px at 10% -10%,#1b2a4a 0%,transparent 62%),
+                        radial-gradient(900px 620px at 92% 4%,#3a2a12 0%,transparent 58%);
+       background-attachment:fixed}
+  a{color:inherit;text-decoration:none}
+
+  header{background:rgba(9,14,24,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+         border-bottom:1px solid rgba(232,189,98,.2);position:sticky;top:0;z-index:20}
+  .wrap{width:min(1100px,94%);margin:auto}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;flex-wrap:wrap}
+  .brand{color:#e8bd62;font-weight:bold;letter-spacing:1px;font-size:13px}
+  .brand small{display:block;color:#b8c4d8;font-size:10px;letter-spacing:2px;font-weight:normal}
+  .back{border:1px solid #e8bd62;color:#e8bd62;padding:6px 11px;border-radius:8px;font-size:12px;font-weight:bold}
+
+  main{padding:18px 0 40px}
+
+  h1{font-size:clamp(22px,5vw,30px);margin-bottom:4px;
+     background:linear-gradient(180deg,#fff,#b9c6d8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:#93a3ba;font-size:13.5px;margin-bottom:18px}
+
+  .stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-bottom:20px}
+  .stat{background:linear-gradient(150deg,rgba(19,28,45,.96),rgba(11,17,28,.96));
+        border:1px solid rgba(120,145,180,.2);border-radius:14px;padding:13px 14px}
+  .stat span{display:block;font-size:10.5px;color:#7f8ea3;letter-spacing:1.4px;margin-bottom:5px}
+  .stat b{font-size:20px}
+  .good{color:#49d69b}.bad{color:#ff9999}.gold{color:#f6d98a}
+
+  h2{font-size:16px;margin:22px 0 10px;color:#f3f7ff}
+  .mistakes{display:grid;gap:9px}
+  .mk{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:12px;
+      background:linear-gradient(150deg,rgba(19,28,45,.9),rgba(11,17,28,.9));
+      border:1px solid rgba(255,153,153,.28);font-size:13.5px}
+  .mk .n{color:#ff9999;font-weight:bold;min-width:22px}
+  .mk.ok{border-color:rgba(73,214,155,.28)}
+  .mk.ok .n{color:#49d69b}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+  th,td{padding:9px 8px;text-align:left;border-bottom:1px solid rgba(120,145,180,.15);white-space:nowrap}
+  th{color:#7f8ea3;font-size:10.5px;letter-spacing:1.2px;font-weight:bold}
+  .tblwrap{overflow-x:auto;border:1px solid rgba(120,145,180,.18);border-radius:12px;
+           background:rgba(11,17,28,.6)}
+
+  .empty{padding:26px;text-align:center;color:#7f8ea3;font-size:13.5px;
+         border:1px dashed rgba(120,145,180,.3);border-radius:12px}
+
+  .btn{display:inline-block;padding:9px 15px;border-radius:10px;font-size:13px;font-weight:bold;
+       border:1px solid rgba(232,189,98,.55);color:#e8bd62;background:transparent;cursor:pointer;font-family:inherit}
+  .btn.danger{border-color:rgba(255,153,153,.5);color:#ff9999}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">TM • TRADING EDUCATION<small>ट्रेड जर्नल</small></a>
+    <div style="display:flex;gap:8px">
+      <a class="back" href="chart.html">चार्ट →</a>
+      <a class="back" href="index.html">← बाहर</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>ट्रेड जर्नल</h1>
+  <p class="sub">हर ट्रेड दर्ज है। गलतियाँ अपने आप पकड़ी जाती हैं — यही सुधार का रास्ता है।</p>
+
+  <div class="stats" id="stats"></div>
+
+  <h2>गलतियों का हिसाब</h2>
+  <div class="mistakes" id="mistakes"></div>
+
+  <h2>सारे ट्रेड</h2>
+  <div class="tblwrap" id="tblwrap"></div>
+
+  <div class="row">
+    <button class="btn" id="exportBtn">CSV डाउनलोड</button>
+    <button class="btn danger" id="clearBtn">सब मिटाओ</button>
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var KEY = "tm_journal";
+
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch(e){ return []; }
+  }
+
+  function save(list){
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch(e){}
+  }
+
+  function money(n){
+    var v = Number(n);
+    if (!isFinite(v)) return "—";
+    return (v >= 0 ? "+" : "") + v.toFixed(2);
+  }
+
+  function fmtDate(ts){
+    if (!ts) return "—";
+    var d = new Date(ts);
+    return d.toLocaleDateString("en-IN", { day:"2-digit", month:"short" }) + " " +
+           d.toLocaleTimeString("en-IN", { hour:"2-digit", minute:"2-digit" });
+  }
+
+  function analyse(list){
+    var out = {
+      total: list.length,
+      wins: 0, losses: 0,
+      pnl: 0,
+      noSL: 0,
+      revenge: 0,
+      oversize: 0,
+      overtrade: 0,
+      quickExit: 0,
+      days: {}
+    };
+
+    var sorted = list.slice().sort(function(a,b){ return (a.openedAt||0) - (b.openedAt||0); });
+
+    sorted.forEach(function(t, i){
+      var pnl = Number(t.pnl || 0);
+      out.pnl += pnl;
+      if (pnl > 0) out.wins++;
+      else if (pnl < 0) out.losses++;
+
+      if (!t.sl || Number(t.sl) <= 0) out.noSL++;
+
+      if (t.riskPct && Number(t.riskPct) > 2) out.oversize++;
+
+      var day = t.openedAt ? new Date(t.openedAt).toDateString() : "?";
+      out.days[day] = (out.days[day] || 0) + 1;
+
+      var prev = sorted[i-1];
+      if (prev && Number(prev.pnl) < 0 && t.openedAt && prev.closedAt) {
+        if ((t.openedAt - prev.closedAt) < 2 * 60 * 1000) out.revenge++;
+      }
+
+      if (pnl > 0 && t.openedAt && t.closedAt && (t.closedAt - t.openedAt) < 60 * 1000) {
+        out.quickExit++;
+      }
+    });
+
+    Object.keys(out.days).forEach(function(d){
+      if (out.days[d] > 8) out.overtrade++;
+    });
+
+    return out;
+  }
+
+  function render(){
+    var list = load();
+    var a = analyse(list);
+
+    var statsEl = document.getElementById("stats");
+    var mkEl = document.getElementById("mistakes");
+    var tw = document.getElementById("tblwrap");
+
+    var winRate = a.total ? Math.round((a.wins / a.total) * 100) : 0;
+
+    statsEl.innerHTML =
+      card("कुल ट्रेड", a.total, "") +
+      card("जीते", a.wins, "good") +
+      card("हारे", a.losses, "bad") +
+      card("जीत दर", winRate + "%", winRate >= 50 ? "good" : "bad") +
+      card("कुल P&L", money(a.pnl), a.pnl >= 0 ? "good" : "bad");
+
+    var rules = [
+      { n: a.noSL,        t: "स्टॉप-लॉस के बिना ट्रेड",        hint: "SL हर ट्रेड में होना चाहिए" },
+      { n: a.revenge,     t: "बदले की भावना वाला ट्रेड",        hint: "नुकसान के 2 मिनट के अंदर नया ट्रेड" },
+      { n: a.oversize,    t: "ज़रूरत से ज़्यादा बड़ा ट्रेड",      hint: "जोखिम 2% से ज़्यादा" },
+      { n: a.overtrade,   t: "एक दिन में बहुत ज़्यादा ट्रेड",    hint: "8 से ज़्यादा ट्रेड एक दिन में" },
+      { n: a.quickExit,   t: "मुनाफ़े में जल्दी निकलना",         hint: "1 मिनट के अंदर बंद किया" }
+    ];
+
+    if (!a.total) {
+      mkEl.innerHTML = '<div class="empty">अभी कोई ट्रेड नहीं। चार्ट खोलिए → रीप्ले → ट्रेड लीजिए।</div>';
+    } else {
+      mkEl.innerHTML = rules.map(function(r){
+        return '<div class="mk' + (r.n === 0 ? " ok" : "") + '">' +
+          '<span class="n">' + (r.n === 0 ? "✓" : r.n) + '</span>' +
+          '<span><b>' + r.t + '</b><br><span style="color:#8fa0b5;font-size:12px">' + r.hint + '</span></span>' +
+        '</div>';
+      }).join("");
+    }
+
+    if (!list.length) {
+      tw.innerHTML = '<div class="empty">जर्नल खाली है।</div>';
+    } else {
+      var rows = list.slice().reverse().map(function(t){
+        var p = Number(t.pnl || 0);
+        return "<tr>" +
+          "<td>" + fmtDate(t.openedAt) + "</td>" +
+          "<td>" + (t.symbol || "—") + "</td>" +
+          "<td>" + (t.interval || "—") + "</td>" +
+          "<td style='color:" + (t.side === "BUY" ? "#49d69b" : "#ff9999") + "'>" + (t.side || "—") + "</td>" +
+          "<td>" + (t.entry != null ? Number(t.entry).toFixed(2) : "—") + "</td>" +
+          "<td>" + (t.exit != null ? Number(t.exit).toFixed(2) : "—") + "</td>" +
+          "<td>" + (t.sl != null ? Number(t.sl).toFixed(2) : "—") + "</td>" +
+          "<td style='color:" + (p >= 0 ? "#49d69b" : "#ff9999") + "'>" + money(p) + "</td>" +
+        "</tr>";
+      }).join("");
+
+      tw.innerHTML =
+        "<table><thead><tr>" +
+        "<th>समय</th><th>सिंबल</th><th>TF</th><th>साइड</th><th>एंट्री</th><th>एक्ज़िट</th><th>SL</th><th>P&L</th>" +
+        "</tr></thead><tbody>" + rows + "</tbody></table>";
+    }
+  }
+
+  function card(label, val, cls){
+    return '<div class="stat"><span>' + label + '</span><b class="' + cls + '">' + val + '</b></div>';
+  }
+
+  document.getElementById("exportBtn").addEventListener("click", function(){
+    var list = load();
+    if (!list.length) { alert("जर्नल खाली है।"); return; }
+
+    var head = "time,symbol,interval,side,entry,exit,sl,pnl\n";
+    var body = list.map(function(t){
+      return [
+        new Date(t.openedAt || 0).toISOString(),
+        t.symbol || "", t.interval || "", t.side || "",
+        t.entry != null ? t.entry : "", t.exit != null ? t.exit : "",
+        t.sl != null ? t.sl : "", t.pnl != null ? t.pnl : ""
+      ].join(",");
+    }).join("\n");
+
+    var blob = new Blob([head + body], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "tm-journal.csv";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", function() {
+    if (!confirm("सारे ट्रेड मिट जाएँगे। पक्का?")) return;
+    save([]);
+    render();
+  });
+
+  render();
+  window.addEventListener("storage", render);
+
+})();
+</script>
+
+</body>
+</html>
