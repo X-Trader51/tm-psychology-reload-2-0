@@ -36,9 +36,69 @@ button:disabled{opacity:.6;cursor:wait}
 a{color:#e5c47c}
 .divider{text-align:center;color:#9ba9bb;margin-top:18px}
 .brand{text-align:center;font-size:12px;color:#8798ad;margin-top:25px}
+
+  /* ===== TM 3D SKIN ===== */
+  body{
+    background:
+      radial-gradient(1100px 720px at 10% -12%, #1b2a4a 0%, transparent 62%),
+      radial-gradient(900px 620px at 94% 4%, #3a2a12 0%, transparent 58%),
+      radial-gradient(900px 900px at 50% 116%, #102a24 0%, transparent 62%),
+      #070b14 !important;
+    background-attachment:fixed !important;
+  }
+  body::before, body::after{
+    content:"";position:fixed;border-radius:50%;filter:blur(60px);
+    pointer-events:none;z-index:0;opacity:.42;
+  }
+  body::before{width:320px;height:320px;background:#e8bd62;top:-90px;left:-80px;animation:tmF 14s ease-in-out infinite}
+  body::after{width:300px;height:300px;background:#2f7fd6;bottom:-90px;right:-90px;animation:tmF 18s ease-in-out infinite reverse}
+  @keyframes tmF{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(26px,-36px,0)}}
+  main, .panel{position:relative;z-index:2}
+
+  .panel{
+    background:linear-gradient(150deg,rgba(22,32,52,.97),rgba(11,17,28,.97)) !important;
+    border:1px solid rgba(232,189,98,.32) !important;
+    border-radius:20px !important;
+    box-shadow:0 30px 70px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.06);
+    animation:tmIn .8s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes tmIn{from{opacity:0;transform:translateY(28px) rotateX(7deg)}to{opacity:1;transform:none}}
+
+  h1{
+    background:linear-gradient(180deg,#f6d98a,#e8bd62,#b8892a);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 20px 50px rgba(0,0,0,.6)
+  }
+
+  input{
+    background:#0b1424 !important;
+    border:1px solid #30405a !important;
+    transition:border-color .2s ease, box-shadow .2s ease
+  }
+  input:focus{
+    border-color:#e8bd62 !important;
+    box-shadow:0 0 0 3px rgba(232,189,98,.15)
+  }
+
+  .primary{
+    transition:transform .22s ease, box-shadow .22s ease;
+    transform-style:preserve-3d;
+    box-shadow:0 12px 30px rgba(232,189,98,.32)
+  }
+  .primary:hover{transform:translateY(-3px) translateZ(12px);box-shadow:0 20px 44px rgba(232,189,98,.48)}
+
+  .google{transition:transform .2s ease, border-color .2s ease}
+  .google:hover{transform:translateY(-2px);border-color:rgba(232,189,98,.45) !important}
+
+  .links a{transition:color .2s ease}
+  .links a:hover{color:#f6d98a !important}
+
+  .brand{text-shadow:0 0 24px rgba(232,189,98,.32)}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+  }
 </style>
- <link rel="stylesheet" href="theme.css">
-<script src="theme.js" defer></script>
 </head>
 <body>
 <main class="panel">
