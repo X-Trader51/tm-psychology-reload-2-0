@@ -1,0 +1,123 @@
+/* TM & PSYCHOLOGY RELOAD 2.0 — 3D THEME */
+:root{--gold:#e8bd62;--gold2:#f6d98a;--ink:#070b14;--line:rgba(120,145,180,.20)}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:
+    radial-gradient(1100px 720px at 10% -12%, #1b2a4a 0%, transparent 62%),
+    radial-gradient(900px 620px at 94% 4%, #3a2a12 0%, transparent 58%),
+    radial-gradient(900px 900px at 50% 116%, #102a24 0%, transparent 62%),
+    var(--ink) !important;
+  background-attachment:fixed !important;
+}
+
+body::before, body::after{
+  content:"";position:fixed;border-radius:50%;filter:blur(60px);
+  pointer-events:none;z-index:0;opacity:.42;
+}
+body::before{width:320px;height:320px;background:var(--gold);top:-90px;left:-80px;animation:tmFloat 14s ease-in-out infinite}
+body::after{width:300px;height:300px;background:#2f7fd6;bottom:-90px;right:-90px;animation:tmFloat 18s ease-in-out infinite reverse}
+@keyframes tmFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(26px,-36px,0)}}
+
+header, main, footer, .wrap, .container{position:relative;z-index:2}
+
+header{
+  background:rgba(9,14,24,.74) !important;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(232,189,98,.20) !important;
+  box-shadow:0 10px 40px rgba(0,0,0,.5);
+}
+.brand, .logo{text-shadow:0 0 26px rgba(232,189,98,.38)}
+
+nav a, .nav a{position:relative;transition:color .25s ease, transform .25s ease}
+nav a:hover, .nav a:hover{color:var(--gold2)}
+nav a::after{
+  content:"";position:absolute;left:0;bottom:-3px;height:2px;width:0;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .28s ease
+}
+nav a:hover::after{width:100%}
+
+.nav a.back, .back{transition:transform .22s ease, box-shadow .22s ease}
+.nav a.back:hover, .back:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(232,189,98,.28)}
+
+h1{
+  background:linear-gradient(180deg,#f6d98a,#e8bd62,#b8892a);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 22px 56px rgba(0,0,0,.6)
+}
+h2, .section-title{
+  background:linear-gradient(180deg,#ffffff,#b9c6d8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:-.4px
+}
+.eyebrow{color:var(--gold) !important;letter-spacing:3px}
+
+.card, .box, .paybox, .contact, .contact-item, .stat, .order, .panel{
+  position:relative;
+  background:linear-gradient(150deg,rgba(19,28,45,.96),rgba(11,17,28,.96)) !important;
+  border:1px solid var(--line) !important;
+  border-radius:16px !important;
+  box-shadow:0 18px 44px rgba(0,0,0,.48);
+  transform-style:preserve-3d;
+  transition:transform .18s ease, box-shadow .3s ease, border-color .3s ease;
+  overflow:hidden;
+}
+.card::before, .box::before, .paybox::before{
+  content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;
+  background:radial-gradient(440px circle at var(--mx,50%) var(--my,0%), rgba(232,189,98,.16), transparent 47%);
+  opacity:0;transition:opacity .3s ease
+}
+.card:hover::before, .box:hover::before, .paybox:hover::before{opacity:1}
+.card:hover, .box:hover, .contact:hover, .stat:hover, .order:hover, .panel:hover{
+  border-color:rgba(232,189,98,.45) !important;
+  box-shadow:0 28px 66px rgba(0,0,0,.62)
+}
+
+.btn, .button, button.primary{
+  transform-style:preserve-3d;
+  transition:transform .22s ease, box-shadow .22s ease, background .22s ease;
+  box-shadow:0 10px 26px rgba(232,189,98,.28);
+  border-radius:11px !important;
+}
+.btn:hover, .button:hover, button.primary:hover{
+  transform:translateY(-3px) translateZ(12px);
+  box-shadow:0 18px 40px rgba(232,189,98,.45)
+}
+.btn.ghost, .button.secondary{box-shadow:none}
+.btn.ghost:hover, .button.secondary:hover{box-shadow:0 14px 30px rgba(232,189,98,.22)}
+
+.amt, .total b, .price, .book-price{color:var(--gold2) !important;text-shadow:0 0 30px rgba(232,189,98,.45)}
+
+.qrcode{background:#fff !important;border-radius:14px !important;
+  box-shadow:0 18px 44px rgba(0,0,0,.6), 0 0 0 1px rgba(232,189,98,.35)}
+.codebox{
+  background:linear-gradient(150deg,rgba(19,28,45,.95),rgba(11,17,28,.95)) !important;
+  border:1px solid rgba(232,189,98,.35) !important;
+  border-radius:12px !important
+}
+
+.dark-section, .dark{
+  background:linear-gradient(180deg,rgba(10,16,27,.72),rgba(8,12,21,.72)) !important;
+  border-top:1px solid rgba(120,145,180,.12);
+  border-bottom:1px solid rgba(120,145,180,.12)
+}
+
+input, textarea, select{
+  background:#0b1424 !important;
+  border:1px solid #30405a !important;
+  transition:border-color .2s ease, box-shadow .2s ease
+}
+input:focus, textarea:focus, select:focus{
+  border-color:var(--gold) !important;
+  box-shadow:0 0 0 3px rgba(232,189,98,.14)
+}
+
+.tm-rev{opacity:0;transform:translateY(26px) rotateX(5deg);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
+.tm-rev.tm-in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important}
+  .tm-rev{opacity:1;transform:none}
+}
