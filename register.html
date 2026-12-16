@@ -45,18 +45,88 @@ button:disabled{opacity:.6;cursor:wait}
 .links{text-align:center;margin-top:20px;font-size:14px}
 a{color:#1d4ed8;text-decoration:none;font-weight:bold}
 .footer{text-align:center;color:#aab8ca;font-size:12px;margin-top:22px}
+
+  /* ===== TM 3D SKIN ===== */
+  body{
+    background:
+      radial-gradient(1100px 720px at 10% -12%, #1b2a4a 0%, transparent 62%),
+      radial-gradient(900px 620px at 94% 4%, #3a2a12 0%, transparent 58%),
+      radial-gradient(900px 900px at 50% 116%, #102a24 0%, transparent 62%),
+      #070b14 !important;
+    background-attachment:fixed !important;
+  }
+  body::before, body::after{
+    content:"";position:fixed;border-radius:50%;filter:blur(60px);
+    pointer-events:none;z-index:0;opacity:.42;
+  }
+  body::before{width:320px;height:320px;background:#e8bd62;top:-90px;left:-80px;animation:tmF 14s ease-in-out infinite}
+  body::after{width:300px;height:300px;background:#2f7fd6;bottom:-90px;right:-90px;animation:tmF 18s ease-in-out infinite reverse}
+  @keyframes tmF{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(26px,-36px,0)}}
+  .container{position:relative;z-index:2}
+
+  .brand h1{
+    background:linear-gradient(180deg,#f6d98a,#e8bd62,#b8892a);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 20px 50px rgba(0,0,0,.6)
+  }
+  .brand p{color:#e8bd62 !important;letter-spacing:3px}
+
+  .card{
+    background:linear-gradient(150deg,rgba(22,32,52,.97),rgba(11,17,28,.97)) !important;
+    border:1px solid rgba(232,189,98,.32) !important;
+    border-radius:20px !important;
+    color:#eef2f8 !important;
+    box-shadow:0 30px 70px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.06);
+    animation:tmIn .8s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes tmIn{from{opacity:0;transform:translateY(28px) rotateX(7deg)}to{opacity:1;transform:none}}
+
+  .card h2{color:#f3f7ff}
+  .subtitle{color:#93a3ba !important}
+  label{color:#c8d3e2}
+
+  input{
+    background:#0b1424 !important;
+    border:1px solid #30405a !important;
+    color:#fff !important;
+    transition:border-color .2s ease, box-shadow .2s ease
+  }
+  input::placeholder{color:#6b7a8f}
+  input:focus{
+    border-color:#e8bd62 !important;
+    box-shadow:0 0 0 3px rgba(232,189,98,.15)
+  }
+
+  button{
+    background:linear-gradient(135deg,#e8bd62,#c99a34) !important;
+    color:#101827 !important;
+    transition:transform .22s ease, box-shadow .22s ease;
+    transform-style:preserve-3d;
+    box-shadow:0 12px 30px rgba(232,189,98,.32)
+  }
+  button:hover{transform:translateY(-3px) translateZ(12px);box-shadow:0 20px 44px rgba(232,189,98,.48)}
+
+  .success{background:rgba(20,48,31,.9) !important;color:#a8e6b0 !important;border:1px solid #2c6b48}
+  .error{background:rgba(51,22,22,.9) !important;color:#ff9999 !important;border:1px solid #6b2c2c}
+
+  .links{color:#93a3ba}
+  .links a{color:#f6d98a !important}
+  .footer{color:#8fa0b5 !important}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+  }
 </style>
 </head>
-<body
->
+<body>
 <div class="container">
  <div class="brand">
-  <h1>TM & PSYCHOLOGY<>/h1>
+  <h1>TM & PSYCHOLOGY</h1>
   <p>RELOAD 2.0</p>
- <>/div>
+ </div>
 
  <div class="card">
-  <h2>Create Your Account<>/h2>
+  <h2>Create Your Account</h2>
   <p class="subtitle">Join TM & Psychology Reload 2.0</p>
 
   <form id="registerForm">
@@ -75,18 +145,18 @@ a{color:#1d4ed8;text-decoration:none;font-weight:bold}
     placeholder="Confirm your password" required>
    <button id="submitButton" type="submit">Create Account</button>
   </form>
-  <div id="message" role="alert" aria-live="polite"><>/div>
+  <div id="message" role="alert" aria-live="polite"></div>
   <div class="links">
    Already have an account?
-   <a href="login.html">Login<>/a>
-  <>/div>
- <>/div>
+   <a href="login.html">Login</a>
+  </div>
+ </div>
 
  <div class="footer">
   LEARN. ANALYZE. TRADE. EVOLVE.<br><br>
   © 2026 TM & PSYCHOLOGY RELOAD 2.0
- <>/div>
-<>/div>
+ </div>
+</div>
 
 <script>
 "use strict";
@@ -189,5 +259,5 @@ form.addEventListener("submit", async function(event) {
  }
 });
 </script>
-<>/body>
-<>/html>
+</body>
+</html>
