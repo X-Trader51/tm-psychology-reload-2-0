@@ -39,6 +39,81 @@
 
   footer{text-align:center;padding:22px 14px;background:#050912;border-top:1px solid #263249;color:#8fa0b8;font-size:12px}
   .hide{display:none !important}
+
+  /* ===== TM 3D SKIN ===== */
+  body{
+    background:
+      radial-gradient(1100px 720px at 10% -12%, #1b2a4a 0%, transparent 62%),
+      radial-gradient(900px 620px at 94% 4%, #3a2a12 0%, transparent 58%),
+      radial-gradient(900px 900px at 50% 116%, #102a24 0%, transparent 62%),
+      #070b14 !important;
+    background-attachment:fixed !important;
+  }
+  body::before, body::after{
+    content:"";position:fixed;border-radius:50%;filter:blur(60px);
+    pointer-events:none;z-index:0;opacity:.42;
+  }
+  body::before{width:320px;height:320px;background:#e8bd62;top:-90px;left:-80px;animation:tmF 14s ease-in-out infinite}
+  body::after{width:300px;height:300px;background:#2f7fd6;bottom:-90px;right:-90px;animation:tmF 18s ease-in-out infinite reverse}
+  @keyframes tmF{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(26px,-36px,0)}}
+  header, main, footer, .wrap{position:relative;z-index:2}
+
+  header{
+    background:rgba(9,14,24,.74) !important;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(232,189,98,.20) !important;
+    box-shadow:0 10px 40px rgba(0,0,0,.5);
+  }
+  .brand{text-shadow:0 0 26px rgba(232,189,98,.38)}
+  .nav a.back{transition:transform .22s ease, box-shadow .22s ease}
+  .nav a.back:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(232,189,98,.28)}
+
+  h1{
+    background:linear-gradient(180deg,#f6d98a,#e8bd62,#b8892a);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 22px 56px rgba(0,0,0,.6)
+  }
+
+  .msg, .order{
+    position:relative;
+    background:linear-gradient(150deg,rgba(22,32,52,.97),rgba(11,17,28,.97)) !important;
+    border:1px solid rgba(120,145,180,.22) !important;
+    border-radius:16px !important;
+    box-shadow:0 20px 50px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.05);
+    transform-style:preserve-3d;
+    transition:transform .18s ease, box-shadow .3s ease, border-color .3s ease;
+    overflow:hidden;
+  }
+  .order::before{
+    content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;
+    background:radial-gradient(440px circle at var(--mx,50%) var(--my,0%), rgba(232,189,98,.15), transparent 47%);
+    opacity:0;transition:opacity .3s ease
+  }
+  .order:hover::before{opacity:1}
+  .order:hover{
+    border-color:rgba(232,189,98,.45) !important;
+    box-shadow:0 30px 70px rgba(0,0,0,.64)
+  }
+
+  .code{color:#f6d98a !important;text-shadow:0 0 28px rgba(232,189,98,.42)}
+  .amt{color:#f6d98a !important;text-shadow:0 0 28px rgba(232,189,98,.42)}
+  .badge{border-radius:20px;font-weight:bold}
+
+  .btn{
+    transition:transform .22s ease, box-shadow .22s ease;
+    transform-style:preserve-3d;
+    box-shadow:0 10px 26px rgba(232,189,98,.26);
+    border-radius:11px !important;
+  }
+  .btn:hover{transform:translateY(-3px) translateZ(12px);box-shadow:0 18px 40px rgba(232,189,98,.42)}
+
+  .tm-rev{opacity:0;transform:translateY(24px) rotateX(5deg);transition:opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1)}
+  .tm-rev.tm-in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+    .tm-rev{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
@@ -157,5 +232,35 @@
 })();
 </script>
 
+<script>
+(function(){
+  "use strict";
+  function bind(el){
+    el.addEventListener("pointermove", function(e){
+      if (e.pointerType === "touch") return;
+      var r = el.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width;
+      var py = (e.clientY - r.top) / r.height;
+      el.style.setProperty("--mx", (px*100).toFixed(1) + "%");
+      el.style.setProperty("--my", (py*100).toFixed(1) + "%");
+    });
+    el.addEventListener("pointerleave", function(){ el.style.transform = ""; });
+  }
+  var t = document.querySelectorAll(".order, h1");
+  t.forEach(function(el){ el.classList.add("tm-rev"); });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(en){
+      en.forEach(function(x){ if (x.isIntersecting) { x.target.classList.add("tm-in"); io.unobserve(x.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    t.forEach(function(el){ io.observe(el); });
+  } else { t.forEach(function(el){ el.classList.add("tm-in"); }); }
+
+  var mo = new MutationObserver(function(){
+    document.querySelectorAll(".order").forEach(bind);
+  });
+  var lst = document.getElementById("list");
+  if (lst) mo.observe(lst, { childList: true });
+})();
+</script>
 </body>
 </html>
